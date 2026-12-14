@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-os="pixel" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c1424" />
+  <title>VaultScan Offline — Thermal Receipt Enhancer &amp; Warranty Radar</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ap-shell">
+    <header class="ap-header">
+      <div class="ap-brand">
+        <div id="brand-icon-host" class="ap-brand-icon"></div>
+        <div style="min-width:0;">
+          <h1 class="ap-brand-title">VaultScan Offline</h1>
+          <p class="ap-brand-sub">Receipt Enhancer &bull; Warranty Radar &bull; Tax CSV</p>
+        </div>
+      </div>
+      <div class="ap-header-right">
+        <div id="native-os-switch"></div>
+        <button type="button" id="pro-btn" class="ap-pro-btn">FREE CORE</button>
+      </div>
+    </header>
+
+    <div class="ap-kpi-grid" style="margin-bottom:12px;">
+      <div class="ap-kpi"><span class="ap-kpi-lbl">Protected Value</span><strong id="kpi-protected">₹0</strong></div>
+      <div class="ap-kpi"><span class="ap-kpi-lbl">Tax Deductible</span><strong id="kpi-tax">₹0</strong></div>
+      <div class="ap-kpi"><span class="ap-kpi-lbl">Expiring &le;30d</span><strong id="kpi-expiring" style="color:#f87171;">0</strong></div>
+    </div>
+
+    <main>
+      <section id="tab-scan" class="ap-panel active">
+        <div class="ap-hero">
+          <div>
+            <div class="ap-hero-eyebrow">🛡️ Zero Cloud Lock-In</div>
+            <h2 class="ap-hero-title">100% Free Receipt &amp; Warranty Vault</h2>
+            <p class="ap-hero-desc">Adobe/CamScanner charge $10/mo. Offline thermal scan &amp; tax CSV stay Free Forever.</p>
+          </div>
+          <div id="hero-gauge"></div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">1. Capture or Load Faded Receipt</h3>
+            <span id="quota-badge" class="ap-badge">Free Forever</span>
+          </div>
+          <div class="btn-row">
+            <label class="ap-btn btn-upload">
+              📷 Capture / Upload
+              <input type="file" id="receipt-file" accept="image/*" capture="environment" hidden />
+            </label>
+            <button type="button" id="sample-receipt-btn" class="ap-btn">🧪 Load Faded Sample</button>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="receipt-canvas" width="420" height="240"></canvas>
+          </div>
+
+          <div class="filter-row">
+            <button type="button" class="ap-btn filter-btn active" data-filter="original">Original</button>
+            <button type="button" class="ap-btn filter-btn" data-filter="thermal">Thermal Enhance</button>
+            <button type="button" class="ap-btn filter-btn" data-filter="highcontrast">High-Contrast B&amp;W</button>
+          </div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">2. Warranty &amp; Tax Details</h3>
+            <select id="currency-select" class="ap-select select-sm">
+              <option value="₹">INR (₹)</option>
+              <option value="$">USD ($)</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl" for="item-name">Item / Merchant</label>
+              <input id="item-name" class="ap-input" type="text" placeholder="LG Split AC / Croma" />
+            </div>
+            <div>
+              <label class="field-lbl" for="item-amount">Amount</label>
+              <input id="item-amount" class="ap-input" type="number" min="0" placeholder="38500" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <label class="field-lbl" for="purchase-date">Purchase Date</label>
+              <input id="purchase-date" class="ap-input" type="date" />
+            </div>
+            <div>
+              <label class="field-lbl" for="warranty-months">Warranty Months</label>
+              <select id="warranty-months" class="ap-select">
+                <option value="3">3 Months</option>
+                <option value="6">6 Months</option>
+                <option value="12" selected>12 Months (1 Year)</option>
+                <option value="24">24 Months (2 Years)</option>
+                <option value="36">36 Months (3 Years)</option>
+                <option value="0">No Warranty (Expense Only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:8px;">
+            <div>
+              <label class="field-lbl" for="serial-num">Serial / Invoice #</label>
+              <input id="serial-num" class="ap-input" type="text" placeholder="SN-88412-LG" />
+            </div>
+            <div>
+              <label class="field-lbl" for="return-days">Return Window</label>
+              <input id="return-days" class="ap-input" type="number" min="0" value="14" />
+            </div>
+            <div>
+              <label class="field-lbl" for="item-category">Category</label>
+              <select id="item-category" class="ap-select">
+                <option value="Warranty Protection">Warranty</option>
+                <option value="Tax Deductible">Tax Deductible</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="save-item-btn" class="ap-btn ap-btn-primary" style="width:100%;margin-top:12px;">
+            🔒 Save Receipt to Offline Vault
+          </button>
+        </div>
+
+        <div id="partner-offer-slot"></div>
+        <div id="native-ad-slot"></div>
+      </section>
+
+      <section id="tab-vault" class="ap-panel">
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Expiring Soon &amp; Protected Vault</h3>
+            <select id="vault-filter" class="ap-select select-sm">
+              <option value="all">All Items</option>
+              <option value="expiring">Expiring &le;30d</option>
+              <option value="tax">Tax Deductible</option>
+            </select>
+          </div>
+          <div id="vault-list" class="vault-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-backup" class="ap-panel">
+        <div id="free-arbitrage-slot"></div>
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Accountant CSV &amp; 100% Offline Backup</h3>
+            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +3 Boost</button>
+          </div>
+          <p class="muted-sm" style="margin-top:0;">
+            Zero cloud login required. All receipts and warranty timelines remain stored locally on your device.
+          </p>
+          <div class="stack">
+            <button type="button" id="export-csv-btn" class="ap-btn ap-btn-primary">📊 Export Accountant Tax CSV</button>
+            <button type="button" id="export-json-btn" class="ap-btn">💾 Download Offline JSON Backup</button>
+            <label class="ap-btn btn-upload" style="text-align:center;">
+              ♻️ Restore JSON Backup
+              <input type="file" id="restore-json-input" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="dossier-modal" class="dossier-overlay" style="display:none;">
+      <div class="dossier-sheet">
+        <div class="ap-card-head">
+          <h3 class="ap-card-title" style="color:#0f172a;">Warranty Claim Proof Dossier</h3>
+          <button type="button" id="close-dossier-btn" class="ap-btn ap-btn-mini">Close</button>
+        </div>
+        <div id="dossier-body"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" id="print-dossier-btn" class="ap-btn ap-btn-primary" style="flex:1;">🖨️ Print / Save PDF</button>
+          <button type="button" id="wa-dossier-btn" class="ap-btn" style="flex:1;background:#25d366;color:#052e16;border:none;">💬 Share Claim</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="ap-bottom-dock" role="tablist">
+      <button type="button" class="ap-dock-btn active" data-tab="scan"><span class="ap-dock-ico">🧾</span><span>Scan</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="vault"><span class="ap-dock-ico">🛡️</span><span>Vault (<span id="vault-count">0</span>)</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="backup"><span class="ap-dock-ico">📊</span><span>Tax &amp; Edge</span></button>
+    </nav>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

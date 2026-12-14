@@ -1,0 +1,25 @@
+{
+  "name": "CashPulse Voice",
+  "short_name": "CashPulse Voic",
+  "description": "Voice Daily Cashbook, Expense & Margin Tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071318",
+  "theme_color": "#071318",
+  "icons": [
+    {
+      "src": "../../assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

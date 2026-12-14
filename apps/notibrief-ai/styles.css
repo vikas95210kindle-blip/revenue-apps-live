@@ -1,0 +1,11 @@
+.output-box {
+  background: var(--ap-surface-2);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-ctrl);
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  min-height: 88px;
+}
+:root { --ap-accent: #3b82f6; }

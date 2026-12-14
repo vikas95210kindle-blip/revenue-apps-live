@@ -1,0 +1,537 @@
+/* Apple Cupertino (iOS 18) + Google Pixel (Material 3) Ultra-High-Gloss Luxury Fintech UI */
+
+:root {
+  --ap-accent: #10b981;
+  --ap-accent-2: #fbbf24;
+  --ap-accent-ink: #022c22;
+  --ap-accent-soft: rgba(16, 185, 129, 0.18);
+  --ap-gold-soft: rgba(251, 191, 36, 0.16);
+  --ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Google Sans", "Segoe UI", Roboto, sans-serif;
+  --ap-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Obsidian Ultra-Gloss Dark Theme */
+[data-theme="dark"] {
+  --ap-bg: #04060c;
+  --ap-bg-grad: radial-gradient(circle at 15% -12%, rgba(16, 185, 129, 0.22), transparent 44%),
+                radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.14), transparent 38%),
+                radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.12), transparent 48%);
+  --ap-surface: linear-gradient(155deg, rgba(30, 35, 48, 0.88), rgba(14, 18, 28, 0.94));
+  --ap-surface-solid: #111622;
+  --ap-surface-2: rgba(28, 34, 49, 0.85);
+  --ap-glass: rgba(10, 14, 23, 0.82);
+  --ap-text: #ffffff;
+  --ap-muted: #9ca3af;
+  --ap-border: rgba(255, 255, 255, 0.13);
+  --ap-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --ap-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+}
+
+[data-os="pixel"][data-theme="dark"] {
+  --ap-bg: #060911;
+  --ap-surface: linear-gradient(160deg, rgba(32, 38, 54, 0.92), rgba(16, 20, 30, 0.96));
+  --ap-surface-solid: #161b26;
+  --ap-surface-2: rgba(34, 41, 58, 0.86);
+  --ap-glass: rgba(16, 20, 30, 0.88);
+  --ap-border: rgba(255, 255, 255, 0.11);
+}
+
+/* Crisp Gloss Daylight Themes */
+[data-theme="light"] {
+  --ap-bg: #eef2f7;
+  --ap-bg-grad: radial-gradient(circle at 18% -10%, rgba(16, 185, 129, 0.16), transparent 42%),
+                radial-gradient(circle at 86% 6%, rgba(251, 191, 36, 0.12), transparent 36%);
+  --ap-surface: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 255, 0.92));
+  --ap-surface-solid: #ffffff;
+  --ap-surface-2: #edf1f8;
+  --ap-glass: rgba(255, 255, 255, 0.86);
+  --ap-text: #0b1220;
+  --ap-muted: #526075;
+  --ap-border: rgba(15, 23, 42, 0.1);
+  --ap-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ap-shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+}
+
+[data-os="cupertino"] {
+  --ap-radius-card: 22px;
+  --ap-radius-ctrl: 14px;
+  --ap-radius-pill: 999px;
+}
+
+[data-os="pixel"] {
+  --ap-radius-card: 26px;
+  --ap-radius-ctrl: 16px;
+  --ap-radius-pill: 999px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ap-bg);
+  background-image: var(--ap-bg-grad);
+  background-attachment: fixed;
+  color: var(--ap-text);
+  font-family: var(--ap-font);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-shell {
+  max-width: 500px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 0 14px calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Frosted Specular Sticky Header */
+.ap-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 -14px 12px;
+  padding: 12px 14px;
+  background: var(--ap-glass);
+  backdrop-filter: saturate(200%) blur(30px);
+  -webkit-backdrop-filter: saturate(200%) blur(30px);
+  border-bottom: 1px solid var(--ap-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ap-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ap-brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-brand-sub {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--ap-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ap-switch-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--ap-surface-2);
+  border: 1px solid var(--ap-border);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.ap-capsule-btn {
+  border: none;
+  background: transparent;
+  color: var(--ap-muted);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+
+.ap-capsule-btn.active {
+  background: linear-gradient(135deg, var(--ap-accent), #059669);
+  color: #ffffff;
+}
+
+.ap-pro-btn {
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.12));
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ap-pro-btn.is-pro {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: transparent;
+  color: #022c22;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.45);
+}
+
+/* Specular High-Gloss Cards & Animated Light Sheen */
+.ap-stack { display: grid; gap: 12px; }
+
+.ap-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-card);
+  box-shadow: var(--ap-shadow), var(--ap-inner-glow);
+  padding: 15px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(251, 191, 36, 0.1), rgba(37, 99, 235, 0.14));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--ap-radius-card);
+  padding: 15px 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.ap-gloss-sheen::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -75%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: apSheenSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes apSheenSweep {
+  0%, 55% { left: -75%; }
+  85%, 100% { left: 135%; }
+}
+
+.ap-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+.ap-hero-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 3px;
+}
+
+.ap-hero-desc {
+  font-size: 12px;
+  color: var(--ap-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ap-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ap-card-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ap-accent-soft);
+  color: var(--ap-accent);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.ap-badge-gold {
+  background: var(--ap-gold-soft);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+/* Inputs, Metallic Gloss Buttons & Ripples */
+.ap-input, .ap-select, .ap-textarea {
+  width: 100%;
+  background: var(--ap-surface-2);
+  color: var(--ap-text);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-ctrl);
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ap-input:focus, .ap-select:focus, .ap-textarea:focus {
+  border-color: var(--ap-accent);
+  box-shadow: 0 0 0 3px var(--ap-accent-soft);
+}
+
+.ap-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ap-border);
+  background: var(--ap-surface-2);
+  color: var(--ap-text);
+  border-radius: var(--ap-radius-ctrl);
+  padding: 10px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+.ap-btn:active { transform: scale(0.97); }
+
+.ap-btn-primary {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 52%, #059669 100%);
+  color: #022c22;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ap-btn-gold {
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 55%, #d97706 100%);
+  color: #1c1202;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.ap-btn-mini {
+  padding: 6px 10px;
+  font-size: 11.5px;
+  border-radius: 10px;
+}
+
+.ap-chip {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ap-border);
+  background: var(--ap-surface-2);
+  color: var(--ap-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ap-chip.accent {
+  background: var(--ap-accent-soft);
+  color: var(--ap-accent);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.ap-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+  animation: apRipple 0.55s ease-out forwards;
+}
+
+@keyframes apRipple {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* KPI Grid */
+.ap-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ap-kpi {
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+  border-radius: 18px;
+  padding: 10px 11px;
+  box-shadow: var(--ap-inner-glow), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.ap-kpi-lbl {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ap-muted);
+  margin-bottom: 3px;
+}
+
+.ap-kpi strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ap-accent);
+}
+
+/* High-Gloss Revenue Pulse & Partner Cards */
+.ap-free-banner, .ap-revenue-strip {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(251, 191, 36, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--ap-radius-card);
+  padding: 13px 15px;
+  box-shadow: var(--ap-inner-glow);
+}
+
+.ap-partner-card {
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-card);
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--ap-inner-glow);
+}
+
+/* Tab Panels */
+.ap-panel { display: none; gap: 12px; }
+.ap-panel.active {
+  display: grid;
+  animation: apPanelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes apPanelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Frosted Bottom Navigation Dock */
+.ap-bottom-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 476px;
+  z-index: 45;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 26px;
+  background: var(--ap-glass);
+  backdrop-filter: saturate(200%) blur(32px);
+  -webkit-backdrop-filter: saturate(200%) blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ap-dock-btn {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  color: var(--ap-muted);
+  border-radius: 20px;
+  padding: 8px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.ap-dock-btn .ap-dock-ico { font-size: 16px; line-height: 1; }
+
+.ap-dock-btn.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(251, 191, 36, 0.14));
+  color: var(--ap-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Dynamic Island / Pixel Snackbar Floating Toast */
+.ap-toast-root {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  pointer-events: none;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-toast {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: apToastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes apToastIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

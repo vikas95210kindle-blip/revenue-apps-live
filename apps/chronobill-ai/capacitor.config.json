@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.chronobillai",
+  "appName": "Chronobill Ai",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

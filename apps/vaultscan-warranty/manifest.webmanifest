@@ -1,0 +1,16 @@
+{
+  "name": "VaultScan Offline",
+  "short_name": "VaultScan",
+  "description": "100% offline thermal receipt enhancer, warranty expiry alerts & tax CSV vault.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1424",
+  "theme_color": "#0c1424",
+  "icons": [
+    {
+      "src": "../../assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

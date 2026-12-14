@@ -1,0 +1,50 @@
+:root {
+  --ap-accent: #6366f1;
+  --ap-accent-ink: #ffffff;
+  --ap-accent-soft: rgba(99, 102, 241, 0.18);
+}
+.muted-sm { font-size: 11px; color: var(--ap-muted); }
+.sample-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.burn-row { margin-top: 8px; }
+.toggle-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #f59e0b;
+  cursor: pointer;
+}
+.toggle-lbl input { width: auto; }
+.transform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.t-btn { justify-content: flex-start; font-size: 12px; padding: 10px 10px; }
+.mini-row { display: flex; gap: 6px; }
+.output-pre {
+  margin: 0;
+  background: var(--ap-surface-2);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-ctrl);
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  min-height: 84px;
+}
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.field-lbl { display: block; font-size: 11px; color: var(--ap-muted); margin-bottom: 4px; font-weight: 600; }
+.stack { display: grid; gap: 8px; }
+.vault-item {
+  background: var(--ap-surface-2);
+  border: 1px solid var(--ap-border);
+  border-radius: 14px;
+  padding: 11px;
+  font-size: 12px;
+}
+.vault-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--ap-muted);
+  margin-bottom: 4px;
+}

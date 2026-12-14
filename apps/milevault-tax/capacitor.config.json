@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.milevaulttax",
+  "appName": "Mileage Logbook Tax AI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "ClipGenius AI",
+  "short_name": "ClipGenius",
+  "description": "Instant Share-Target text formatter, UTM cleaner, OTP extractor & variable snippet vault.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f121d",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "../../assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

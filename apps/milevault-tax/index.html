@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-os="pixel" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>Mileage Logbook Tax AI — Free offline-first mileage logbook tax deduction offline utility with Apple/Pixe</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ap-shell">
+    <header class="ap-header">
+      <div class="ap-brand">
+        <div id="brand-icon-host" class="ap-brand-icon"></div>
+        <div style="min-width:0;">
+          <h1 class="ap-brand-title">Mileage Logbook Tax AI</h1>
+          <p class="ap-brand-sub">Free offline-first mileage logbook tax deduction offline utility with Apple/Pixe</p>
+        </div>
+      </div>
+      <div class="ap-header-right">
+        <div id="native-os-switch"></div>
+        <button type="button" id="pro-pill" class="ap-pro-btn">GO PRO</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="tab-workspace" class="ap-panel active">
+        <div class="ap-hero ap-gloss-sheen">
+          <div>
+            <div class="ap-hero-eyebrow">💎 High-Gloss Commercial Suite</div>
+            <h2 class="ap-hero-title">Mileage Logbook Tax AI</h2>
+            <p class="ap-hero-desc">1 live preview included. Unlock unlimited runs via UPI, Play Billing, or USD Checkout.</p>
+          </div>
+          <div id="hero-gauge"></div>
+        </div>
+
+        <div class="ap-card ap-gloss-sheen">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Workspace Input for Mileage Logbook Tax AI</h3>
+            <span id="quota-badge" class="ap-badge ap-badge-gold">1 Preview</span>
+          </div>
+          <div id="sample-row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+          <textarea id="raw-input" class="ap-textarea" rows="5" placeholder="Paste text, notes, items, or alerts for Mileage Logbook Tax AI to structure and export free..."></textarea>
+          <div id="action-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"></div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Structured Result</h3>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="copy-output-btn" class="ap-btn ap-btn-mini">Copy</button>
+              <button type="button" id="wa-share-btn" class="ap-btn ap-btn-mini">WhatsApp</button>
+              <button type="button" id="save-vault-btn" class="ap-btn ap-btn-mini ap-btn-primary">Save</button>
+            </div>
+          </div>
+          <div id="output-box" class="output-box">Run any transform above to process data cleanly on-device.</div>
+        </div>
+
+        <div id="partner-offer-slot"></div>
+      </section>
+
+      <section id="tab-vault" class="ap-panel">
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Saved Offline Vault</h3>
+            <button type="button" id="export-csv-btn" class="ap-btn ap-btn-mini ap-btn-primary">Export CSV</button>
+          </div>
+          <div id="history-list" class="ap-stack"></div>
+        </div>
+      </section>
+
+      <section id="tab-edge" class="ap-panel">
+        <div id="free-arbitrage-slot"></div>
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Support Free-Core Software</h3>
+            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +1 Boost</button>
+          </div>
+          <p style="font-size:12px;color:var(--ap-muted);margin:0;">
+            Zero mandatory subscriptions for personal usage. Supported via opt-in sponsor boosts, B2B White-Label Studio &amp; partner offers.
+          </p>
+        </div>
+        <div id="native-ad-slot"></div>
+      </section>
+    </main>
+
+    <nav class="ap-bottom-dock" role="tablist">
+      <button type="button" class="ap-dock-btn active" data-tab="workspace"><span class="ap-dock-ico">⚡</span><span>Studio</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="vault"><span class="ap-dock-ico">🗂️</span><span>Vault</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="edge"><span class="ap-dock-ico">💎</span><span>Free Edge</span></button>
+    </nav>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
