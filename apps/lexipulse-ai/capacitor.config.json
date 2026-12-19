@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.lexipulseai",
+  "appName": "Lexipulse Ai",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

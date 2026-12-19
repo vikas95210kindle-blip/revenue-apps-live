@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.pdfpressnoads",
+  "appName": "Pdfpress Noads",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

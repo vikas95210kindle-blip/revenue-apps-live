@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.splitzenupi",
+  "appName": "Splitzen Upi",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

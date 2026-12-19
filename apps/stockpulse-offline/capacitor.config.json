@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.stockpulseoffline",
+  "appName": "Inventory Barcode Stock AI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

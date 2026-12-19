@@ -1,0 +1,13 @@
+{
+  "name": "ChronoBill Pro",
+  "short_name": "ChronoBill",
+  "description": "Live freelance billable stopwatch timer, instant UPI QR invoice & timesheet CSV.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#04060c",
+  "theme_color": "#04060c",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

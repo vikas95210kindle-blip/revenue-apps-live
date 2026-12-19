@@ -1,0 +1,3 @@
+# Pure Sun Studio Authorized Digital Sellers (app-ads.txt)
+# Update ADMOB_PUBLISHER_ID before publishing AdMob production units.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

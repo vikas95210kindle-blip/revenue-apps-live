@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.cashpulse",
+  "appName": "CashPulse Voice",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.briefnotevoice",
+  "appName": "Meeting Voice Action Items AI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

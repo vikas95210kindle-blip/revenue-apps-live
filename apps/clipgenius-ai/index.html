@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-os="pixel" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>ClipGenius Pro — Smart Clipboard Vault &amp; Text Transformer</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ap-shell">
+    <header class="ap-header">
+      <div class="ap-brand">
+        <div id="brand-icon-host" class="ap-brand-icon"></div>
+        <div style="min-width:0;">
+          <h1 class="ap-brand-title">ClipGenius Pro</h1>
+          <p class="ap-brand-sub">8-in-1 Text Transform &bull; Variable Snippets</p>
+        </div>
+      </div>
+      <div class="ap-header-right">
+        <div id="native-os-switch"></div>
+        <button type="button" id="pro-btn" class="ap-pro-btn">UNLOCK PRO</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="tab-studio" class="ap-panel active">
+        <div class="ap-hero ap-gloss-sheen">
+          <div>
+            <div class="ap-hero-eyebrow">⚡ High-Gloss Commercial Suite</div>
+            <h2 class="ap-hero-title">8-in-1 Share Sheet Studio</h2>
+            <p class="ap-hero-desc">1 live transform preview included. Upgrade to Pro Pass for unlimited transforms &amp; snippet vault.</p>
+          </div>
+          <div id="hero-gauge"></div>
+        </div>
+
+        <div class="ap-card ap-gloss-sheen">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Paste / Share Text</h3>
+            <span id="quota-badge" class="ap-badge ap-badge-gold">1 Preview</span>
+          </div>
+          <div class="sample-row">
+            <button type="button" id="paste-btn" class="ap-chip accent">📥 Paste Clipboard</button>
+            <button type="button" class="ap-chip" data-sample="Hi sir kal 3 baje tak quote bhej denge, Rs 14,500 final hai. Call me at +91 98300-11223 or OTP 492811. Track: https://example.com/offer?utm_source=fb&utm_medium=cpc&fbclid=xyz123">Messy Hinglish + UTM</button>
+            <button type="button" class="ap-chip" data-sample="Meeting notes: Need to send GST invoice to Priya by 4pm, verify server backup with Raj, collect 5000 advance via UPI, and publish Android APK on GitHub.">Meeting Dump</button>
+          </div>
+          <textarea id="clip-input" class="ap-textarea" rows="4" placeholder="Paste messy WhatsApp chats, links with UTM params, emails, or JSON..."></textarea>
+          <div class="burn-row">
+            <label class="toggle-lbl"><input type="checkbox" id="burn-toggle" /> 🔥 Sensitive Mode (15-min auto-burn in vault)</label>
+          </div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">8 Instant 1-Tap Transforms</h3>
+            <span id="engine-mode-lbl" class="muted-sm">Offline Instant Engine</span>
+          </div>
+          <div class="transform-grid" id="transform-grid">
+            <button type="button" class="ap-btn t-btn" data-op="extract">🔐 Contacts, OTP &amp; ₹/$</button>
+            <button type="button" class="ap-btn t-btn" data-op="summary">⚡ 3-Bullet Summary</button>
+            <button type="button" class="ap-btn t-btn" data-op="whatsapp">💬 WhatsApp Reply</button>
+            <button type="button" class="ap-btn t-btn" data-op="email">✉️ Email Polish</button>
+            <button type="button" class="ap-btn t-btn" data-op="utm">🔗 Strip UTM Links</button>
+            <button type="button" class="ap-btn t-btn" data-op="checklist">✅ Action Checklist</button>
+            <button type="button" class="ap-btn t-btn" data-op="jsoncsv">🧩 JSON / CSV Format</button>
+            <button type="button" class="ap-btn t-btn" data-op="hinglish">🌐 Hinglish &rarr; English</button>
+          </div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Transformed Result</h3>
+            <div class="mini-row">
+              <button type="button" id="copy-out-btn" class="ap-btn ap-btn-mini ap-btn-primary">Copy</button>
+              <button type="button" id="save-clip-btn" class="ap-btn ap-btn-mini">Save</button>
+              <button type="button" id="wa-out-btn" class="ap-btn ap-btn-mini">WhatsApp</button>
+            </div>
+          </div>
+          <pre id="clip-output" class="output-pre">Tap any transform above to convert text instantaneously.</pre>
+        </div>
+
+        <div id="partner-offer-slot"></div>
+        <div id="native-ad-slot"></div>
+      </section>
+
+      <section id="tab-snippets" class="ap-panel">
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Live Slot Variables</h3>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="field-lbl" for="slot-name">{name}</label>
+              <input id="slot-name" class="ap-input" type="text" value="Priya" />
+            </div>
+            <div>
+              <label class="field-lbl" for="slot-amount">{amount}</label>
+              <input id="slot-amount" class="ap-input" type="text" value="₹3,500" />
+            </div>
+            <div>
+              <label class="field-lbl" for="slot-link">{link}</label>
+              <input id="slot-link" class="ap-input" type="text" value="upi://pay?pa=fourseasonsateliers@okaxis" />
+            </div>
+          </div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Pinned Quick-Reply Snippets</h3>
+            <button type="button" id="toggle-add-snp" class="ap-btn ap-btn-mini">+ New</button>
+          </div>
+          <div id="add-snp-form" style="display:none;margin-bottom:10px;gap:6px;">
+            <input id="new-snp-title" class="ap-input" type="text" placeholder="Snippet Title (e.g. UPI Booking)" />
+            <input id="new-snp-body" class="ap-input" type="text" placeholder="Hi {name}, please send {amount} via {link}" />
+            <button type="button" id="save-new-snp" class="ap-btn ap-btn-primary ap-btn-mini">Save Snippet</button>
+          </div>
+          <div id="snippets-list" class="stack"></div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Clipboard Vault &amp; Auto-Burn OTPs</h3>
+            <button type="button" id="purge-expired-btn" class="ap-btn ap-btn-mini">Purge Expired</button>
+          </div>
+          <div id="vault-list" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="ap-panel">
+        <div id="free-arbitrage-slot"></div>
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Optional Cloud Gemini AI Key</h3>
+          </div>
+          <p class="muted-sm" style="margin-top:0;">
+            ClipGenius runs 100% offline with zero data sent externally. Optionally paste your own Gemini key for cloud LLM rewrites.
+          </p>
+          <input id="gemini-key" class="ap-input" type="password" placeholder="AIza... (stored only on your device)" />
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" id="save-ai-btn" class="ap-btn ap-btn-primary ap-btn-mini">Save AI Settings</button>
+            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +1 Credit Ad</button>
+            <button type="button" id="restore-purchases-btn" class="ap-btn ap-btn-mini">♻️ Restore Purchases</button>
+          </div>
+          <div class="ap-legal-footer">
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/clipgenius-ai/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/clipgenius-ai/terms.html" target="_blank" rel="noopener">Terms</a>
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/support.html" target="_blank" rel="noopener">Support</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="ap-bottom-dock" role="tablist">
+      <button type="button" class="ap-dock-btn active" data-tab="studio"><span class="ap-dock-ico">⚡</span><span>Studio</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="snippets"><span class="ap-dock-ico">📋</span><span>Snippets</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="settings"><span class="ap-dock-ico">💎</span><span>Pro &amp; AI</span></button>
+    </nav>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

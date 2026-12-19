@@ -1,0 +1,39 @@
+:root { --ap-accent: #10b981; }
+.field-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--ap-muted); margin-bottom: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.timer-clock-box {
+  text-align: center;
+  padding: 16px 12px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  margin-bottom: 12px;
+}
+.timer-digits {
+  font-family: var(--ap-mono);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+.timer-live-earn {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fbbf24;
+  margin-top: 4px;
+}
+.timer-controls { display: grid; grid-template-columns: 1.2fr 1.1fr 0.7fr; gap: 8px; }
+.quick-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.qr-row { display: flex; align-items: center; gap: 12px; }
+.qr-pad { background: #ffffff; padding: 6px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; }
+.session-item {
+  background: var(--ap-surface-2);
+  border: 1px solid var(--ap-border);
+  border-radius: 16px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+.session-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; font-size: 13.5px; }
+.session-meta { font-size: 11px; color: var(--ap-muted); }
+.session-actions { display: flex; gap: 6px; flex-wrap: wrap; }

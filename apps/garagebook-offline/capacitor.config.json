@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.garagebookoffline",
+  "appName": "Garagebook Offline",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

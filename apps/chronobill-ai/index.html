@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-os="pixel" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>ChronoBill Pro — Freelance Billable Timer &amp; Instant UPI Invoice</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ap-shell">
+    <header class="ap-header">
+      <div class="ap-brand">
+        <div id="brand-icon-host" class="ap-brand-icon"></div>
+        <div style="min-width:0;">
+          <h1 class="ap-brand-title">ChronoBill Pro</h1>
+          <p class="ap-brand-sub">Live Billable Timer &bull; UPI QR &bull; Timesheet CSV</p>
+        </div>
+      </div>
+      <div class="ap-header-right">
+        <div id="native-os-switch"></div>
+        <button type="button" id="pro-pill" class="ap-pro-btn">UNLOCK PRO</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: LIVE BILLABLE STOPWATCH -->
+      <section id="tab-timer" class="ap-panel active">
+        <div class="ap-hero ap-gloss-sheen">
+          <div>
+            <div class="ap-hero-eyebrow">⏱️ Live Billable Revenue Engine</div>
+            <h2 class="ap-hero-title" id="hero-billable-total">₹0 Billable Logged</h2>
+            <p class="ap-hero-desc">Track every consulting minute live and convert straight into a scannable UPI QR + WhatsApp bill.</p>
+          </div>
+          <div id="hero-gauge"></div>
+        </div>
+
+        <div class="ap-card ap-gloss-sheen timer-stage">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Live Stopwatch &amp; Earnings Ticker</h3>
+            <span id="quota-badge" class="ap-badge ap-badge-gold">1 Preview</span>
+          </div>
+
+          <div class="timer-clock-box">
+            <div class="timer-digits" id="timer-display">00:00:00</div>
+            <div class="timer-live-earn" id="timer-live-earn">₹0.00 earned this session</div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" id="timer-toggle-btn" class="ap-btn ap-btn-primary">▶ Start Timer</button>
+            <button type="button" id="timer-log-btn" class="ap-btn ap-btn-gold">💾 Log Session</button>
+            <button type="button" id="timer-reset-btn" class="ap-btn">↺ Reset</button>
+          </div>
+
+          <div class="quick-add-row">
+            <span style="font-size:11px;color:var(--ap-muted);">Quick add:</span>
+            <button type="button" class="ap-chip accent" data-add-mins="15">+15m</button>
+            <button type="button" class="ap-chip accent" data-add-mins="30">+30m</button>
+            <button type="button" class="ap-chip accent" data-add-mins="60">+1h</button>
+            <button type="button" class="ap-chip" data-add-mins="120">+2h</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div>
+              <label class="field-lbl" for="client-name">Client / Project</label>
+              <input id="client-name" class="ap-input" type="text" value="Apex Clinic Retainer" placeholder="Client or Sprint Name" />
+            </div>
+            <div>
+              <label class="field-lbl" for="hourly-rate">Hourly Rate</label>
+              <div style="display:flex;gap:6px;">
+                <select id="currency-select" class="ap-select" style="width:74px;">
+                  <option value="₹">₹</option>
+                  <option value="$">$</option>
+                </select>
+                <input id="hourly-rate" class="ap-input" type="number" min="1" value="1500" />
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;">
+            <label class="field-lbl" for="task-note">Deliverable / Task Note</label>
+            <input id="task-note" class="ap-input" type="text" value="Mobile App UI Architecture & API Setup" placeholder="What did you build?" />
+          </div>
+        </div>
+
+        <div class="ap-card" id="instant-bill-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Instant Session UPI QR &amp; WhatsApp Bill</h3>
+            <span class="ap-badge" id="bill-amt-pill">₹0</span>
+          </div>
+          <div class="qr-row">
+            <div id="session-qr-box" class="qr-pad"></div>
+            <div style="flex:1;min-width:0;display:grid;gap:8px;">
+              <div style="font-size:12px;color:var(--ap-muted);">Collect payment immediately after stopping the clock.</div>
+              <button type="button" id="wa-bill-btn" class="ap-btn ap-btn-primary">💬 Send WhatsApp Bill</button>
+              <a id="upi-bill-link" href="#" class="ap-btn" style="text-decoration:none;">📲 Open GPay / UPI</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="partner-offer-slot"></div>
+      </section>
+
+      <!-- TAB 2: BILLABLE TIMESHEET VAULT -->
+      <section id="tab-vault" class="ap-panel">
+        <div class="ap-kpi-grid">
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Total Hours</span><strong id="kpi-hours">0.0h</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Unbilled</span><strong id="kpi-unbilled" style="color:#fbbf24;">₹0</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Paid Cash</span><strong id="kpi-paid">₹0</strong></div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Logged Billable Sessions</h3>
+            <button type="button" id="export-csv-btn" class="ap-btn ap-btn-mini ap-btn-primary">Export CSV</button>
+          </div>
+          <div id="sessions-list" class="ap-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRO PASS & LEGAL -->
+      <section id="tab-pro" class="ap-panel">
+        <div id="revenue-pulse-slot"></div>
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Commercial Pro &amp; Credits</h3>
+            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +1 Credit Ad</button>
+          </div>
+          <p style="font-size:12px;color:var(--ap-muted);margin:0 0 10px;">
+            1 billable session preview included. Activate ChronoBill Pro for unlimited client timers, instant UPI billing &amp; Accountant CSVs.
+          </p>
+          <div style="display:grid;gap:8px;">
+            <button type="button" id="open-pro-btn" class="ap-btn ap-btn-gold">👑 Activate ChronoBill Pro</button>
+            <button type="button" id="restore-purchases-btn" class="ap-btn">♻️ Restore Store Purchases</button>
+          </div>
+          <div class="ap-legal-footer">
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/chronobill-ai/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/chronobill-ai/terms.html" target="_blank" rel="noopener">Terms</a>
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/support.html" target="_blank" rel="noopener">Support</a>
+          </div>
+        </div>
+        <div id="native-ad-slot"></div>
+      </section>
+    </main>
+
+    <nav class="ap-bottom-dock" role="tablist">
+      <button type="button" class="ap-dock-btn active" data-tab="timer"><span class="ap-dock-ico">⏱️</span><span>Timer</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="vault"><span class="ap-dock-ico">🗂️</span><span>Timesheet (<span id="session-count">0</span>)</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="pro"><span class="ap-dock-ico">💎</span><span>Pro Vault</span></button>
+    </nav>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

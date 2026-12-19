@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.streakpulsecoach",
+  "appName": "Streakpulse Coach",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

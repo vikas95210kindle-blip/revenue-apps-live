@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-os="pixel" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040a12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>MileVault Tax Pro — GPS Mileage Logbook &amp; Tax Deduction Tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ap-shell">
+    <header class="ap-header">
+      <div class="ap-brand">
+        <div id="brand-icon-host" class="ap-brand-icon"></div>
+        <div style="min-width:0;">
+          <h1 class="ap-brand-title">MileVault Tax Pro</h1>
+          <p class="ap-brand-sub">GPS Mileage Logbook &bull; IRS &amp; India Tax CSV</p>
+        </div>
+      </div>
+      <div class="ap-header-right">
+        <div id="native-os-switch"></div>
+        <button type="button" id="pro-pill" class="ap-pro-btn">UNLOCK PRO</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: GPS & ODOMETER TRIP LOGGER -->
+      <section id="tab-drive" class="ap-panel active">
+        <div class="ap-hero ap-gloss-sheen">
+          <div>
+            <div class="ap-hero-eyebrow">🚗 Commercial Mileage Deduction Engine</div>
+            <h2 class="ap-hero-title" id="hero-tax-saved">₹0 Tax Deduction Logged</h2>
+            <p class="ap-hero-desc">Track business drives via live GPS or odometer and export IRS / CA audit-ready mileage CSVs.</p>
+          </div>
+          <div id="hero-gauge"></div>
+        </div>
+
+        <div class="ap-kpi-grid">
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Business Dist.</span><strong id="kpi-biz-dist">0 km</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Tax Deduction</span><strong id="kpi-deduction" style="color:#fbbf24;">₹0</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Trips Logged</span><strong id="kpi-trips" style="color:#38bdf8;">0</strong></div>
+        </div>
+
+        <div class="ap-card ap-gloss-sheen">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Log Business or Client Drive</h3>
+            <span id="quota-badge" class="ap-badge ap-badge-gold">1 Preview</span>
+          </div>
+
+          <div class="gps-banner">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase;">Live On-Device GPS Tracker</div>
+              <div id="gps-status" style="font-size:12px;color:var(--ap-muted);margin-top:2px;">Idle &bull; Tap Start GPS Drive or enter distance below</div>
+            </div>
+            <button type="button" id="gps-toggle-btn" class="ap-btn ap-btn-primary ap-btn-mini">📍 Start GPS</button>
+          </div>
+
+          <div style="margin-top:10px;">
+            <label class="field-lbl" for="rate-preset">Tax Deduction Rate Preset</label>
+            <select id="rate-preset" class="ap-select">
+              <option value="in_car">India Business Car — ₹18 / km</option>
+              <option value="in_bike">India Business 2-Wheeler — ₹10 / km</option>
+              <option value="us_irs">US IRS Standard 2026 — $0.70 / mi</option>
+              <option value="custom">Custom Commercial Rate</option>
+            </select>
+          </div>
+
+          <div class="quick-dist-row">
+            <button type="button" class="ap-chip accent" data-dist="8">8 km/mi</button>
+            <button type="button" class="ap-chip accent" data-dist="25">25 km/mi</button>
+            <button type="button" class="ap-chip accent" data-dist="60">60 km/mi</button>
+            <button type="button" class="ap-chip" data-dist="120">120 km/mi</button>
+          </div>
+
+          <div class="grid-3" style="margin-top:10px;">
+            <div>
+              <label class="field-lbl" for="trip-dist">Distance (<span id="unit-lbl">km</span>)</label>
+              <input id="trip-dist" class="ap-input" type="number" step="0.1" min="0.1" value="25" />
+            </div>
+            <div>
+              <label class="field-lbl" for="trip-rate">Rate / <span id="unit-rate-lbl">km</span></label>
+              <input id="trip-rate" class="ap-input" type="number" step="0.01" min="0.01" value="18" />
+            </div>
+            <div>
+              <label class="field-lbl" for="trip-purpose">Purpose</label>
+              <select id="trip-purpose" class="ap-select">
+                <option value="Business">Business</option>
+                <option value="Client Visit">Client Visit</option>
+                <option value="Delivery">Delivery</option>
+                <option value="Personal">Personal (Non-Tax)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <label class="field-lbl" for="trip-route">Route / Start &rarr; End</label>
+              <input id="trip-route" class="ap-input" type="text" value="Office → Client Site (Salt Lake)" placeholder="Start → Destination" />
+            </div>
+            <div>
+              <label class="field-lbl" for="trip-vehicle">Vehicle / Odometer Note</label>
+              <input id="trip-vehicle" class="ap-input" type="text" value="WB-06 Car • Odo 42,180" placeholder="Car / Bike / Odo" />
+            </div>
+          </div>
+
+          <div class="deduction-preview">
+            <span>Estimated Tax Deduction for This Trip</span>
+            <strong id="live-trip-deduction">₹450.00</strong>
+          </div>
+
+          <button type="button" id="log-trip-btn" class="ap-btn ap-btn-primary" style="width:100%;margin-top:10px;">✅ Save Trip to Tax Logbook</button>
+        </div>
+
+        <div id="partner-offer-slot"></div>
+      </section>
+
+      <!-- TAB 2: TAX LOGBOOK VAULT -->
+      <section id="tab-logbook" class="ap-panel">
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Audit-Ready Mileage Logbook</h3>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="wa-report-btn" class="ap-btn ap-btn-mini">WhatsApp</button>
+              <button type="button" id="export-csv-btn" class="ap-btn ap-btn-mini ap-btn-primary">Tax CSV</button>
+            </div>
+          </div>
+          <div id="trips-list" class="ap-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRO PASS & LEGAL -->
+      <section id="tab-pro" class="ap-panel">
+        <div id="revenue-pulse-slot"></div>
+        <div class="ap-card">
+          <div class="ap-card-head">
+            <h3 class="ap-card-title">Commercial Pro &amp; Credits</h3>
+            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +1 Credit Ad</button>
+          </div>
+          <p style="font-size:12px;color:var(--ap-muted);margin:0 0 10px;">
+            1 trip preview included. Upgrade to MileVault Tax Pro for unlimited business drives, GPS tracking &amp; IRS/CA Accountant CSVs.
+          </p>
+          <div style="display:grid;gap:8px;">
+            <button type="button" id="open-pro-btn" class="ap-btn ap-btn-gold">👑 Activate MileVault Pro</button>
+            <button type="button" id="restore-purchases-btn" class="ap-btn">♻️ Restore Store Purchases</button>
+          </div>
+          <div class="ap-legal-footer">
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/milevault-tax/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/milevault-tax/terms.html" target="_blank" rel="noopener">Terms</a>
+            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/support.html" target="_blank" rel="noopener">Support</a>
+          </div>
+        </div>
+        <div id="native-ad-slot"></div>
+      </section>
+    </main>
+
+    <nav class="ap-bottom-dock" role="tablist">
+      <button type="button" class="ap-dock-btn active" data-tab="drive"><span class="ap-dock-ico">🚗</span><span>Drive</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="logbook"><span class="ap-dock-ico">📊</span><span>Logbook (<span id="trip-count">0</span>)</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="pro"><span class="ap-dock-ico">💎</span><span>Pro Tax</span></button>
+    </nav>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

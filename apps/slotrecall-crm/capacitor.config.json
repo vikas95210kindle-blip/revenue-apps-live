@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.slotrecallcrm",
+  "appName": "Slotrecall Crm",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

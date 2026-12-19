@@ -1,0 +1,75 @@
+:root {
+  --ap-accent: #f59e0b;
+  --ap-accent-ink: #1c1917;
+  --ap-accent-soft: rgba(245, 158, 11, 0.18);
+}
+.muted-sm { font-size: 11.5px; color: var(--ap-muted); line-height: 1.45; }
+.btn-row { display: flex; gap: 8px; }
+.btn-upload {
+  flex: 1;
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+.canvas-wrap {
+  margin-top: 10px;
+  background: #080d1a;
+  border: 1px solid var(--ap-border);
+  border-radius: 16px;
+  padding: 6px;
+  text-align: center;
+}
+#receipt-canvas { max-width: 100%; height: auto; border-radius: 10px; }
+.filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.filter-btn { font-size: 11px; padding: 8px 6px; }
+.filter-btn.active {
+  border-color: var(--ap-accent);
+  color: var(--ap-accent);
+  background: var(--ap-accent-soft);
+}
+.select-sm { width: auto; padding: 6px 9px; font-size: 12px; }
+.field-lbl { display: block; font-size: 11px; color: var(--ap-muted); margin-bottom: 4px; font-weight: 600; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stack { display: grid; gap: 8px; }
+.vault-list { display: grid; gap: 8px; }
+.vault-item {
+  background: var(--ap-surface-2);
+  border: 1px solid var(--ap-border);
+  border-radius: 14px;
+  padding: 11px;
+  font-size: 12px;
+}
+.vault-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.badge.ok { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+.badge.soon { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+.badge.tax { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.dossier-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 22, 0.78);
+  z-index: 9000;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dossier-sheet {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 22px;
+  padding: 16px;
+}
+@media print {
+  .ap-shell > :not(#dossier-modal) { display: none !important; }
+  .dossier-overlay { position: static; background: #fff; padding: 0; }
+  .dossier-sheet .btn-row, #close-dossier-btn { display: none !important; }
+}

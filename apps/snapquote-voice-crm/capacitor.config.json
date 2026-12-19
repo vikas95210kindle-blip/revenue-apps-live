@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.snapquote",
+  "appName": "SnapQuote Pro",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

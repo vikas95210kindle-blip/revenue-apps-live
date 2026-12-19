@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.deepflowfocus",
+  "appName": "Focus Pomodoro Distraction AI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

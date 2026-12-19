@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.chronobillai",
+  "appName": "ChronoBill Pro",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

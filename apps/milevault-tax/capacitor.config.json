@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.milevaulttax",
+  "appName": "MileVault Tax Pro",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "appId": "com.revenueapps.notibrief",
+  "appName": "NotiBrief AI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060c" />
+  <title>Pure Sun Revenue Apps — Live Android APKs &amp; Mobile Storefront</title>
+  <style>
+    :root {
+      --bg: #04060c;
+      --card: linear-gradient(155deg, rgba(30, 36, 52, 0.92), rgba(12, 16, 26, 0.96));
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% -10%, rgba(16, 185, 129, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 6%, rgba(251, 191, 36, 0.16), transparent 38%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Google Sans", Roboto, sans-serif;
+      padding: 18px 14px 48px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 18px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+    .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin: 6px 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+    .sub { margin: 0 0 16px; color: #d1d5db; font-size: 14px; line-height: 1.5; max-width: 680px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #34d399, #10b981, #059669);
+      color: #022c22;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.38);
+    }
+    .btn.gold {
+      background: linear-gradient(135deg, #fde68a, #fbbf24, #d97706);
+      color: #1c1202;
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35);
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { .qr-grid { grid-template-columns: 1fr; } }
+    .qr-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .qr-pad { background: #ffffff; padding: 7px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; }
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .app-card.flagship { border-color: rgba(251, 191, 36, 0.5); }
+    .card-head { display: flex; align-items: center; gap: 11px; }
+    .app-icon { border-radius: 12px; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .cat-pill { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .price-pill { font-size: 10px; font-weight: 800; color: var(--gold); }
+    .app-card h3 { margin: 0; font-size: 16.5px; }
+    .app-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card-actions .btn { flex: 1; padding: 9px 11px; font-size: 12px; }
+    .card-legal { font-size: 11px; color: var(--muted); }
+    .card-legal a { color: #cbd5e1; text-decoration: none; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--border); }
+    .footer a { color: #34d399; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">💎 Pure Sun Studio &bull; Production Mobile Suite v4</div>
+      <h1>SnapQuote Pro + 23 Commercial Android &amp; iOS Apps</h1>
+      <p class="sub">Install directly on Android as signed native APKs or launch immediately as offline-capable Apple iOS 18 / Google Pixel Material 3 apps. Store-policy compliant, zero forced logins, live UPI POS + GST invoicing + GPS tax logbook + billable timer.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="./apps/snapquote-voice-crm/">⚡ Launch SnapQuote Pro</a>
+        <a class="btn gold" href="https://github.com/vikas95210kindle-blip/revenue-apps-live/releases/download/v2.0/snapquote-pro.apk">📲 Download Signed Android APK</a>
+        <a class="btn" href="./support.html">🛡️ Support &amp; Privacy Center</a>
+      </div>
+    </section>
+
+    <section class="qr-grid">
+      <div class="qr-card">
+        <div class="qr-pad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="132" height="132" shape-rendering="crispEdges" role="img" aria-label="Open SnapQuote Pro on Phone"><rect width="45" height="45" fill="#ffffff"/><rect x="4" y="4" width="1" height="1" fill="#000000"/><rect x="5" y="4" width="1" height="1" fill="#000000"/><rect x="6" y="4" width="1" height="1" fill="#000000"/><rect x="7" y="4" width="1" height="1" fill="#000000"/><rect x="8" y="4" width="1" height="1" fill="#000000"/><rect x="9" y="4" width="1" height="1" fill="#000000"/><rect x="10" y="4" width="1" height="1" fill="#000000"/><rect x="13" y="4" width="1" height="1" fill="#000000"/><rect x="19" y="4" width="1" height="1" fill="#000000"/><rect x="20" y="4" width="1" height="1" fill="#000000"/><rect x="23" y="4" width="1" height="1" fill="#000000"/><rect x="24" y="4" width="1" height="1" fill="#000000"/><rect x="25" y="4" width="1" height="1" fill="#000000"/><rect x="26" y="4" width="1" height="1" fill="#000000"/><rect x="27" y="4" width="1" height="1" fill="#000000"/><rect x="30" y="4" width="1" height="1" fill="#000000"/><rect x="32" y="4" width="1" height="1" fill="#000000"/><rect x="34" y="4" width="1" height="1" fill="#000000"/><rect x="35" y="4" width="1" height="1" fill="#000000"/><rect x="36" y="4" width="1" height="1" fill="#000000"/><rect x="37" y="4" width="1" height="1" fill="#000000"/><rect x="38" y="4" width="1" height="1" fill="#000000"/><rect x="39" y="4" width="1" height="1" fill="#000000"/><rect x="40" y="4" width="1" height="1" fill="#000000"/><rect x="4" y="5" width="1" height="1" fill="#000000"/><rect x="10" y="5" width="1" height="1" fill="#000000"/><rect x="12" y="5" width="1" height="1" fill="#000000"/><rect x="13" y="5" width="1" height="1" fill="#000000"/><rect x="15" y="5" width="1" height="1" fill="#000000"/><rect x="16" y="5" width="1" height="1" fill="#000000"/><rect x="24" y="5" width="1" height="1" fill="#000000"/><rect x="25" y="5" width="1" height="1" fill="#000000"/><rect x="28" y="5" width="1" height="1" fill="#000000"/><rect x="30" y="5" width="1" height="1" fill="#000000"/><rect x="31" y="5" width="1" height="1" fill="#000000"/><rect x="32" y="5" width="1" height="1" fill="#000000"/><rect x="34" y="5" width="1" height="1" fill="#000000"/><rect x="40" y="5" width="1" height="1" fill="#000000"/><rect x="4" y="6" width="1" height="1" fill="#000000"/><rect x="6" y="6" width="1" height="1" fill="#000000"/><rect x="7" y="6" width="1" height="1" fill="#000000"/><rect x="8" y="6" width="1" height="1" fill="#000000"/><rect x="10" y="6" width="1" height="1" fill="#000000"/><rect x="13" y="6" width="1" height="1" fill="#000000"/><rect x="14" y="6" width="1" height="1" fill="#000000"/><rect x="15" y="6" width="1" height="1" fill="#000000"/><rect x="18" y="6" width="1" height="1" fill="#000000"/><rect x="20" y="6" width="1" height="1" fill="#000000"/><rect x="25" y="6" width="1" height="1" fill="#000000"/><rect x="28" y="6" width="1" height="1" fill="#000000"/><rect x="31" y="6" width="1" height="1" fill="#000000"/><rect x="34" y="6" width="1" height="1" fill="#000000"/><rect x="36" y="6" width="1" height="1" fill="#000000"/><rect x="37" y="6" width="1" height="1" fill="#000000"/><rect x="38" y="6" width="1" height="1" fill="#000000"/><rect x="40" y="6" width="1" height="1" fill="#000000"/><rect x="4" y="7" width="1" height="1" fill="#000000"/><rect x="6" y="7" width="1" height="1" fill="#000000"/><rect x="7" y="7" width="1" height="1" fill="#000000"/><rect x="8" y="7" width="1" height="1" fill="#000000"/><rect x="10" y="7" width="1" height="1" fill="#000000"/><rect x="12" y="7" width="1" height="1" fill="#000000"/><rect x="13" y="7" width="1" height="1" fill="#000000"/><rect x="15" y="7" width="1" height="1" fill="#000000"/><rect x="20" y="7" width="1" height="1" fill="#000000"/><rect x="21" y="7" width="1" height="1" fill="#000000"/><rect x="24" y="7" width="1" height="1" fill="#000000"/><rect x="26" y="7" width="1" height="1" fill="#000000"/><rect x="29" y="7" width="1" height="1" fill="#000000"/><rect x="30" y="7" width="1" height="1" fill="#000000"/><rect x="34" y="7" width="1" height="1" fill="#000000"/><rect x="36" y="7" width="1" height="1" fill="#000000"/><rect x="37" y="7" width="1" height="1" fill="#000000"/><rect x="38" y="7" width="1" height="1" fill="#000000"/><rect x="40" y="7" width="1" height="1" fill="#000000"/><rect x="4" y="8" width="1" height="1" fill="#000000"/><rect x="6" y="8" width="1" height="1" fill="#000000"/><rect x="7" y="8" width="1" height="1" fill="#000000"/><rect x="8" y="8" width="1" height="1" fill="#000000"/><rect x="10" y="8" width="1" height="1" fill="#000000"/><rect x="14" y="8" width="1" height="1" fill="#000000"/><rect x="16" y="8" width="1" height="1" fill="#000000"/><rect x="17" y="8" width="1" height="1" fill="#000000"/><rect x="18" y="8" width="1" height="1" fill="#000000"/><rect x="19" y="8" width="1" height="1" fill="#000000"/><rect x="21" y="8" width="1" height="1" fill="#000000"/><rect x="22" y="8" width="1" height="1" fill="#000000"/><rect x="23" y="8" width="1" height="1" fill="#000000"/><rect x="24" y="8" width="1" height="1" fill="#000000"/><rect x="25" y="8" width="1" height="1" fill="#000000"/><rect x="26" y="8" width="1" height="1" fill="#000000"/><rect x="27" y="8" width="1" height="1" fill="#000000"/><rect x="29" y="8" width="1" height="1" fill="#000000"/><rect x="32" y="8" width="1" height="1" fill="#000000"/><rect x="34" y="8" width="1" height="1" fill="#000000"/><rect x="36" y="8" width="1" height="1" fill="#000000"/><rect x="37" y="8" width="1" height="1" fill="#000000"/><rect x="38" y="8" width="1" height="1" fill="#000000"/><rect x="40" y="8" width="1" height="1" fill="#000000"/><rect x="4" y="9" width="1" height="1" fill="#000000"/><rect x="10" y="9" width="1" height="1" fill="#000000"/><rect x="12" y="9" width="1" height="1" fill="#000000"/><rect x="14" y="9" width="1" height="1" fill="#000000"/><rect x="17" y="9" width="1" height="1" fill="#000000"/><rect x="18" y="9" width="1" height="1" fill="#000000"/><rect x="19" y="9" width="1" height="1" fill="#000000"/><rect x="20" y="9" width="1" height="1" fill="#000000"/><rect x="21" y="9" width="1" height="1" fill="#000000"/><rect x="31" y="9" width="1" height="1" fill="#000000"/><rect x="32" y="9" width="1" height="1" fill="#000000"/><rect x="34" y="9" width="1" height="1" fill="#000000"/><rect x="40" y="9" width="1" height="1" fill="#000000"/><rect x="4" y="10" width="1" height="1" fill="#000000"/><rect x="5" y="10" width="1" height="1" fill="#000000"/><rect x="6" y="10" width="1" height="1" fill="#000000"/><rect x="7" y="10" width="1" height="1" fill="#000000"/><rect x="8" y="10" width="1" height="1" fill="#000000"/><rect x="9" y="10" width="1" height="1" fill="#000000"/><rect x="10" y="10" width="1" height="1" fill="#000000"/><rect x="12" y="10" width="1" height="1" fill="#000000"/><rect x="14" y="10" width="1" height="1" fill="#000000"/><rect x="16" y="10" width="1" height="1" fill="#000000"/><rect x="18" y="10" width="1" height="1" fill="#000000"/><rect x="20" y="10" width="1" height="1" fill="#000000"/><rect x="22" y="10" width="1" height="1" fill="#000000"/><rect x="24" y="10" width="1" height="1" fill="#000000"/><rect x="26" y="10" width="1" height="1" fill="#000000"/><rect x="28" y="10" width="1" height="1" fill="#000000"/><rect x="30" y="10" width="1" height="1" fill="#000000"/><rect x="32" y="10" width="1" height="1" fill="#000000"/><rect x="34" y="10" width="1" height="1" fill="#000000"/><rect x="35" y="10" width="1" height="1" fill="#000000"/><rect x="36" y="10" width="1" height="1" fill="#000000"/><rect x="37" y="10" width="1" height="1" fill="#000000"/><rect x="38" y="10" width="1" height="1" fill="#000000"/><rect x="39" y="10" width="1" height="1" fill="#000000"/><rect x="40" y="10" width="1" height="1" fill="#000000"/><rect x="16" y="11" width="1" height="1" fill="#000000"/><rect x="17" y="11" width="1" height="1" fill="#000000"/><rect x="19" y="11" width="1" height="1" fill="#000000"/><rect x="25" y="11" width="1" height="1" fill="#000000"/><rect x="26" y="11" width="1" height="1" fill="#000000"/><rect x="28" y="11" width="1" height="1" fill="#000000"/><rect x="32" y="11" width="1" height="1" fill="#000000"/><rect x="4" y="12" width="1" height="1" fill="#000000"/><rect x="5" y="12" width="1" height="1" fill="#000000"/><rect x="6" y="12" width="1" height="1" fill="#000000"/><rect x="7" y="12" width="1" height="1" fill="#000000"/><rect x="8" y="12" width="1" height="1" fill="#000000"/><rect x="10" y="12" width="1" height="1" fill="#000000"/><rect x="11" y="12" width="1" height="1" fill="#000000"/><rect x="12" y="12" width="1" height="1" fill="#000000"/><rect x="13" y="12" width="1" height="1" fill="#000000"/><rect x="14" y="12" width="1" height="1" fill="#000000"/><rect x="16" y="12" width="1" height="1" fill="#000000"/><rect x="18" y="12" width="1" height="1" fill="#000000"/><rect x="19" y="12" width="1" height="1" fill="#000000"/><rect x="21" y="12" width="1" height="1" fill="#000000"/><rect x="24" y="12" width="1" height="1" fill="#000000"/><rect x="28" y="12" width="1" height="1" fill="#000000"/><rect x="29" y="12" width="1" height="1" fill="#000000"/><rect x="30" y="12" width="1" height="1" fill="#000000"/><rect x="31" y="12" width="1" height="1" fill="#000000"/><rect x="33" y="12" width="1" height="1" fill="#000000"/><rect x="35" y="12" width="1" height="1" fill="#000000"/><rect x="37" y="12" width="1" height="1" fill="#000000"/><rect x="39" y="12" width="1" height="1" fill="#000000"/><rect x="5" y="13" width="1" height="1" fill="#000000"/><rect x="6" y="13" width="1" height="1" fill="#000000"/><rect x="8" y="13" width="1" height="1" fill="#000000"/><rect x="12" y="13" width="1" height="1" fill="#000000"/><rect x="13" y="13" width="1" height="1" fill="#000000"/><rect x="19" y="13" width="1" height="1" fill="#000000"/><rect x="20" y="13" width="1" height="1" fill="#000000"/><rect x="23" y="13" width="1" height="1" fill="#000000"/><rect x="24" y="13" width="1" height="1" fill="#000000"/><rect x="27" y="13" width="1" height="1" fill="#000000"/><rect x="30" y="13" width="1" height="1" fill="#000000"/><rect x="32" y="13" width="1" height="1" fill="#000000"/><rect x="35" y="13" width="1" height="1" fill="#000000"/><rect x="37" y="13" width="1" height="1" fill="#000000"/><rect x="38" y="13" width="1" height="1" fill="#000000"/><rect x="39" y="13" width="1" height="1" fill="#000000"/><rect x="4" y="14" width="1" height="1" fill="#000000"/><rect x="7" y="14" width="1" height="1" fill="#000000"/><rect x="9" y="14" width="1" height="1" fill="#000000"/><rect x="10" y="14" width="1" height="1" fill="#000000"/><rect x="12" y="14" width="1" height="1" fill="#000000"/><rect x="14" y="14" width="1" height="1" fill="#000000"/><rect x="15" y="14" width="1" height="1" fill="#000000"/><rect x="16" y="14" width="1" height="1" fill="#000000"/><rect x="24" y="14" width="1" height="1" fill="#000000"/><rect x="25" y="14" width="1" height="1" fill="#000000"/><rect x="26" y="14" width="1" height="1" fill="#000000"/><rect x="30" y="14" width="1" height="1" fill="#000000"/><rect x="31" y="14" width="1" height="1" fill="#000000"/><rect x="37" y="14" width="1" height="1" fill="#000000"/><rect x="38" y="14" width="1" height="1" fill="#000000"/><rect x="40" y="14" width="1" height="1" fill="#000000"/><rect x="11" y="15" width="1" height="1" fill="#000000"/><rect x="13" y="15" width="1" height="1" fill="#000000"/><rect x="15" y="15" width="1" height="1" fill="#000000"/><rect x="18" y="15" width="1" height="1" fill="#000000"/><rect x="20" y="15" width="1" height="1" fill="#000000"/><rect x="22" y="15" width="1" height="1" fill="#000000"/><rect x="25" y="15" width="1" height="1" fill="#000000"/><rect x="26" y="15" width="1" height="1" fill="#000000"/><rect x="30" y="15" width="1" height="1" fill="#000000"/><rect x="32" y="15" width="1" height="1" fill="#000000"/><rect x="33" y="15" width="1" height="1" fill="#000000"/><rect x="37" y="15" width="1" height="1" fill="#000000"/><rect x="39" y="15" width="1" height="1" fill="#000000"/><rect x="4" y="16" width="1" height="1" fill="#000000"/><rect x="5" y="16" width="1" height="1" fill="#000000"/><rect x="7" y="16" width="1" height="1" fill="#000000"/><rect x="8" y="16" width="1" height="1" fill="#000000"/><rect x="9" y="16" width="1" height="1" fill="#000000"/><rect x="10" y="16" width="1" height="1" fill="#000000"/><rect x="15" y="16" width="1" height="1" fill="#000000"/><rect x="21" y="16" width="1" height="1" fill="#000000"/><rect x="26" y="16" width="1" height="1" fill="#000000"/><rect x="27" y="16" width="1" height="1" fill="#000000"/><rect x="28" y="16" width="1" height="1" fill="#000000"/><rect x="29" y="16" width="1" height="1" fill="#000000"/><rect x="30" y="16" width="1" height="1" fill="#000000"/><rect x="33" y="16" width="1" height="1" fill="#000000"/><rect x="34" y="16" width="1" height="1" fill="#000000"/><rect x="35" y="16" width="1" height="1" fill="#000000"/><rect x="36" y="16" width="1" height="1" fill="#000000"/><rect x="37" y="16" width="1" height="1" fill="#000000"/><rect x="38" y="16" width="1" height="1" fill="#000000"/><rect x="40" y="16" width="1" height="1" fill="#000000"/><rect x="6" y="17" width="1" height="1" fill="#000000"/><rect x="7" y="17" width="1" height="1" fill="#000000"/><rect x="8" y="17" width="1" height="1" fill="#000000"/><rect x="11" y="17" width="1" height="1" fill="#000000"/><rect x="16" y="17" width="1" height="1" fill="#000000"/><rect x="17" y="17" width="1" height="1" fill="#000000"/><rect x="18" y="17" width="1" height="1" fill="#000000"/><rect x="19" y="17" width="1" height="1" fill="#000000"/><rect x="22" y="17" width="1" height="1" fill="#000000"/><rect x="23" y="17" width="1" height="1" fill="#000000"/><rect x="24" y="17" width="1" height="1" fill="#000000"/><rect x="27" y="17" width="1" height="1" fill="#000000"/><rect x="28" y="17" width="1" height="1" fill="#000000"/><rect x="38" y="17" width="1" height="1" fill="#000000"/><rect x="39" y="17" width="1" height="1" fill="#000000"/><rect x="6" y="18" width="1" height="1" fill="#000000"/><rect x="7" y="18" width="1" height="1" fill="#000000"/><rect x="8" y="18" width="1" height="1" fill="#000000"/><rect x="10" y="18" width="1" height="1" fill="#000000"/><rect x="11" y="18" width="1" height="1" fill="#000000"/><rect x="13" y="18" width="1" height="1" fill="#000000"/><rect x="17" y="18" width="1" height="1" fill="#000000"/><rect x="18" y="18" width="1" height="1" fill="#000000"/><rect x="19" y="18" width="1" height="1" fill="#000000"/><rect x="20" y="18" width="1" height="1" fill="#000000"/><rect x="25" y="18" width="1" height="1" fill="#000000"/><rect x="26" y="18" width="1" height="1" fill="#000000"/><rect x="29" y="18" width="1" height="1" fill="#000000"/><rect x="31" y="18" width="1" height="1" fill="#000000"/><rect x="35" y="18" width="1" height="1" fill="#000000"/><rect x="38" y="18" width="1" height="1" fill="#000000"/><rect x="39" y="18" width="1" height="1" fill="#000000"/><rect x="40" y="18" width="1" height="1" fill="#000000"/><rect x="6" y="19" width="1" height="1" fill="#000000"/><rect x="7" y="19" width="1" height="1" fill="#000000"/><rect x="12" y="19" width="1" height="1" fill="#000000"/><rect x="13" y="19" width="1" height="1" fill="#000000"/><rect x="14" y="19" width="1" height="1" fill="#000000"/><rect x="16" y="19" width="1" height="1" fill="#000000"/><rect x="17" y="19" width="1" height="1" fill="#000000"/><rect x="20" y="19" width="1" height="1" fill="#000000"/><rect x="23" y="19" width="1" height="1" fill="#000000"/><rect x="24" y="19" width="1" height="1" fill="#000000"/><rect x="25" y="19" width="1" height="1" fill="#000000"/><rect x="31" y="19" width="1" height="1" fill="#000000"/><rect x="33" y="19" width="1" height="1" fill="#000000"/><rect x="34" y="19" width="1" height="1" fill="#000000"/><rect x="37" y="19" width="1" height="1" fill="#000000"/><rect x="40" y="19" width="1" height="1" fill="#000000"/><rect x="4" y="20" width="1" height="1" fill="#000000"/><rect x="5" y="20" width="1" height="1" fill="#000000"/><rect x="7" y="20" width="1" height="1" fill="#000000"/><rect x="8" y="20" width="1" height="1" fill="#000000"/><rect x="10" y="20" width="1" height="1" fill="#000000"/><rect x="11" y="20" width="1" height="1" fill="#000000"/><rect x="16" y="20" width="1" height="1" fill="#000000"/><rect x="18" y="20" width="1" height="1" fill="#000000"/><rect x="21" y="20" width="1" height="1" fill="#000000"/><rect x="22" y="20" width="1" height="1" fill="#000000"/><rect x="23" y="20" width="1" height="1" fill="#000000"/><rect x="26" y="20" width="1" height="1" fill="#000000"/><rect x="28" y="20" width="1" height="1" fill="#000000"/><rect x="29" y="20" width="1" height="1" fill="#000000"/><rect x="31" y="20" width="1" height="1" fill="#000000"/><rect x="32" y="20" width="1" height="1" fill="#000000"/><rect x="33" y="20" width="1" height="1" fill="#000000"/><rect x="34" y="20" width="1" height="1" fill="#000000"/><rect x="35" y="20" width="1" height="1" fill="#000000"/><rect x="36" y="20" width="1" height="1" fill="#000000"/><rect x="37" y="20" width="1" height="1" fill="#000000"/><rect x="38" y="20" width="1" height="1" fill="#000000"/><rect x="40" y="20" width="1" height="1" fill="#000000"/><rect x="6" y="21" width="1" height="1" fill="#000000"/><rect x="8" y="21" width="1" height="1" fill="#000000"/><rect x="13" y="21" width="1" height="1" fill="#000000"/><rect x="14" y="21" width="1" height="1" fill="#000000"/><rect x="21" y="21" width="1" height="1" fill="#000000"/><rect x="22" y="21" width="1" height="1" fill="#000000"/><rect x="23" y="21" width="1" height="1" fill="#000000"/><rect x="24" y="21" width="1" height="1" fill="#000000"/><rect x="27" y="21" width="1" height="1" fill="#000000"/><rect x="29" y="21" width="1" height="1" fill="#000000"/><rect x="32" y="21" width="1" height="1" fill="#000000"/><rect x="38" y="21" width="1" height="1" fill="#000000"/><rect x="39" y="21" width="1" height="1" fill="#000000"/><rect x="4" y="22" width="1" height="1" fill="#000000"/><rect x="5" y="22" width="1" height="1" fill="#000000"/><rect x="6" y="22" width="1" height="1" fill="#000000"/><rect x="7" y="22" width="1" height="1" fill="#000000"/><rect x="9" y="22" width="1" height="1" fill="#000000"/><rect x="10" y="22" width="1" height="1" fill="#000000"/><rect x="11" y="22" width="1" height="1" fill="#000000"/><rect x="12" y="22" width="1" height="1" fill="#000000"/><rect x="15" y="22" width="1" height="1" fill="#000000"/><rect x="16" y="22" width="1" height="1" fill="#000000"/><rect x="19" y="22" width="1" height="1" fill="#000000"/><rect x="20" y="22" width="1" height="1" fill="#000000"/><rect x="24" y="22" width="1" height="1" fill="#000000"/><rect x="25" y="22" width="1" height="1" fill="#000000"/><rect x="29" y="22" width="1" height="1" fill="#000000"/><rect x="30" y="22" width="1" height="1" fill="#000000"/><rect x="31" y="22" width="1" height="1" fill="#000000"/><rect x="32" y="22" width="1" height="1" fill="#000000"/><rect x="33" y="22" width="1" height="1" fill="#000000"/><rect x="36" y="22" width="1" height="1" fill="#000000"/><rect x="38" y="22" width="1" height="1" fill="#000000"/><rect x="39" y="22" width="1" height="1" fill="#000000"/><rect x="40" y="22" width="1" height="1" fill="#000000"/><rect x="4" y="23" width="1" height="1" fill="#000000"/><rect x="5" y="23" width="1" height="1" fill="#000000"/><rect x="7" y="23" width="1" height="1" fill="#000000"/><rect x="9" y="23" width="1" height="1" fill="#000000"/><rect x="14" y="23" width="1" height="1" fill="#000000"/><rect x="15" y="23" width="1" height="1" fill="#000000"/><rect x="18" y="23" width="1" height="1" fill="#000000"/><rect x="19" y="23" width="1" height="1" fill="#000000"/><rect x="20" y="23" width="1" height="1" fill="#000000"/><rect x="23" y="23" width="1" height="1" fill="#000000"/><rect x="25" y="23" width="1" height="1" fill="#000000"/><rect x="26" y="23" width="1" height="1" fill="#000000"/><rect x="31" y="23" width="1" height="1" fill="#000000"/><rect x="40" y="23" width="1" height="1" fill="#000000"/><rect x="4" y="24" width="1" height="1" fill="#000000"/><rect x="5" y="24" width="1" height="1" fill="#000000"/><rect x="7" y="24" width="1" height="1" fill="#000000"/><rect x="9" y="24" width="1" height="1" fill="#000000"/><rect x="10" y="24" width="1" height="1" fill="#000000"/><rect x="12" y="24" width="1" height="1" fill="#000000"/><rect x="13" y="24" width="1" height="1" fill="#000000"/><rect x="15" y="24" width="1" height="1" fill="#000000"/><rect x="21" y="24" width="1" height="1" fill="#000000"/><rect x="24" y="24" width="1" height="1" fill="#000000"/><rect x="26" y="24" width="1" height="1" fill="#000000"/><rect x="29" y="24" width="1" height="1" fill="#000000"/><rect x="30" y="24" width="1" height="1" fill="#000000"/><rect x="33" y="24" width="1" height="1" fill="#000000"/><rect x="34" y="24" width="1" height="1" fill="#000000"/><rect x="35" y="24" width="1" height="1" fill="#000000"/><rect x="36" y="24" width="1" height="1" fill="#000000"/><rect x="38" y="24" width="1" height="1" fill="#000000"/><rect x="39" y="24" width="1" height="1" fill="#000000"/><rect x="40" y="24" width="1" height="1" fill="#000000"/><rect x="4" y="25" width="1" height="1" fill="#000000"/><rect x="5" y="25" width="1" height="1" fill="#000000"/><rect x="6" y="25" width="1" height="1" fill="#000000"/><rect x="7" y="25" width="1" height="1" fill="#000000"/><rect x="8" y="25" width="1" height="1" fill="#000000"/><rect x="9" y="25" width="1" height="1" fill="#000000"/><rect x="11" y="25" width="1" height="1" fill="#000000"/><rect x="12" y="25" width="1" height="1" fill="#000000"/><rect x="13" y="25" width="1" height="1" fill="#000000"/><rect x="16" y="25" width="1" height="1" fill="#000000"/><rect x="17" y="25" width="1" height="1" fill="#000000"/><rect x="18" y="25" width="1" height="1" fill="#000000"/><rect x="20" y="25" width="1" height="1" fill="#000000"/><rect x="23" y="25" width="1" height="1" fill="#000000"/><rect x="24" y="25" width="1" height="1" fill="#000000"/><rect x="25" y="25" width="1" height="1" fill="#000000"/><rect x="26" y="25" width="1" height="1" fill="#000000"/><rect x="27" y="25" width="1" height="1" fill="#000000"/><rect x="29" y="25" width="1" height="1" fill="#000000"/><rect x="32" y="25" width="1" height="1" fill="#000000"/><rect x="39" y="25" width="1" height="1" fill="#000000"/><rect x="5" y="26" width="1" height="1" fill="#000000"/><rect x="10" y="26" width="1" height="1" fill="#000000"/><rect x="11" y="26" width="1" height="1" fill="#000000"/><rect x="14" y="26" width="1" height="1" fill="#000000"/><rect x="17" y="26" width="1" height="1" fill="#000000"/><rect x="18" y="26" width="1" height="1" fill="#000000"/><rect x="19" y="26" width="1" height="1" fill="#000000"/><rect x="21" y="26" width="1" height="1" fill="#000000"/><rect x="24" y="26" width="1" height="1" fill="#000000"/><rect x="26" y="26" width="1" height="1" fill="#000000"/><rect x="28" y="26" width="1" height="1" fill="#000000"/><rect x="31" y="26" width="1" height="1" fill="#000000"/><rect x="33" y="26" width="1" height="1" fill="#000000"/><rect x="34" y="26" width="1" height="1" fill="#000000"/><rect x="35" y="26" width="1" height="1" fill="#000000"/><rect x="37" y="26" width="1" height="1" fill="#000000"/><rect x="38" y="26" width="1" height="1" fill="#000000"/><rect x="39" y="26" width="1" height="1" fill="#000000"/><rect x="40" y="26" width="1" height="1" fill="#000000"/><rect x="6" y="27" width="1" height="1" fill="#000000"/><rect x="9" y="27" width="1" height="1" fill="#000000"/><rect x="11" y="27" width="1" height="1" fill="#000000"/><rect x="12" y="27" width="1" height="1" fill="#000000"/><rect x="16" y="27" width="1" height="1" fill="#000000"/><rect x="17" y="27" width="1" height="1" fill="#000000"/><rect x="22" y="27" width="1" height="1" fill="#000000"/><rect x="23" y="27" width="1" height="1" fill="#000000"/><rect x="24" y="27" width="1" height="1" fill="#000000"/><rect x="25" y="27" width="1" height="1" fill="#000000"/><rect x="27" y="27" width="1" height="1" fill="#000000"/><rect x="30" y="27" width="1" height="1" fill="#000000"/><rect x="31" y="27" width="1" height="1" fill="#000000"/><rect x="32" y="27" width="1" height="1" fill="#000000"/><rect x="34" y="27" width="1" height="1" fill="#000000"/><rect x="35" y="27" width="1" height="1" fill="#000000"/><rect x="40" y="27" width="1" height="1" fill="#000000"/><rect x="4" y="28" width="1" height="1" fill="#000000"/><rect x="5" y="28" width="1" height="1" fill="#000000"/><rect x="7" y="28" width="1" height="1" fill="#000000"/><rect x="8" y="28" width="1" height="1" fill="#000000"/><rect x="10" y="28" width="1" height="1" fill="#000000"/><rect x="14" y="28" width="1" height="1" fill="#000000"/><rect x="16" y="28" width="1" height="1" fill="#000000"/><rect x="18" y="28" width="1" height="1" fill="#000000"/><rect x="19" y="28" width="1" height="1" fill="#000000"/><rect x="20" y="28" width="1" height="1" fill="#000000"/><rect x="21" y="28" width="1" height="1" fill="#000000"/><rect x="23" y="28" width="1" height="1" fill="#000000"/><rect x="26" y="28" width="1" height="1" fill="#000000"/><rect x="27" y="28" width="1" height="1" fill="#000000"/><rect x="28" y="28" width="1" height="1" fill="#000000"/><rect x="29" y="28" width="1" height="1" fill="#000000"/><rect x="30" y="28" width="1" height="1" fill="#000000"/><rect x="33" y="28" width="1" height="1" fill="#000000"/><rect x="34" y="28" width="1" height="1" fill="#000000"/><rect x="35" y="28" width="1" height="1" fill="#000000"/><rect x="36" y="28" width="1" height="1" fill="#000000"/><rect x="37" y="28" width="1" height="1" fill="#000000"/><rect x="38" y="28" width="1" height="1" fill="#000000"/><rect x="39" y="28" width="1" height="1" fill="#000000"/><rect x="40" y="28" width="1" height="1" fill="#000000"/><rect x="4" y="29" width="1" height="1" fill="#000000"/><rect x="6" y="29" width="1" height="1" fill="#000000"/><rect x="7" y="29" width="1" height="1" fill="#000000"/><rect x="9" y="29" width="1" height="1" fill="#000000"/><rect x="11" y="29" width="1" height="1" fill="#000000"/><rect x="20" y="29" width="1" height="1" fill="#000000"/><rect x="21" y="29" width="1" height="1" fill="#000000"/><rect x="22" y="29" width="1" height="1" fill="#000000"/><rect x="23" y="29" width="1" height="1" fill="#000000"/><rect x="25" y="29" width="1" height="1" fill="#000000"/><rect x="27" y="29" width="1" height="1" fill="#000000"/><rect x="29" y="29" width="1" height="1" fill="#000000"/><rect x="32" y="29" width="1" height="1" fill="#000000"/><rect x="37" y="29" width="1" height="1" fill="#000000"/><rect x="38" y="29" width="1" height="1" fill="#000000"/><rect x="39" y="29" width="1" height="1" fill="#000000"/><rect x="4" y="30" width="1" height="1" fill="#000000"/><rect x="6" y="30" width="1" height="1" fill="#000000"/><rect x="10" y="30" width="1" height="1" fill="#000000"/><rect x="13" y="30" width="1" height="1" fill="#000000"/><rect x="14" y="30" width="1" height="1" fill="#000000"/><rect x="15" y="30" width="1" height="1" fill="#000000"/><rect x="16" y="30" width="1" height="1" fill="#000000"/><rect x="19" y="30" width="1" height="1" fill="#000000"/><rect x="20" y="30" width="1" height="1" fill="#000000"/><rect x="21" y="30" width="1" height="1" fill="#000000"/><rect x="24" y="30" width="1" height="1" fill="#000000"/><rect x="25" y="30" width="1" height="1" fill="#000000"/><rect x="26" y="30" width="1" height="1" fill="#000000"/><rect x="29" y="30" width="1" height="1" fill="#000000"/><rect x="30" y="30" width="1" height="1" fill="#000000"/><rect x="31" y="30" width="1" height="1" fill="#000000"/><rect x="33" y="30" width="1" height="1" fill="#000000"/><rect x="35" y="30" width="1" height="1" fill="#000000"/><rect x="39" y="30" width="1" height="1" fill="#000000"/><rect x="40" y="30" width="1" height="1" fill="#000000"/><rect x="4" y="31" width="1" height="1" fill="#000000"/><rect x="6" y="31" width="1" height="1" fill="#000000"/><rect x="7" y="31" width="1" height="1" fill="#000000"/><rect x="8" y="31" width="1" height="1" fill="#000000"/><rect x="9" y="31" width="1" height="1" fill="#000000"/><rect x="11" y="31" width="1" height="1" fill="#000000"/><rect x="12" y="31" width="1" height="1" fill="#000000"/><rect x="13" y="31" width="1" height="1" fill="#000000"/><rect x="14" y="31" width="1" height="1" fill="#000000"/><rect x="15" y="31" width="1" height="1" fill="#000000"/><rect x="18" y="31" width="1" height="1" fill="#000000"/><rect x="23" y="31" width="1" height="1" fill="#000000"/><rect x="25" y="31" width="1" height="1" fill="#000000"/><rect x="26" y="31" width="1" height="1" fill="#000000"/><rect x="30" y="31" width="1" height="1" fill="#000000"/><rect x="34" y="31" width="1" height="1" fill="#000000"/><rect x="36" y="31" width="1" height="1" fill="#000000"/><rect x="40" y="31" width="1" height="1" fill="#000000"/><rect x="4" y="32" width="1" height="1" fill="#000000"/><rect x="7" y="32" width="1" height="1" fill="#000000"/><rect x="8" y="32" width="1" height="1" fill="#000000"/><rect x="9" y="32" width="1" height="1" fill="#000000"/><rect x="10" y="32" width="1" height="1" fill="#000000"/><rect x="12" y="32" width="1" height="1" fill="#000000"/><rect x="13" y="32" width="1" height="1" fill="#000000"/><rect x="15" y="32" width="1" height="1" fill="#000000"/><rect x="19" y="32" width="1" height="1" fill="#000000"/><rect x="21" y="32" width="1" height="1" fill="#000000"/><rect x="24" y="32" width="1" height="1" fill="#000000"/><rect x="28" y="32" width="1" height="1" fill="#000000"/><rect x="29" y="32" width="1" height="1" fill="#000000"/><rect x="31" y="32" width="1" height="1" fill="#000000"/><rect x="32" y="32" width="1" height="1" fill="#000000"/><rect x="33" y="32" width="1" height="1" fill="#000000"/><rect x="34" y="32" width="1" height="1" fill="#000000"/><rect x="35" y="32" width="1" height="1" fill="#000000"/><rect x="36" y="32" width="1" height="1" fill="#000000"/><rect x="37" y="32" width="1" height="1" fill="#000000"/><rect x="38" y="32" width="1" height="1" fill="#000000"/><rect x="12" y="33" width="1" height="1" fill="#000000"/><rect x="14" y="33" width="1" height="1" fill="#000000"/><rect x="16" y="33" width="1" height="1" fill="#000000"/><rect x="17" y="33" width="1" height="1" fill="#000000"/><rect x="18" y="33" width="1" height="1" fill="#000000"/><rect x="20" y="33" width="1" height="1" fill="#000000"/><rect x="21" y="33" width="1" height="1" fill="#000000"/><rect x="22" y="33" width="1" height="1" fill="#000000"/><rect x="23" y="33" width="1" height="1" fill="#000000"/><rect x="24" y="33" width="1" height="1" fill="#000000"/><rect x="27" y="33" width="1" height="1" fill="#000000"/><rect x="29" y="33" width="1" height="1" fill="#000000"/><rect x="31" y="33" width="1" height="1" fill="#000000"/><rect x="32" y="33" width="1" height="1" fill="#000000"/><rect x="36" y="33" width="1" height="1" fill="#000000"/><rect x="37" y="33" width="1" height="1" fill="#000000"/><rect x="38" y="33" width="1" height="1" fill="#000000"/><rect x="4" y="34" width="1" height="1" fill="#000000"/><rect x="5" y="34" width="1" height="1" fill="#000000"/><rect x="6" y="34" width="1" height="1" fill="#000000"/><rect x="7" y="34" width="1" height="1" fill="#000000"/><rect x="8" y="34" width="1" height="1" fill="#000000"/><rect x="9" y="34" width="1" height="1" fill="#000000"/><rect x="10" y="34" width="1" height="1" fill="#000000"/><rect x="12" y="34" width="1" height="1" fill="#000000"/><rect x="13" y="34" width="1" height="1" fill="#000000"/><rect x="14" y="34" width="1" height="1" fill="#000000"/><rect x="17" y="34" width="1" height="1" fill="#000000"/><rect x="18" y="34" width="1" height="1" fill="#000000"/><rect x="19" y="34" width="1" height="1" fill="#000000"/><rect x="20" y="34" width="1" height="1" fill="#000000"/><rect x="22" y="34" width="1" height="1" fill="#000000"/><rect x="26" y="34" width="1" height="1" fill="#000000"/><rect x="28" y="34" width="1" height="1" fill="#000000"/><rect x="29" y="34" width="1" height="1" fill="#000000"/><rect x="30" y="34" width="1" height="1" fill="#000000"/><rect x="32" y="34" width="1" height="1" fill="#000000"/><rect x="34" y="34" width="1" height="1" fill="#000000"/><rect x="36" y="34" width="1" height="1" fill="#000000"/><rect x="38" y="34" width="1" height="1" fill="#000000"/><rect x="39" y="34" width="1" height="1" fill="#000000"/><rect x="40" y="34" width="1" height="1" fill="#000000"/><rect x="4" y="35" width="1" height="1" fill="#000000"/><rect x="10" y="35" width="1" height="1" fill="#000000"/><rect x="13" y="35" width="1" height="1" fill="#000000"/><rect x="14" y="35" width="1" height="1" fill="#000000"/><rect x="16" y="35" width="1" height="1" fill="#000000"/><rect x="17" y="35" width="1" height="1" fill="#000000"/><rect x="19" y="35" width="1" height="1" fill="#000000"/><rect x="20" y="35" width="1" height="1" fill="#000000"/><rect x="25" y="35" width="1" height="1" fill="#000000"/><rect x="26" y="35" width="1" height="1" fill="#000000"/><rect x="27" y="35" width="1" height="1" fill="#000000"/><rect x="30" y="35" width="1" height="1" fill="#000000"/><rect x="32" y="35" width="1" height="1" fill="#000000"/><rect x="36" y="35" width="1" height="1" fill="#000000"/><rect x="39" y="35" width="1" height="1" fill="#000000"/><rect x="4" y="36" width="1" height="1" fill="#000000"/><rect x="6" y="36" width="1" height="1" fill="#000000"/><rect x="7" y="36" width="1" height="1" fill="#000000"/><rect x="8" y="36" width="1" height="1" fill="#000000"/><rect x="10" y="36" width="1" height="1" fill="#000000"/><rect x="12" y="36" width="1" height="1" fill="#000000"/><rect x="14" y="36" width="1" height="1" fill="#000000"/><rect x="16" y="36" width="1" height="1" fill="#000000"/><rect x="18" y="36" width="1" height="1" fill="#000000"/><rect x="21" y="36" width="1" height="1" fill="#000000"/><rect x="24" y="36" width="1" height="1" fill="#000000"/><rect x="26" y="36" width="1" height="1" fill="#000000"/><rect x="29" y="36" width="1" height="1" fill="#000000"/><rect x="30" y="36" width="1" height="1" fill="#000000"/><rect x="31" y="36" width="1" height="1" fill="#000000"/><rect x="32" y="36" width="1" height="1" fill="#000000"/><rect x="33" y="36" width="1" height="1" fill="#000000"/><rect x="34" y="36" width="1" height="1" fill="#000000"/><rect x="35" y="36" width="1" height="1" fill="#000000"/><rect x="36" y="36" width="1" height="1" fill="#000000"/><rect x="37" y="36" width="1" height="1" fill="#000000"/><rect x="38" y="36" width="1" height="1" fill="#000000"/><rect x="40" y="36" width="1" height="1" fill="#000000"/><rect x="4" y="37" width="1" height="1" fill="#000000"/><rect x="6" y="37" width="1" height="1" fill="#000000"/><rect x="7" y="37" width="1" height="1" fill="#000000"/><rect x="8" y="37" width="1" height="1" fill="#000000"/><rect x="10" y="37" width="1" height="1" fill="#000000"/><rect x="12" y="37" width="1" height="1" fill="#000000"/><rect x="22" y="37" width="1" height="1" fill="#000000"/><rect x="23" y="37" width="1" height="1" fill="#000000"/><rect x="24" y="37" width="1" height="1" fill="#000000"/><rect x="25" y="37" width="1" height="1" fill="#000000"/><rect x="27" y="37" width="1" height="1" fill="#000000"/><rect x="30" y="37" width="1" height="1" fill="#000000"/><rect x="33" y="37" width="1" height="1" fill="#000000"/><rect x="34" y="37" width="1" height="1" fill="#000000"/><rect x="35" y="37" width="1" height="1" fill="#000000"/><rect x="36" y="37" width="1" height="1" fill="#000000"/><rect x="37" y="37" width="1" height="1" fill="#000000"/><rect x="39" y="37" width="1" height="1" fill="#000000"/><rect x="40" y="37" width="1" height="1" fill="#000000"/><rect x="4" y="38" width="1" height="1" fill="#000000"/><rect x="6" y="38" width="1" height="1" fill="#000000"/><rect x="7" y="38" width="1" height="1" fill="#000000"/><rect x="8" y="38" width="1" height="1" fill="#000000"/><rect x="10" y="38" width="1" height="1" fill="#000000"/><rect x="12" y="38" width="1" height="1" fill="#000000"/><rect x="15" y="38" width="1" height="1" fill="#000000"/><rect x="16" y="38" width="1" height="1" fill="#000000"/><rect x="19" y="38" width="1" height="1" fill="#000000"/><rect x="20" y="38" width="1" height="1" fill="#000000"/><rect x="21" y="38" width="1" height="1" fill="#000000"/><rect x="22" y="38" width="1" height="1" fill="#000000"/><rect x="25" y="38" width="1" height="1" fill="#000000"/><rect x="29" y="38" width="1" height="1" fill="#000000"/><rect x="32" y="38" width="1" height="1" fill="#000000"/><rect x="39" y="38" width="1" height="1" fill="#000000"/><rect x="40" y="38" width="1" height="1" fill="#000000"/><rect x="4" y="39" width="1" height="1" fill="#000000"/><rect x="10" y="39" width="1" height="1" fill="#000000"/><rect x="12" y="39" width="1" height="1" fill="#000000"/><rect x="13" y="39" width="1" height="1" fill="#000000"/><rect x="15" y="39" width="1" height="1" fill="#000000"/><rect x="18" y="39" width="1" height="1" fill="#000000"/><rect x="19" y="39" width="1" height="1" fill="#000000"/><rect x="20" y="39" width="1" height="1" fill="#000000"/><rect x="25" y="39" width="1" height="1" fill="#000000"/><rect x="26" y="39" width="1" height="1" fill="#000000"/><rect x="31" y="39" width="1" height="1" fill="#000000"/><rect x="32" y="39" width="1" height="1" fill="#000000"/><rect x="33" y="39" width="1" height="1" fill="#000000"/><rect x="34" y="39" width="1" height="1" fill="#000000"/><rect x="35" y="39" width="1" height="1" fill="#000000"/><rect x="36" y="39" width="1" height="1" fill="#000000"/><rect x="40" y="39" width="1" height="1" fill="#000000"/><rect x="4" y="40" width="1" height="1" fill="#000000"/><rect x="5" y="40" width="1" height="1" fill="#000000"/><rect x="6" y="40" width="1" height="1" fill="#000000"/><rect x="7" y="40" width="1" height="1" fill="#000000"/><rect x="8" y="40" width="1" height="1" fill="#000000"/><rect x="9" y="40" width="1" height="1" fill="#000000"/><rect x="10" y="40" width="1" height="1" fill="#000000"/><rect x="12" y="40" width="1" height="1" fill="#000000"/><rect x="15" y="40" width="1" height="1" fill="#000000"/><rect x="19" y="40" width="1" height="1" fill="#000000"/><rect x="21" y="40" width="1" height="1" fill="#000000"/><rect x="24" y="40" width="1" height="1" fill="#000000"/><rect x="26" y="40" width="1" height="1" fill="#000000"/><rect x="28" y="40" width="1" height="1" fill="#000000"/><rect x="29" y="40" width="1" height="1" fill="#000000"/><rect x="30" y="40" width="1" height="1" fill="#000000"/><rect x="31" y="40" width="1" height="1" fill="#000000"/><rect x="33" y="40" width="1" height="1" fill="#000000"/><rect x="34" y="40" width="1" height="1" fill="#000000"/><rect x="38" y="40" width="1" height="1" fill="#000000"/><rect x="39" y="40" width="1" height="1" fill="#000000"/><rect x="40" y="40" width="1" height="1" fill="#000000"/></svg></div>
+        <div>
+          <div class="eyebrow">Scan on Any Phone</div>
+          <h3 style="margin:4px 0;">Open SnapQuote Pro</h3>
+          <p style="margin:0;font-size:12px;color:var(--muted);">Instant mobile PWA install with camera-scannable UPI QR POS.</p>
+        </div>
+      </div>
+      <div class="qr-card">
+        <div class="qr-pad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="132" height="132" shape-rendering="crispEdges" role="img" aria-label="Download SnapQuote Pro APK"><rect width="45" height="45" fill="#ffffff"/><rect x="4" y="4" width="1" height="1" fill="#000000"/><rect x="5" y="4" width="1" height="1" fill="#000000"/><rect x="6" y="4" width="1" height="1" fill="#000000"/><rect x="7" y="4" width="1" height="1" fill="#000000"/><rect x="8" y="4" width="1" height="1" fill="#000000"/><rect x="9" y="4" width="1" height="1" fill="#000000"/><rect x="10" y="4" width="1" height="1" fill="#000000"/><rect x="13" y="4" width="1" height="1" fill="#000000"/><rect x="18" y="4" width="1" height="1" fill="#000000"/><rect x="20" y="4" width="1" height="1" fill="#000000"/><rect x="22" y="4" width="1" height="1" fill="#000000"/><rect x="23" y="4" width="1" height="1" fill="#000000"/><rect x="24" y="4" width="1" height="1" fill="#000000"/><rect x="25" y="4" width="1" height="1" fill="#000000"/><rect x="26" y="4" width="1" height="1" fill="#000000"/><rect x="27" y="4" width="1" height="1" fill="#000000"/><rect x="32" y="4" width="1" height="1" fill="#000000"/><rect x="34" y="4" width="1" height="1" fill="#000000"/><rect x="35" y="4" width="1" height="1" fill="#000000"/><rect x="36" y="4" width="1" height="1" fill="#000000"/><rect x="37" y="4" width="1" height="1" fill="#000000"/><rect x="38" y="4" width="1" height="1" fill="#000000"/><rect x="39" y="4" width="1" height="1" fill="#000000"/><rect x="40" y="4" width="1" height="1" fill="#000000"/><rect x="4" y="5" width="1" height="1" fill="#000000"/><rect x="10" y="5" width="1" height="1" fill="#000000"/><rect x="12" y="5" width="1" height="1" fill="#000000"/><rect x="13" y="5" width="1" height="1" fill="#000000"/><rect x="15" y="5" width="1" height="1" fill="#000000"/><rect x="16" y="5" width="1" height="1" fill="#000000"/><rect x="19" y="5" width="1" height="1" fill="#000000"/><rect x="24" y="5" width="1" height="1" fill="#000000"/><rect x="25" y="5" width="1" height="1" fill="#000000"/><rect x="30" y="5" width="1" height="1" fill="#000000"/><rect x="31" y="5" width="1" height="1" fill="#000000"/><rect x="34" y="5" width="1" height="1" fill="#000000"/><rect x="40" y="5" width="1" height="1" fill="#000000"/><rect x="4" y="6" width="1" height="1" fill="#000000"/><rect x="6" y="6" width="1" height="1" fill="#000000"/><rect x="7" y="6" width="1" height="1" fill="#000000"/><rect x="8" y="6" width="1" height="1" fill="#000000"/><rect x="10" y="6" width="1" height="1" fill="#000000"/><rect x="13" y="6" width="1" height="1" fill="#000000"/><rect x="14" y="6" width="1" height="1" fill="#000000"/><rect x="15" y="6" width="1" height="1" fill="#000000"/><rect x="18" y="6" width="1" height="1" fill="#000000"/><rect x="19" y="6" width="1" height="1" fill="#000000"/><rect x="22" y="6" width="1" height="1" fill="#000000"/><rect x="23" y="6" width="1" height="1" fill="#000000"/><rect x="24" y="6" width="1" height="1" fill="#000000"/><rect x="25" y="6" width="1" height="1" fill="#000000"/><rect x="28" y="6" width="1" height="1" fill="#000000"/><rect x="32" y="6" width="1" height="1" fill="#000000"/><rect x="34" y="6" width="1" height="1" fill="#000000"/><rect x="36" y="6" width="1" height="1" fill="#000000"/><rect x="37" y="6" width="1" height="1" fill="#000000"/><rect x="38" y="6" width="1" height="1" fill="#000000"/><rect x="40" y="6" width="1" height="1" fill="#000000"/><rect x="4" y="7" width="1" height="1" fill="#000000"/><rect x="6" y="7" width="1" height="1" fill="#000000"/><rect x="7" y="7" width="1" height="1" fill="#000000"/><rect x="8" y="7" width="1" height="1" fill="#000000"/><rect x="10" y="7" width="1" height="1" fill="#000000"/><rect x="12" y="7" width="1" height="1" fill="#000000"/><rect x="13" y="7" width="1" height="1" fill="#000000"/><rect x="15" y="7" width="1" height="1" fill="#000000"/><rect x="17" y="7" width="1" height="1" fill="#000000"/><rect x="18" y="7" width="1" height="1" fill="#000000"/><rect x="19" y="7" width="1" height="1" fill="#000000"/><rect x="20" y="7" width="1" height="1" fill="#000000"/><rect x="21" y="7" width="1" height="1" fill="#000000"/><rect x="23" y="7" width="1" height="1" fill="#000000"/><rect x="26" y="7" width="1" height="1" fill="#000000"/><rect x="28" y="7" width="1" height="1" fill="#000000"/><rect x="29" y="7" width="1" height="1" fill="#000000"/><rect x="30" y="7" width="1" height="1" fill="#000000"/><rect x="34" y="7" width="1" height="1" fill="#000000"/><rect x="36" y="7" width="1" height="1" fill="#000000"/><rect x="37" y="7" width="1" height="1" fill="#000000"/><rect x="38" y="7" width="1" height="1" fill="#000000"/><rect x="40" y="7" width="1" height="1" fill="#000000"/><rect x="4" y="8" width="1" height="1" fill="#000000"/><rect x="6" y="8" width="1" height="1" fill="#000000"/><rect x="7" y="8" width="1" height="1" fill="#000000"/><rect x="8" y="8" width="1" height="1" fill="#000000"/><rect x="10" y="8" width="1" height="1" fill="#000000"/><rect x="14" y="8" width="1" height="1" fill="#000000"/><rect x="16" y="8" width="1" height="1" fill="#000000"/><rect x="18" y="8" width="1" height="1" fill="#000000"/><rect x="20" y="8" width="1" height="1" fill="#000000"/><rect x="21" y="8" width="1" height="1" fill="#000000"/><rect x="22" y="8" width="1" height="1" fill="#000000"/><rect x="23" y="8" width="1" height="1" fill="#000000"/><rect x="25" y="8" width="1" height="1" fill="#000000"/><rect x="26" y="8" width="1" height="1" fill="#000000"/><rect x="27" y="8" width="1" height="1" fill="#000000"/><rect x="29" y="8" width="1" height="1" fill="#000000"/><rect x="32" y="8" width="1" height="1" fill="#000000"/><rect x="34" y="8" width="1" height="1" fill="#000000"/><rect x="36" y="8" width="1" height="1" fill="#000000"/><rect x="37" y="8" width="1" height="1" fill="#000000"/><rect x="38" y="8" width="1" height="1" fill="#000000"/><rect x="40" y="8" width="1" height="1" fill="#000000"/><rect x="4" y="9" width="1" height="1" fill="#000000"/><rect x="10" y="9" width="1" height="1" fill="#000000"/><rect x="12" y="9" width="1" height="1" fill="#000000"/><rect x="14" y="9" width="1" height="1" fill="#000000"/><rect x="18" y="9" width="1" height="1" fill="#000000"/><rect x="19" y="9" width="1" height="1" fill="#000000"/><rect x="20" y="9" width="1" height="1" fill="#000000"/><rect x="21" y="9" width="1" height="1" fill="#000000"/><rect x="24" y="9" width="1" height="1" fill="#000000"/><rect x="25" y="9" width="1" height="1" fill="#000000"/><rect x="30" y="9" width="1" height="1" fill="#000000"/><rect x="31" y="9" width="1" height="1" fill="#000000"/><rect x="32" y="9" width="1" height="1" fill="#000000"/><rect x="34" y="9" width="1" height="1" fill="#000000"/><rect x="40" y="9" width="1" height="1" fill="#000000"/><rect x="4" y="10" width="1" height="1" fill="#000000"/><rect x="5" y="10" width="1" height="1" fill="#000000"/><rect x="6" y="10" width="1" height="1" fill="#000000"/><rect x="7" y="10" width="1" height="1" fill="#000000"/><rect x="8" y="10" width="1" height="1" fill="#000000"/><rect x="9" y="10" width="1" height="1" fill="#000000"/><rect x="10" y="10" width="1" height="1" fill="#000000"/><rect x="12" y="10" width="1" height="1" fill="#000000"/><rect x="14" y="10" width="1" height="1" fill="#000000"/><rect x="16" y="10" width="1" height="1" fill="#000000"/><rect x="18" y="10" width="1" height="1" fill="#000000"/><rect x="20" y="10" width="1" height="1" fill="#000000"/><rect x="22" y="10" width="1" height="1" fill="#000000"/><rect x="24" y="10" width="1" height="1" fill="#000000"/><rect x="26" y="10" width="1" height="1" fill="#000000"/><rect x="28" y="10" width="1" height="1" fill="#000000"/><rect x="30" y="10" width="1" height="1" fill="#000000"/><rect x="32" y="10" width="1" height="1" fill="#000000"/><rect x="34" y="10" width="1" height="1" fill="#000000"/><rect x="35" y="10" width="1" height="1" fill="#000000"/><rect x="36" y="10" width="1" height="1" fill="#000000"/><rect x="37" y="10" width="1" height="1" fill="#000000"/><rect x="38" y="10" width="1" height="1" fill="#000000"/><rect x="39" y="10" width="1" height="1" fill="#000000"/><rect x="40" y="10" width="1" height="1" fill="#000000"/><rect x="16" y="11" width="1" height="1" fill="#000000"/><rect x="18" y="11" width="1" height="1" fill="#000000"/><rect x="19" y="11" width="1" height="1" fill="#000000"/><rect x="23" y="11" width="1" height="1" fill="#000000"/><rect x="25" y="11" width="1" height="1" fill="#000000"/><rect x="31" y="11" width="1" height="1" fill="#000000"/><rect x="4" y="12" width="1" height="1" fill="#000000"/><rect x="5" y="12" width="1" height="1" fill="#000000"/><rect x="6" y="12" width="1" height="1" fill="#000000"/><rect x="7" y="12" width="1" height="1" fill="#000000"/><rect x="8" y="12" width="1" height="1" fill="#000000"/><rect x="10" y="12" width="1" height="1" fill="#000000"/><rect x="11" y="12" width="1" height="1" fill="#000000"/><rect x="12" y="12" width="1" height="1" fill="#000000"/><rect x="13" y="12" width="1" height="1" fill="#000000"/><rect x="14" y="12" width="1" height="1" fill="#000000"/><rect x="16" y="12" width="1" height="1" fill="#000000"/><rect x="17" y="12" width="1" height="1" fill="#000000"/><rect x="18" y="12" width="1" height="1" fill="#000000"/><rect x="19" y="12" width="1" height="1" fill="#000000"/><rect x="21" y="12" width="1" height="1" fill="#000000"/><rect x="24" y="12" width="1" height="1" fill="#000000"/><rect x="26" y="12" width="1" height="1" fill="#000000"/><rect x="27" y="12" width="1" height="1" fill="#000000"/><rect x="28" y="12" width="1" height="1" fill="#000000"/><rect x="29" y="12" width="1" height="1" fill="#000000"/><rect x="30" y="12" width="1" height="1" fill="#000000"/><rect x="33" y="12" width="1" height="1" fill="#000000"/><rect x="35" y="12" width="1" height="1" fill="#000000"/><rect x="37" y="12" width="1" height="1" fill="#000000"/><rect x="39" y="12" width="1" height="1" fill="#000000"/><rect x="5" y="13" width="1" height="1" fill="#000000"/><rect x="6" y="13" width="1" height="1" fill="#000000"/><rect x="7" y="13" width="1" height="1" fill="#000000"/><rect x="8" y="13" width="1" height="1" fill="#000000"/><rect x="9" y="13" width="1" height="1" fill="#000000"/><rect x="11" y="13" width="1" height="1" fill="#000000"/><rect x="13" y="13" width="1" height="1" fill="#000000"/><rect x="17" y="13" width="1" height="1" fill="#000000"/><rect x="20" y="13" width="1" height="1" fill="#000000"/><rect x="23" y="13" width="1" height="1" fill="#000000"/><rect x="24" y="13" width="1" height="1" fill="#000000"/><rect x="25" y="13" width="1" height="1" fill="#000000"/><rect x="26" y="13" width="1" height="1" fill="#000000"/><rect x="27" y="13" width="1" height="1" fill="#000000"/><rect x="28" y="13" width="1" height="1" fill="#000000"/><rect x="32" y="13" width="1" height="1" fill="#000000"/><rect x="37" y="13" width="1" height="1" fill="#000000"/><rect x="38" y="13" width="1" height="1" fill="#000000"/><rect x="39" y="13" width="1" height="1" fill="#000000"/><rect x="8" y="14" width="1" height="1" fill="#000000"/><rect x="9" y="14" width="1" height="1" fill="#000000"/><rect x="10" y="14" width="1" height="1" fill="#000000"/><rect x="12" y="14" width="1" height="1" fill="#000000"/><rect x="13" y="14" width="1" height="1" fill="#000000"/><rect x="14" y="14" width="1" height="1" fill="#000000"/><rect x="15" y="14" width="1" height="1" fill="#000000"/><rect x="16" y="14" width="1" height="1" fill="#000000"/><rect x="17" y="14" width="1" height="1" fill="#000000"/><rect x="18" y="14" width="1" height="1" fill="#000000"/><rect x="19" y="14" width="1" height="1" fill="#000000"/><rect x="21" y="14" width="1" height="1" fill="#000000"/><rect x="24" y="14" width="1" height="1" fill="#000000"/><rect x="30" y="14" width="1" height="1" fill="#000000"/><rect x="31" y="14" width="1" height="1" fill="#000000"/><rect x="32" y="14" width="1" height="1" fill="#000000"/><rect x="33" y="14" width="1" height="1" fill="#000000"/><rect x="35" y="14" width="1" height="1" fill="#000000"/><rect x="37" y="14" width="1" height="1" fill="#000000"/><rect x="38" y="14" width="1" height="1" fill="#000000"/><rect x="40" y="14" width="1" height="1" fill="#000000"/><rect x="5" y="15" width="1" height="1" fill="#000000"/><rect x="6" y="15" width="1" height="1" fill="#000000"/><rect x="7" y="15" width="1" height="1" fill="#000000"/><rect x="12" y="15" width="1" height="1" fill="#000000"/><rect x="14" y="15" width="1" height="1" fill="#000000"/><rect x="15" y="15" width="1" height="1" fill="#000000"/><rect x="18" y="15" width="1" height="1" fill="#000000"/><rect x="20" y="15" width="1" height="1" fill="#000000"/><rect x="24" y="15" width="1" height="1" fill="#000000"/><rect x="25" y="15" width="1" height="1" fill="#000000"/><rect x="26" y="15" width="1" height="1" fill="#000000"/><rect x="30" y="15" width="1" height="1" fill="#000000"/><rect x="33" y="15" width="1" height="1" fill="#000000"/><rect x="35" y="15" width="1" height="1" fill="#000000"/><rect x="36" y="15" width="1" height="1" fill="#000000"/><rect x="37" y="15" width="1" height="1" fill="#000000"/><rect x="39" y="15" width="1" height="1" fill="#000000"/><rect x="7" y="16" width="1" height="1" fill="#000000"/><rect x="10" y="16" width="1" height="1" fill="#000000"/><rect x="11" y="16" width="1" height="1" fill="#000000"/><rect x="12" y="16" width="1" height="1" fill="#000000"/><rect x="15" y="16" width="1" height="1" fill="#000000"/><rect x="17" y="16" width="1" height="1" fill="#000000"/><rect x="18" y="16" width="1" height="1" fill="#000000"/><rect x="21" y="16" width="1" height="1" fill="#000000"/><rect x="28" y="16" width="1" height="1" fill="#000000"/><rect x="29" y="16" width="1" height="1" fill="#000000"/><rect x="33" y="16" width="1" height="1" fill="#000000"/><rect x="34" y="16" width="1" height="1" fill="#000000"/><rect x="36" y="16" width="1" height="1" fill="#000000"/><rect x="37" y="16" width="1" height="1" fill="#000000"/><rect x="38" y="16" width="1" height="1" fill="#000000"/><rect x="40" y="16" width="1" height="1" fill="#000000"/><rect x="4" y="17" width="1" height="1" fill="#000000"/><rect x="6" y="17" width="1" height="1" fill="#000000"/><rect x="7" y="17" width="1" height="1" fill="#000000"/><rect x="8" y="17" width="1" height="1" fill="#000000"/><rect x="9" y="17" width="1" height="1" fill="#000000"/><rect x="11" y="17" width="1" height="1" fill="#000000"/><rect x="12" y="17" width="1" height="1" fill="#000000"/><rect x="13" y="17" width="1" height="1" fill="#000000"/><rect x="16" y="17" width="1" height="1" fill="#000000"/><rect x="18" y="17" width="1" height="1" fill="#000000"/><rect x="20" y="17" width="1" height="1" fill="#000000"/><rect x="21" y="17" width="1" height="1" fill="#000000"/><rect x="22" y="17" width="1" height="1" fill="#000000"/><rect x="23" y="17" width="1" height="1" fill="#000000"/><rect x="24" y="17" width="1" height="1" fill="#000000"/><rect x="27" y="17" width="1" height="1" fill="#000000"/><rect x="29" y="17" width="1" height="1" fill="#000000"/><rect x="32" y="17" width="1" height="1" fill="#000000"/><rect x="33" y="17" width="1" height="1" fill="#000000"/><rect x="35" y="17" width="1" height="1" fill="#000000"/><rect x="38" y="17" width="1" height="1" fill="#000000"/><rect x="39" y="17" width="1" height="1" fill="#000000"/><rect x="5" y="18" width="1" height="1" fill="#000000"/><rect x="6" y="18" width="1" height="1" fill="#000000"/><rect x="8" y="18" width="1" height="1" fill="#000000"/><rect x="9" y="18" width="1" height="1" fill="#000000"/><rect x="10" y="18" width="1" height="1" fill="#000000"/><rect x="12" y="18" width="1" height="1" fill="#000000"/><rect x="13" y="18" width="1" height="1" fill="#000000"/><rect x="18" y="18" width="1" height="1" fill="#000000"/><rect x="19" y="18" width="1" height="1" fill="#000000"/><rect x="20" y="18" width="1" height="1" fill="#000000"/><rect x="21" y="18" width="1" height="1" fill="#000000"/><rect x="24" y="18" width="1" height="1" fill="#000000"/><rect x="25" y="18" width="1" height="1" fill="#000000"/><rect x="26" y="18" width="1" height="1" fill="#000000"/><rect x="30" y="18" width="1" height="1" fill="#000000"/><rect x="31" y="18" width="1" height="1" fill="#000000"/><rect x="33" y="18" width="1" height="1" fill="#000000"/><rect x="34" y="18" width="1" height="1" fill="#000000"/><rect x="35" y="18" width="1" height="1" fill="#000000"/><rect x="36" y="18" width="1" height="1" fill="#000000"/><rect x="38" y="18" width="1" height="1" fill="#000000"/><rect x="39" y="18" width="1" height="1" fill="#000000"/><rect x="40" y="18" width="1" height="1" fill="#000000"/><rect x="4" y="19" width="1" height="1" fill="#000000"/><rect x="5" y="19" width="1" height="1" fill="#000000"/><rect x="6" y="19" width="1" height="1" fill="#000000"/><rect x="7" y="19" width="1" height="1" fill="#000000"/><rect x="8" y="19" width="1" height="1" fill="#000000"/><rect x="11" y="19" width="1" height="1" fill="#000000"/><rect x="13" y="19" width="1" height="1" fill="#000000"/><rect x="16" y="19" width="1" height="1" fill="#000000"/><rect x="22" y="19" width="1" height="1" fill="#000000"/><rect x="23" y="19" width="1" height="1" fill="#000000"/><rect x="25" y="19" width="1" height="1" fill="#000000"/><rect x="26" y="19" width="1" height="1" fill="#000000"/><rect x="30" y="19" width="1" height="1" fill="#000000"/><rect x="31" y="19" width="1" height="1" fill="#000000"/><rect x="35" y="19" width="1" height="1" fill="#000000"/><rect x="36" y="19" width="1" height="1" fill="#000000"/><rect x="37" y="19" width="1" height="1" fill="#000000"/><rect x="40" y="19" width="1" height="1" fill="#000000"/><rect x="5" y="20" width="1" height="1" fill="#000000"/><rect x="9" y="20" width="1" height="1" fill="#000000"/><rect x="10" y="20" width="1" height="1" fill="#000000"/><rect x="11" y="20" width="1" height="1" fill="#000000"/><rect x="12" y="20" width="1" height="1" fill="#000000"/><rect x="13" y="20" width="1" height="1" fill="#000000"/><rect x="16" y="20" width="1" height="1" fill="#000000"/><rect x="17" y="20" width="1" height="1" fill="#000000"/><rect x="18" y="20" width="1" height="1" fill="#000000"/><rect x="19" y="20" width="1" height="1" fill="#000000"/><rect x="20" y="20" width="1" height="1" fill="#000000"/><rect x="21" y="20" width="1" height="1" fill="#000000"/><rect x="24" y="20" width="1" height="1" fill="#000000"/><rect x="26" y="20" width="1" height="1" fill="#000000"/><rect x="29" y="20" width="1" height="1" fill="#000000"/><rect x="30" y="20" width="1" height="1" fill="#000000"/><rect x="31" y="20" width="1" height="1" fill="#000000"/><rect x="32" y="20" width="1" height="1" fill="#000000"/><rect x="33" y="20" width="1" height="1" fill="#000000"/><rect x="34" y="20" width="1" height="1" fill="#000000"/><rect x="36" y="20" width="1" height="1" fill="#000000"/><rect x="37" y="20" width="1" height="1" fill="#000000"/><rect x="38" y="20" width="1" height="1" fill="#000000"/><rect x="40" y="20" width="1" height="1" fill="#000000"/><rect x="4" y="21" width="1" height="1" fill="#000000"/><rect x="5" y="21" width="1" height="1" fill="#000000"/><rect x="7" y="21" width="1" height="1" fill="#000000"/><rect x="8" y="21" width="1" height="1" fill="#000000"/><rect x="9" y="21" width="1" height="1" fill="#000000"/><rect x="13" y="21" width="1" height="1" fill="#000000"/><rect x="20" y="21" width="1" height="1" fill="#000000"/><rect x="21" y="21" width="1" height="1" fill="#000000"/><rect x="22" y="21" width="1" height="1" fill="#000000"/><rect x="23" y="21" width="1" height="1" fill="#000000"/><rect x="24" y="21" width="1" height="1" fill="#000000"/><rect x="27" y="21" width="1" height="1" fill="#000000"/><rect x="35" y="21" width="1" height="1" fill="#000000"/><rect x="38" y="21" width="1" height="1" fill="#000000"/><rect x="39" y="21" width="1" height="1" fill="#000000"/><rect x="5" y="22" width="1" height="1" fill="#000000"/><rect x="7" y="22" width="1" height="1" fill="#000000"/><rect x="8" y="22" width="1" height="1" fill="#000000"/><rect x="9" y="22" width="1" height="1" fill="#000000"/><rect x="10" y="22" width="1" height="1" fill="#000000"/><rect x="11" y="22" width="1" height="1" fill="#000000"/><rect x="15" y="22" width="1" height="1" fill="#000000"/><rect x="16" y="22" width="1" height="1" fill="#000000"/><rect x="18" y="22" width="1" height="1" fill="#000000"/><rect x="19" y="22" width="1" height="1" fill="#000000"/><rect x="20" y="22" width="1" height="1" fill="#000000"/><rect x="24" y="22" width="1" height="1" fill="#000000"/><rect x="25" y="22" width="1" height="1" fill="#000000"/><rect x="26" y="22" width="1" height="1" fill="#000000"/><rect x="28" y="22" width="1" height="1" fill="#000000"/><rect x="29" y="22" width="1" height="1" fill="#000000"/><rect x="31" y="22" width="1" height="1" fill="#000000"/><rect x="32" y="22" width="1" height="1" fill="#000000"/><rect x="35" y="22" width="1" height="1" fill="#000000"/><rect x="36" y="22" width="1" height="1" fill="#000000"/><rect x="38" y="22" width="1" height="1" fill="#000000"/><rect x="39" y="22" width="1" height="1" fill="#000000"/><rect x="40" y="22" width="1" height="1" fill="#000000"/><rect x="4" y="23" width="1" height="1" fill="#000000"/><rect x="6" y="23" width="1" height="1" fill="#000000"/><rect x="11" y="23" width="1" height="1" fill="#000000"/><rect x="13" y="23" width="1" height="1" fill="#000000"/><rect x="15" y="23" width="1" height="1" fill="#000000"/><rect x="18" y="23" width="1" height="1" fill="#000000"/><rect x="20" y="23" width="1" height="1" fill="#000000"/><rect x="22" y="23" width="1" height="1" fill="#000000"/><rect x="25" y="23" width="1" height="1" fill="#000000"/><rect x="27" y="23" width="1" height="1" fill="#000000"/><rect x="31" y="23" width="1" height="1" fill="#000000"/><rect x="33" y="23" width="1" height="1" fill="#000000"/><rect x="34" y="23" width="1" height="1" fill="#000000"/><rect x="40" y="23" width="1" height="1" fill="#000000"/><rect x="4" y="24" width="1" height="1" fill="#000000"/><rect x="5" y="24" width="1" height="1" fill="#000000"/><rect x="6" y="24" width="1" height="1" fill="#000000"/><rect x="7" y="24" width="1" height="1" fill="#000000"/><rect x="10" y="24" width="1" height="1" fill="#000000"/><rect x="13" y="24" width="1" height="1" fill="#000000"/><rect x="14" y="24" width="1" height="1" fill="#000000"/><rect x="15" y="24" width="1" height="1" fill="#000000"/><rect x="16" y="24" width="1" height="1" fill="#000000"/><rect x="17" y="24" width="1" height="1" fill="#000000"/><rect x="21" y="24" width="1" height="1" fill="#000000"/><rect x="26" y="24" width="1" height="1" fill="#000000"/><rect x="27" y="24" width="1" height="1" fill="#000000"/><rect x="28" y="24" width="1" height="1" fill="#000000"/><rect x="29" y="24" width="1" height="1" fill="#000000"/><rect x="30" y="24" width="1" height="1" fill="#000000"/><rect x="31" y="24" width="1" height="1" fill="#000000"/><rect x="32" y="24" width="1" height="1" fill="#000000"/><rect x="33" y="24" width="1" height="1" fill="#000000"/><rect x="34" y="24" width="1" height="1" fill="#000000"/><rect x="36" y="24" width="1" height="1" fill="#000000"/><rect x="37" y="24" width="1" height="1" fill="#000000"/><rect x="38" y="24" width="1" height="1" fill="#000000"/><rect x="39" y="24" width="1" height="1" fill="#000000"/><rect x="40" y="24" width="1" height="1" fill="#000000"/><rect x="4" y="25" width="1" height="1" fill="#000000"/><rect x="7" y="25" width="1" height="1" fill="#000000"/><rect x="8" y="25" width="1" height="1" fill="#000000"/><rect x="9" y="25" width="1" height="1" fill="#000000"/><rect x="14" y="25" width="1" height="1" fill="#000000"/><rect x="16" y="25" width="1" height="1" fill="#000000"/><rect x="17" y="25" width="1" height="1" fill="#000000"/><rect x="21" y="25" width="1" height="1" fill="#000000"/><rect x="22" y="25" width="1" height="1" fill="#000000"/><rect x="23" y="25" width="1" height="1" fill="#000000"/><rect x="24" y="25" width="1" height="1" fill="#000000"/><rect x="27" y="25" width="1" height="1" fill="#000000"/><rect x="29" y="25" width="1" height="1" fill="#000000"/><rect x="35" y="25" width="1" height="1" fill="#000000"/><rect x="39" y="25" width="1" height="1" fill="#000000"/><rect x="6" y="26" width="1" height="1" fill="#000000"/><rect x="8" y="26" width="1" height="1" fill="#000000"/><rect x="10" y="26" width="1" height="1" fill="#000000"/><rect x="11" y="26" width="1" height="1" fill="#000000"/><rect x="13" y="26" width="1" height="1" fill="#000000"/><rect x="14" y="26" width="1" height="1" fill="#000000"/><rect x="18" y="26" width="1" height="1" fill="#000000"/><rect x="19" y="26" width="1" height="1" fill="#000000"/><rect x="21" y="26" width="1" height="1" fill="#000000"/><rect x="24" y="26" width="1" height="1" fill="#000000"/><rect x="25" y="26" width="1" height="1" fill="#000000"/><rect x="30" y="26" width="1" height="1" fill="#000000"/><rect x="31" y="26" width="1" height="1" fill="#000000"/><rect x="36" y="26" width="1" height="1" fill="#000000"/><rect x="38" y="26" width="1" height="1" fill="#000000"/><rect x="39" y="26" width="1" height="1" fill="#000000"/><rect x="40" y="26" width="1" height="1" fill="#000000"/><rect x="7" y="27" width="1" height="1" fill="#000000"/><rect x="13" y="27" width="1" height="1" fill="#000000"/><rect x="15" y="27" width="1" height="1" fill="#000000"/><rect x="16" y="27" width="1" height="1" fill="#000000"/><rect x="18" y="27" width="1" height="1" fill="#000000"/><rect x="19" y="27" width="1" height="1" fill="#000000"/><rect x="24" y="27" width="1" height="1" fill="#000000"/><rect x="25" y="27" width="1" height="1" fill="#000000"/><rect x="26" y="27" width="1" height="1" fill="#000000"/><rect x="33" y="27" width="1" height="1" fill="#000000"/><rect x="35" y="27" width="1" height="1" fill="#000000"/><rect x="36" y="27" width="1" height="1" fill="#000000"/><rect x="40" y="27" width="1" height="1" fill="#000000"/><rect x="4" y="28" width="1" height="1" fill="#000000"/><rect x="5" y="28" width="1" height="1" fill="#000000"/><rect x="6" y="28" width="1" height="1" fill="#000000"/><rect x="7" y="28" width="1" height="1" fill="#000000"/><rect x="8" y="28" width="1" height="1" fill="#000000"/><rect x="10" y="28" width="1" height="1" fill="#000000"/><rect x="11" y="28" width="1" height="1" fill="#000000"/><rect x="12" y="28" width="1" height="1" fill="#000000"/><rect x="14" y="28" width="1" height="1" fill="#000000"/><rect x="15" y="28" width="1" height="1" fill="#000000"/><rect x="16" y="28" width="1" height="1" fill="#000000"/><rect x="17" y="28" width="1" height="1" fill="#000000"/><rect x="18" y="28" width="1" height="1" fill="#000000"/><rect x="19" y="28" width="1" height="1" fill="#000000"/><rect x="20" y="28" width="1" height="1" fill="#000000"/><rect x="21" y="28" width="1" height="1" fill="#000000"/><rect x="26" y="28" width="1" height="1" fill="#000000"/><rect x="28" y="28" width="1" height="1" fill="#000000"/><rect x="29" y="28" width="1" height="1" fill="#000000"/><rect x="30" y="28" width="1" height="1" fill="#000000"/><rect x="31" y="28" width="1" height="1" fill="#000000"/><rect x="32" y="28" width="1" height="1" fill="#000000"/><rect x="33" y="28" width="1" height="1" fill="#000000"/><rect x="34" y="28" width="1" height="1" fill="#000000"/><rect x="36" y="28" width="1" height="1" fill="#000000"/><rect x="37" y="28" width="1" height="1" fill="#000000"/><rect x="38" y="28" width="1" height="1" fill="#000000"/><rect x="39" y="28" width="1" height="1" fill="#000000"/><rect x="40" y="28" width="1" height="1" fill="#000000"/><rect x="4" y="29" width="1" height="1" fill="#000000"/><rect x="5" y="29" width="1" height="1" fill="#000000"/><rect x="6" y="29" width="1" height="1" fill="#000000"/><rect x="8" y="29" width="1" height="1" fill="#000000"/><rect x="9" y="29" width="1" height="1" fill="#000000"/><rect x="12" y="29" width="1" height="1" fill="#000000"/><rect x="15" y="29" width="1" height="1" fill="#000000"/><rect x="18" y="29" width="1" height="1" fill="#000000"/><rect x="22" y="29" width="1" height="1" fill="#000000"/><rect x="23" y="29" width="1" height="1" fill="#000000"/><rect x="24" y="29" width="1" height="1" fill="#000000"/><rect x="25" y="29" width="1" height="1" fill="#000000"/><rect x="26" y="29" width="1" height="1" fill="#000000"/><rect x="27" y="29" width="1" height="1" fill="#000000"/><rect x="29" y="29" width="1" height="1" fill="#000000"/><rect x="37" y="29" width="1" height="1" fill="#000000"/><rect x="38" y="29" width="1" height="1" fill="#000000"/><rect x="39" y="29" width="1" height="1" fill="#000000"/><rect x="4" y="30" width="1" height="1" fill="#000000"/><rect x="8" y="30" width="1" height="1" fill="#000000"/><rect x="9" y="30" width="1" height="1" fill="#000000"/><rect x="10" y="30" width="1" height="1" fill="#000000"/><rect x="13" y="30" width="1" height="1" fill="#000000"/><rect x="16" y="30" width="1" height="1" fill="#000000"/><rect x="19" y="30" width="1" height="1" fill="#000000"/><rect x="22" y="30" width="1" height="1" fill="#000000"/><rect x="26" y="30" width="1" height="1" fill="#000000"/><rect x="28" y="30" width="1" height="1" fill="#000000"/><rect x="31" y="30" width="1" height="1" fill="#000000"/><rect x="32" y="30" width="1" height="1" fill="#000000"/><rect x="34" y="30" width="1" height="1" fill="#000000"/><rect x="36" y="30" width="1" height="1" fill="#000000"/><rect x="39" y="30" width="1" height="1" fill="#000000"/><rect x="40" y="30" width="1" height="1" fill="#000000"/><rect x="4" y="31" width="1" height="1" fill="#000000"/><rect x="6" y="31" width="1" height="1" fill="#000000"/><rect x="7" y="31" width="1" height="1" fill="#000000"/><rect x="11" y="31" width="1" height="1" fill="#000000"/><rect x="12" y="31" width="1" height="1" fill="#000000"/><rect x="16" y="31" width="1" height="1" fill="#000000"/><rect x="20" y="31" width="1" height="1" fill="#000000"/><rect x="24" y="31" width="1" height="1" fill="#000000"/><rect x="25" y="31" width="1" height="1" fill="#000000"/><rect x="27" y="31" width="1" height="1" fill="#000000"/><rect x="30" y="31" width="1" height="1" fill="#000000"/><rect x="31" y="31" width="1" height="1" fill="#000000"/><rect x="32" y="31" width="1" height="1" fill="#000000"/><rect x="33" y="31" width="1" height="1" fill="#000000"/><rect x="34" y="31" width="1" height="1" fill="#000000"/><rect x="40" y="31" width="1" height="1" fill="#000000"/><rect x="4" y="32" width="1" height="1" fill="#000000"/><rect x="6" y="32" width="1" height="1" fill="#000000"/><rect x="8" y="32" width="1" height="1" fill="#000000"/><rect x="9" y="32" width="1" height="1" fill="#000000"/><rect x="10" y="32" width="1" height="1" fill="#000000"/><rect x="14" y="32" width="1" height="1" fill="#000000"/><rect x="17" y="32" width="1" height="1" fill="#000000"/><rect x="18" y="32" width="1" height="1" fill="#000000"/><rect x="21" y="32" width="1" height="1" fill="#000000"/><rect x="23" y="32" width="1" height="1" fill="#000000"/><rect x="26" y="32" width="1" height="1" fill="#000000"/><rect x="29" y="32" width="1" height="1" fill="#000000"/><rect x="30" y="32" width="1" height="1" fill="#000000"/><rect x="31" y="32" width="1" height="1" fill="#000000"/><rect x="32" y="32" width="1" height="1" fill="#000000"/><rect x="33" y="32" width="1" height="1" fill="#000000"/><rect x="34" y="32" width="1" height="1" fill="#000000"/><rect x="35" y="32" width="1" height="1" fill="#000000"/><rect x="36" y="32" width="1" height="1" fill="#000000"/><rect x="38" y="32" width="1" height="1" fill="#000000"/><rect x="12" y="33" width="1" height="1" fill="#000000"/><rect x="13" y="33" width="1" height="1" fill="#000000"/><rect x="14" y="33" width="1" height="1" fill="#000000"/><rect x="15" y="33" width="1" height="1" fill="#000000"/><rect x="18" y="33" width="1" height="1" fill="#000000"/><rect x="22" y="33" width="1" height="1" fill="#000000"/><rect x="23" y="33" width="1" height="1" fill="#000000"/><rect x="24" y="33" width="1" height="1" fill="#000000"/><rect x="25" y="33" width="1" height="1" fill="#000000"/><rect x="27" y="33" width="1" height="1" fill="#000000"/><rect x="30" y="33" width="1" height="1" fill="#000000"/><rect x="32" y="33" width="1" height="1" fill="#000000"/><rect x="36" y="33" width="1" height="1" fill="#000000"/><rect x="4" y="34" width="1" height="1" fill="#000000"/><rect x="5" y="34" width="1" height="1" fill="#000000"/><rect x="6" y="34" width="1" height="1" fill="#000000"/><rect x="7" y="34" width="1" height="1" fill="#000000"/><rect x="8" y="34" width="1" height="1" fill="#000000"/><rect x="9" y="34" width="1" height="1" fill="#000000"/><rect x="10" y="34" width="1" height="1" fill="#000000"/><rect x="12" y="34" width="1" height="1" fill="#000000"/><rect x="13" y="34" width="1" height="1" fill="#000000"/><rect x="17" y="34" width="1" height="1" fill="#000000"/><rect x="19" y="34" width="1" height="1" fill="#000000"/><rect x="24" y="34" width="1" height="1" fill="#000000"/><rect x="25" y="34" width="1" height="1" fill="#000000"/><rect x="26" y="34" width="1" height="1" fill="#000000"/><rect x="32" y="34" width="1" height="1" fill="#000000"/><rect x="34" y="34" width="1" height="1" fill="#000000"/><rect x="36" y="34" width="1" height="1" fill="#000000"/><rect x="37" y="34" width="1" height="1" fill="#000000"/><rect x="39" y="34" width="1" height="1" fill="#000000"/><rect x="40" y="34" width="1" height="1" fill="#000000"/><rect x="4" y="35" width="1" height="1" fill="#000000"/><rect x="10" y="35" width="1" height="1" fill="#000000"/><rect x="13" y="35" width="1" height="1" fill="#000000"/><rect x="16" y="35" width="1" height="1" fill="#000000"/><rect x="22" y="35" width="1" height="1" fill="#000000"/><rect x="24" y="35" width="1" height="1" fill="#000000"/><rect x="25" y="35" width="1" height="1" fill="#000000"/><rect x="26" y="35" width="1" height="1" fill="#000000"/><rect x="31" y="35" width="1" height="1" fill="#000000"/><rect x="32" y="35" width="1" height="1" fill="#000000"/><rect x="36" y="35" width="1" height="1" fill="#000000"/><rect x="39" y="35" width="1" height="1" fill="#000000"/><rect x="4" y="36" width="1" height="1" fill="#000000"/><rect x="6" y="36" width="1" height="1" fill="#000000"/><rect x="7" y="36" width="1" height="1" fill="#000000"/><rect x="8" y="36" width="1" height="1" fill="#000000"/><rect x="10" y="36" width="1" height="1" fill="#000000"/><rect x="12" y="36" width="1" height="1" fill="#000000"/><rect x="13" y="36" width="1" height="1" fill="#000000"/><rect x="16" y="36" width="1" height="1" fill="#000000"/><rect x="17" y="36" width="1" height="1" fill="#000000"/><rect x="18" y="36" width="1" height="1" fill="#000000"/><rect x="19" y="36" width="1" height="1" fill="#000000"/><rect x="20" y="36" width="1" height="1" fill="#000000"/><rect x="21" y="36" width="1" height="1" fill="#000000"/><rect x="22" y="36" width="1" height="1" fill="#000000"/><rect x="28" y="36" width="1" height="1" fill="#000000"/><rect x="29" y="36" width="1" height="1" fill="#000000"/><rect x="31" y="36" width="1" height="1" fill="#000000"/><rect x="32" y="36" width="1" height="1" fill="#000000"/><rect x="33" y="36" width="1" height="1" fill="#000000"/><rect x="34" y="36" width="1" height="1" fill="#000000"/><rect x="35" y="36" width="1" height="1" fill="#000000"/><rect x="36" y="36" width="1" height="1" fill="#000000"/><rect x="37" y="36" width="1" height="1" fill="#000000"/><rect x="38" y="36" width="1" height="1" fill="#000000"/><rect x="40" y="36" width="1" height="1" fill="#000000"/><rect x="4" y="37" width="1" height="1" fill="#000000"/><rect x="6" y="37" width="1" height="1" fill="#000000"/><rect x="7" y="37" width="1" height="1" fill="#000000"/><rect x="8" y="37" width="1" height="1" fill="#000000"/><rect x="10" y="37" width="1" height="1" fill="#000000"/><rect x="12" y="37" width="1" height="1" fill="#000000"/><rect x="13" y="37" width="1" height="1" fill="#000000"/><rect x="14" y="37" width="1" height="1" fill="#000000"/><rect x="15" y="37" width="1" height="1" fill="#000000"/><rect x="17" y="37" width="1" height="1" fill="#000000"/><rect x="21" y="37" width="1" height="1" fill="#000000"/><rect x="22" y="37" width="1" height="1" fill="#000000"/><rect x="23" y="37" width="1" height="1" fill="#000000"/><rect x="24" y="37" width="1" height="1" fill="#000000"/><rect x="27" y="37" width="1" height="1" fill="#000000"/><rect x="29" y="37" width="1" height="1" fill="#000000"/><rect x="33" y="37" width="1" height="1" fill="#000000"/><rect x="34" y="37" width="1" height="1" fill="#000000"/><rect x="36" y="37" width="1" height="1" fill="#000000"/><rect x="37" y="37" width="1" height="1" fill="#000000"/><rect x="38" y="37" width="1" height="1" fill="#000000"/><rect x="4" y="38" width="1" height="1" fill="#000000"/><rect x="6" y="38" width="1" height="1" fill="#000000"/><rect x="7" y="38" width="1" height="1" fill="#000000"/><rect x="8" y="38" width="1" height="1" fill="#000000"/><rect x="10" y="38" width="1" height="1" fill="#000000"/><rect x="12" y="38" width="1" height="1" fill="#000000"/><rect x="13" y="38" width="1" height="1" fill="#000000"/><rect x="16" y="38" width="1" height="1" fill="#000000"/><rect x="17" y="38" width="1" height="1" fill="#000000"/><rect x="18" y="38" width="1" height="1" fill="#000000"/><rect x="19" y="38" width="1" height="1" fill="#000000"/><rect x="21" y="38" width="1" height="1" fill="#000000"/><rect x="26" y="38" width="1" height="1" fill="#000000"/><rect x="28" y="38" width="1" height="1" fill="#000000"/><rect x="29" y="38" width="1" height="1" fill="#000000"/><rect x="30" y="38" width="1" height="1" fill="#000000"/><rect x="31" y="38" width="1" height="1" fill="#000000"/><rect x="32" y="38" width="1" height="1" fill="#000000"/><rect x="33" y="38" width="1" height="1" fill="#000000"/><rect x="35" y="38" width="1" height="1" fill="#000000"/><rect x="37" y="38" width="1" height="1" fill="#000000"/><rect x="39" y="38" width="1" height="1" fill="#000000"/><rect x="40" y="38" width="1" height="1" fill="#000000"/><rect x="4" y="39" width="1" height="1" fill="#000000"/><rect x="10" y="39" width="1" height="1" fill="#000000"/><rect x="12" y="39" width="1" height="1" fill="#000000"/><rect x="15" y="39" width="1" height="1" fill="#000000"/><rect x="18" y="39" width="1" height="1" fill="#000000"/><rect x="20" y="39" width="1" height="1" fill="#000000"/><rect x="23" y="39" width="1" height="1" fill="#000000"/><rect x="25" y="39" width="1" height="1" fill="#000000"/><rect x="26" y="39" width="1" height="1" fill="#000000"/><rect x="27" y="39" width="1" height="1" fill="#000000"/><rect x="28" y="39" width="1" height="1" fill="#000000"/><rect x="30" y="39" width="1" height="1" fill="#000000"/><rect x="32" y="39" width="1" height="1" fill="#000000"/><rect x="34" y="39" width="1" height="1" fill="#000000"/><rect x="35" y="39" width="1" height="1" fill="#000000"/><rect x="40" y="39" width="1" height="1" fill="#000000"/><rect x="4" y="40" width="1" height="1" fill="#000000"/><rect x="5" y="40" width="1" height="1" fill="#000000"/><rect x="6" y="40" width="1" height="1" fill="#000000"/><rect x="7" y="40" width="1" height="1" fill="#000000"/><rect x="8" y="40" width="1" height="1" fill="#000000"/><rect x="9" y="40" width="1" height="1" fill="#000000"/><rect x="10" y="40" width="1" height="1" fill="#000000"/><rect x="12" y="40" width="1" height="1" fill="#000000"/><rect x="13" y="40" width="1" height="1" fill="#000000"/><rect x="15" y="40" width="1" height="1" fill="#000000"/><rect x="16" y="40" width="1" height="1" fill="#000000"/><rect x="17" y="40" width="1" height="1" fill="#000000"/><rect x="19" y="40" width="1" height="1" fill="#000000"/><rect x="20" y="40" width="1" height="1" fill="#000000"/><rect x="21" y="40" width="1" height="1" fill="#000000"/><rect x="24" y="40" width="1" height="1" fill="#000000"/><rect x="26" y="40" width="1" height="1" fill="#000000"/><rect x="29" y="40" width="1" height="1" fill="#000000"/><rect x="30" y="40" width="1" height="1" fill="#000000"/><rect x="31" y="40" width="1" height="1" fill="#000000"/><rect x="33" y="40" width="1" height="1" fill="#000000"/><rect x="35" y="40" width="1" height="1" fill="#000000"/><rect x="38" y="40" width="1" height="1" fill="#000000"/><rect x="39" y="40" width="1" height="1" fill="#000000"/><rect x="40" y="40" width="1" height="1" fill="#000000"/></svg></div>
+        <div>
+          <div class="eyebrow">Direct Native Installer</div>
+          <h3 style="margin:4px 0;">Download Signed APK</h3>
+          <p style="margin:0;font-size:12px;color:var(--muted);">Signed Capacitor 9 Release APK with custom icon &amp; native UPI/WhatsApp intents.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-grid">
+      
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/briefnote-voice/icons/icon-192.png" alt="Meeting Voice Action Items AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Meeting Voice Action Items AI</h3>
+          </div>
+        </div>
+        <p>Free offline-first meeting voice action items offline utility with Apple/Pixel U</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/briefnote-voice/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/briefnote-voice/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/briefnote-voice/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/cardvault-qr/icons/icon-192.png" alt="Cardvault Qr icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Cardvault Qr</h3>
+          </div>
+        </div>
+        <p>High-gloss Cardvault Qr mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/cardvault-qr/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/cardvault-qr/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/cardvault-qr/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/cashpulse-voice/icons/icon-192.png" alt="CashPulse Voice icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">FINANCE</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>CashPulse Voice</h3>
+          </div>
+        </div>
+        <p>5-sec voice daily cashbook, net profit margin gauge &amp; Accountant CSV.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/cashpulse-voice/">⚡ Launch Live App</a>
+          <a class="btn gold" href="https://github.com/vikas95210kindle-blip/revenue-apps-live/releases/download/v2.0/cashpulse-voice.apk">📲 Install APK</a>
+        </div>
+        <div class="card-legal">
+          <a href="./legal/cashpulse-voice/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/cashpulse-voice/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/chronobill-ai/icons/icon-192.png" alt="ChronoBill Pro icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">BUSINESS</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>ChronoBill Pro</h3>
+          </div>
+        </div>
+        <p>Live freelance billable stopwatch, instant UPI QR invoice &amp; timesheet CSV.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/chronobill-ai/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/chronobill-ai/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/chronobill-ai/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/clipgenius-ai/icons/icon-192.png" alt="ClipGenius AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹899/yr</span>
+            </div>
+            <h3>ClipGenius AI</h3>
+          </div>
+        </div>
+        <p>1-tap reply polish, UTM cleaner, OTP extractor &amp; variable snippet vault.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/clipgenius-ai/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/clipgenius-ai/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/clipgenius-ai/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/deepflow-focus/icons/icon-192.png" alt="Focus Pomodoro Distraction AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Focus Pomodoro Distraction AI</h3>
+          </div>
+        </div>
+        <p>Free offline-first focus pomodoro distraction blocker offline utility with Apple</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/deepflow-focus/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/deepflow-focus/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/deepflow-focus/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/doseguard-offline/icons/icon-192.png" alt="Medication Pill Reminder AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹599/yr</span>
+            </div>
+            <h3>Medication Pill Reminder AI</h3>
+          </div>
+        </div>
+        <p>Zero-bank-login subscription &amp; bill radar with free cancel scripts.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/doseguard-offline/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/doseguard-offline/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/doseguard-offline/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/freshguard-pantry/icons/icon-192.png" alt="Freshguard Pantry icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Freshguard Pantry</h3>
+          </div>
+        </div>
+        <p>High-gloss Freshguard Pantry mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/freshguard-pantry/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/freshguard-pantry/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/freshguard-pantry/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/garagebook-offline/icons/icon-192.png" alt="Garagebook Offline icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Garagebook Offline</h3>
+          </div>
+        </div>
+        <p>High-gloss Garagebook Offline mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/garagebook-offline/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/garagebook-offline/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/garagebook-offline/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/ironpulse-log/icons/icon-192.png" alt="Ironpulse Log icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Ironpulse Log</h3>
+          </div>
+        </div>
+        <p>High-gloss Ironpulse Log mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/ironpulse-log/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/ironpulse-log/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/ironpulse-log/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/lexipulse-ai/icons/icon-192.png" alt="Lexipulse Ai icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Lexipulse Ai</h3>
+          </div>
+        </div>
+        <p>High-gloss Lexipulse Ai mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/lexipulse-ai/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/lexipulse-ai/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/lexipulse-ai/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/milevault-tax/icons/icon-192.png" alt="MileVault Tax Pro icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">AUTO_AND_VEHICLES</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>MileVault Tax Pro</h3>
+          </div>
+        </div>
+        <p>GPS &amp; odometer mileage logbook with IRS 2026 &amp; India tax deduction CSV.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/milevault-tax/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/milevault-tax/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/milevault-tax/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/notibrief-ai/icons/icon-192.png" alt="NotiBrief AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">COMMUNICATION</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>NotiBrief AI</h3>
+          </div>
+        </div>
+        <p>On-device VIP notification digest, promo noise filter &amp; instant OTP extractor.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/notibrief-ai/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/notibrief-ai/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/notibrief-ai/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/pdfpress-noads/icons/icon-192.png" alt="Pdfpress Noads icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Pdfpress Noads</h3>
+          </div>
+        </div>
+        <p>High-gloss Pdfpress Noads mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/pdfpress-noads/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/pdfpress-noads/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/pdfpress-noads/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/rentslip-crm/icons/icon-192.png" alt="Tenant Rent Receipt AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹1499/yr</span>
+            </div>
+            <h3>Tenant Rent Receipt AI</h3>
+          </div>
+        </div>
+        <p>Zero-bloat WhatsApp lead pipeline, voice follow-ups &amp; free reply templates.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/rentslip-crm/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/rentslip-crm/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/rentslip-crm/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/slotrecall-crm/icons/icon-192.png" alt="Slotrecall Crm icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Slotrecall Crm</h3>
+          </div>
+        </div>
+        <p>High-gloss Slotrecall Crm mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/slotrecall-crm/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/slotrecall-crm/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/slotrecall-crm/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card flagship">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/snapquote-voice-crm/icons/icon-192.png" alt="SnapQuote Pro icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">BUSINESS</span>
+              <span class="price-pill">₹99 Pass &bull; ₹1499/yr</span>
+            </div>
+            <h3>SnapQuote Pro</h3>
+          </div>
+        </div>
+        <p>Instant scannable UPI QR POS, voice GST PDFs &amp; live cash vault.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/snapquote-voice-crm/">⚡ Launch Live App</a>
+          <a class="btn gold" href="https://github.com/vikas95210kindle-blip/revenue-apps-live/releases/download/v2.0/snapquote-pro.apk">📲 Install APK</a>
+        </div>
+        <div class="card-legal">
+          <a href="./legal/snapquote-voice-crm/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/snapquote-voice-crm/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/splitzen-upi/icons/icon-192.png" alt="Splitzen Upi icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">FINANCE</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Splitzen Upi</h3>
+          </div>
+        </div>
+        <p>High-gloss Splitzen Upi mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/splitzen-upi/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/splitzen-upi/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/splitzen-upi/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/stockpulse-offline/icons/icon-192.png" alt="Inventory Barcode Stock AI icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Inventory Barcode Stock AI</h3>
+          </div>
+        </div>
+        <p>Free offline-first inventory barcode stock counter shop utility with Apple/Pixel</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/stockpulse-offline/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/stockpulse-offline/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/stockpulse-offline/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/streakpulse-coach/icons/icon-192.png" alt="Streakpulse Coach icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Streakpulse Coach</h3>
+          </div>
+        </div>
+        <p>High-gloss Streakpulse Coach mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/streakpulse-coach/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/streakpulse-coach/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/streakpulse-coach/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/subradar-zero-login/icons/icon-192.png" alt="Subradar Zero Login icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Subradar Zero Login</h3>
+          </div>
+        </div>
+        <p>High-gloss Subradar Zero Login mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/subradar-zero-login/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/subradar-zero-login/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/subradar-zero-login/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/taxpilot-calc/icons/icon-192.png" alt="Taxpilot Calc icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">PRODUCTIVITY</span>
+              <span class="price-pill">₹99 Pass &bull; ₹999/yr</span>
+            </div>
+            <h3>Taxpilot Calc</h3>
+          </div>
+        </div>
+        <p>High-gloss Taxpilot Calc mobile revenue utility &amp; CSV export.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/taxpilot-calc/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/taxpilot-calc/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/taxpilot-calc/terms.html">Terms</a>
+        </div>
+      </article>
+
+      <article class="app-card ">
+        <div class="card-head">
+          <img class="app-icon" src="./apps/vaultscan-warranty/icons/icon-192.png" alt="VaultScan Offline icon" width="48" height="48" loading="lazy" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-top">
+              <span class="cat-pill">FINANCE</span>
+              <span class="price-pill">₹99 Pass &bull; ₹499/yr</span>
+            </div>
+            <h3>VaultScan Offline</h3>
+          </div>
+        </div>
+        <p>Offline thermal receipt enhancer, 30-day warranty radar &amp; tax CSV.</p>
+        <div class="card-actions">
+          <a class="btn primary" href="./apps/vaultscan-warranty/">⚡ Launch Live App</a>
+          
+        </div>
+        <div class="card-legal">
+          <a href="./legal/vaultscan-warranty/privacy-policy.html">Privacy Policy</a> &bull;
+          <a href="./legal/vaultscan-warranty/terms.html">Terms</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      Pure Sun Studio &bull; <a href="./support.html">Support Center</a> &bull; <a href="./app-ads.txt">app-ads.txt</a>
+    </footer>
+  </div>
+</body>
+</html>
