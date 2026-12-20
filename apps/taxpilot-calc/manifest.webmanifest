@@ -1,7 +1,7 @@
 {
-  "name": "Taxpilot Calc",
-  "short_name": "Taxpilot Calc",
-  "description": "High-gloss Taxpilot Calc mobile utility with offline vault & Accountant CSV.",
+  "name": "Freelancer Gst Tds Tax AI",
+  "short_name": "Freelancer Gst",
+  "description": "High-gloss Freelancer Gst Tds Tax AI mobile utility with offline vault & Account",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

@@ -26,8 +26,8 @@ const APP_CONFIG = {
     }
   },
   "freeCoreArbitrage": {
-    "competitorPriceRange": "$2.99 - $54.99 per item",
-    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($2.99 - $54.99 per item).",
+    "competitorPriceRange": "$2.00 - $47.99 per item",
+    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($2.00 - $47.99 per item).",
     "whatWeGiveFreeForever": [
       "Unlimited core \"medication pill reminder offline caregiver\" on-device processing",
       "100% offline local vault + instant WhatsApp & CSV export",

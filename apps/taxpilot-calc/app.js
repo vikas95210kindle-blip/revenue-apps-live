@@ -4,7 +4,7 @@ import { initNativeShell, showNativeToast, renderBrandIconSvg, renderHeroGaugeSv
 const APP_CONFIG = {
   "slug": "taxpilot-calc",
   "appId": "com.revenueapps.taxpilotcalc",
-  "appName": "Taxpilot Calc",
+  "appName": "Freelancer Gst Tds Tax AI",
   "accentColor": "#10b981",
   "iconVariant": "clipboard",
   "rewardCredits": 1,
@@ -15,23 +15,29 @@ const APP_CONFIG = {
   ],
   "pricing": {
     "USD": {
-      "dayPass": 2.99,
       "monthly": 4.99,
       "annual": 29.99,
       "lifetime": 49.99
     },
     "INR": {
-      "dayPass": 99,
       "monthly": 149,
       "annual": 999,
       "lifetime": 1799
     }
   },
   "freeCoreArbitrage": {
-    "competitorPriceLabel": "Commercial Revenue Pass • ₹99 Day / ₹999 yr",
-    "freeForeverFeatures": [
-      "1 preview included -> Paid Pass unlocks unlimited \"Taxpilot Calc\" runs",
-      "Instant 1-Tap UPI QR & USD Web Checkout"
+    "competitorPriceRange": "$1.00 per item",
+    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($1.00 per item).",
+    "whatWeGiveFreeForever": [
+      "Unlimited core \"freelancer gst tds tax calculator\" on-device processing",
+      "100% offline local vault + instant WhatsApp & CSV export",
+      "Zero forced account login & zero intrusive popups"
+    ],
+    "alternateRevenueStreams": [
+      "1. Opt-In 5s Rewarded Sponsor Boosts (AdMob/MAX) for optional cloud AI & theme packs",
+      "2. Contextual Fintech / B2B Partner Bounties ($15–$80 CPA affiliate cards matched to niche)",
+      "3. B2B Team & White-Label Studio Tier (custom logos, multi-staff sync, zero sponsor cards)",
+      "4. Zero-Fee Founder Supporter Pass via direct UPI (upi://pay) & Stripe Web Checkout"
     ]
   },
   "sampleInputs": [
