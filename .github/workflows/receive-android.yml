@@ -1,0 +1,72 @@
+name: Receive signed Android release
+on:
+  push:
+    branches: ['apk-inbox/*']
+permissions:
+  contents: write
+concurrency:
+  group: storefront-apk
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'vikas95210kindle-blip/revenue-apps-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package, version, channel and release certificate
+        run: |
+          set -euo pipefail
+          slug=$(jq -er '.slug' delivery.json)
+          app=$(jq -er '.appId' delivery.json)
+          version=$(jq -er '.versionCode' delivery.json)
+          digest=$(jq -er '.sha256' delivery.json)
+          [[ "$slug" =~ ^[a-z0-9][a-z0-9-]+$ && "$app" =~ ^com\.revenueapps\.[a-zA-Z0-9]+$ ]]
+          [[ "$version" =~ ^[1-9][0-9]{0,9}$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "$digest  delivery.apk" | sha256sum -c
+          pin=d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          actual=$("$tools/apksigner" verify --print-certs delivery.apk | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}')
+          [[ "$actual" == "$pin" ]]
+          info=$("$tools/aapt" dump badging delivery.apk | sed -n '1p')
+          [[ "$info" == "package: name='$app' versionCode='$version' "* ]]
+          unzip -p delivery.apk assets/public/index.html | grep -F '"distributionChannel":"direct_apk"' >/dev/null
+          name="$slug"
+          if [[ "$slug" == snapquote-voice-crm ]]; then name=snapquote-pro; fi
+          echo "NAME=$name" >> "$GITHUB_ENV"
+          echo "DIGEST=$digest" >> "$GITHUB_ENV"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Upload, check GitHub digest and switch the stable download with rollback
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases"
+          old=$(gh api "$api/tags/v2.0" --jq ".assets[] | select(.name==\"$NAME.apk\") | .url")
+          if [[ -n "$old" ]]; then
+            prior=$(gh api "$old" --jq .digest)
+            if [[ "$prior" == "sha256:$DIGEST" ]]; then exit 0; fi
+          fi
+          file="$NAME-$VERSION-${DIGEST:0:12}.apk"
+          cp delivery.apk "$file"
+          gh release upload v2.0 "$file" --clobber
+          fresh=$(gh api "$api/tags/v2.0" --jq ".assets[] | select(.name==\"$file\") | .url")
+          [[ -n "$fresh" && "$(gh api "$fresh" --jq .digest)" == "sha256:$DIGEST" ]]
+          if [[ -n "$old" ]]; then
+            backup="$NAME-previous-${old##*/}.apk"
+            gh api -X PATCH "$old" -f name="$backup" --silent
+          fi
+          if ! gh api -X PATCH "$fresh" -f name="$NAME.apk" --silent; then
+            if [[ -n "$old" ]]; then gh api -X PATCH "$old" -f name="$NAME.apk" --silent; fi
+            exit 1
+          fi
+          [[ "$(gh api "$fresh" --jq .digest)" == "sha256:$DIGEST" ]]
+          echo "Published $NAME.apk, version $VERSION, SHA-256 $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+          # Keep the immediate previous binary for rollback, plus other apps' assets.
+          gh api "$api/tags/v2.0" --jq ".assets[] | select(.name | startswith(\"$NAME-previous-\")) | .url" |
+          while read -r previous; do
+            if [[ -n "$old" && "$previous" != "$old" ]]; then gh api -X DELETE "$previous" --silent; fi
+          done
