@@ -1,11 +1,11 @@
-.output-box {
-  background: var(--ap-surface-2);
-  border: 1px solid var(--ap-border);
-  border-radius: var(--ap-radius-ctrl);
-  padding: 12px;
-  font-size: 13px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  min-height: 88px;
+:root {
+  --paper:#f5f5fa; --ink:#22243e; --primary:#342f65; --muted:#595d73;
+  --tint:#eae8ff; --line:#dedfeb; --edge:#c1c3d5;
 }
-:root { --ap-accent: #10b981; }
+.track { margin-top:18px; height:6px; border-radius:6px; overflow:hidden; background:#625e8c; }
+#received { background:#a1efca; height:100%; width:0; }
+#hint { margin-top:10px; }
+#details .component { font-size:13px; padding:2px 0 2px 12px; color:var(--muted); }
+#details .final { background:#e4f7ee; color:#104c35; border-radius:10px; padding:12px; margin-top:12px; }
+.final dt { color:inherit; }
+.sheet .note.rule { margin-top:18px; }

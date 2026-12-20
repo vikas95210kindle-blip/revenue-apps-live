@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.taxpilotcalc",
-  "appName": "Freelancer Gst Tds Tax AI",
+  "appName": "TaxPilot",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

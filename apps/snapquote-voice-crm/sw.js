@@ -1,9 +1,11 @@
-const CACHE_NAME = 'rev-app-snapquote-voice-crm-v4';
+const CACHE_NAME = 'rev-app-snapquote-voice-crm-v5';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './quote.js',
+  '../../shared/money.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   '../../shared/apple-pixel-ui.css',
@@ -14,14 +16,14 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('rev-app-snapquote-voice-crm-v') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

@@ -1,11 +1,11 @@
 {
-  "name": "Tenant Rent Receipt AI",
-  "short_name": "Tenant Rent Re",
-  "description": "Zero-bloat WhatsApp lead pipeline, voice follow-ups & free reply templates.",
+  "name": "RentSlip",
+  "short_name": "RentSlip",
+  "description": "Save monthly rent, print receipts and draft reminders for WhatsApp.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#ffffff",
+  "theme_color": "#105646",
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -19,14 +19,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "share_target": {
-    "action": "./index.html",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  }
+  ]
 }

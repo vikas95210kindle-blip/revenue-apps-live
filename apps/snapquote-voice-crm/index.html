@@ -19,30 +19,30 @@
         <div id="brand-icon-host" class="ap-brand-icon"></div>
         <div style="min-width:0;">
           <h1 class="ap-brand-title">SnapQuote Pro</h1>
-          <p class="ap-brand-sub">UPI QR POS &bull; Voice GST &bull; Cash Vault</p>
+          <p class="ap-brand-sub">Quotes &amp; payments</p>
         </div>
       </div>
       <div class="ap-header-right">
-        <div id="native-os-switch"></div>
+
         <button type="button" id="pro-badge-btn" class="ap-pro-btn">UNLOCK PRO</button>
       </div>
     </header>
 
     <main>
       <!-- TAB 1: QUICK COLLECT MOBILE UPI / QR POS TERMINAL -->
-      <section id="tab-collect" class="ap-panel active">
+      <section id="tab-collect" class="ap-panel">
         <div class="ap-hero ap-gloss-sheen">
           <div>
-            <div class="ap-hero-eyebrow">💎 Instant Cash Collection Terminal</div>
+            <div class="ap-hero-eyebrow">Recorded payments</div>
             <h2 class="ap-hero-title" id="hero-collected-title">₹0 Collected</h2>
-            <p class="ap-hero-desc">Tap an amount, show the live scannable UPI QR or dispatch a 1-tap WhatsApp payment link.</p>
+            <p class="ap-hero-desc">Show your payment QR or prepare a WhatsApp message.</p>
           </div>
-          <div id="hero-gauge"></div>
+
         </div>
 
         <div class="ap-card ap-gloss-sheen">
           <div class="ap-card-head">
-            <h3 class="ap-card-title">Quick Charge &amp; Scannable UPI QR</h3>
+            <h3 class="ap-card-title">Collect a payment</h3>
             <select id="quick-currency" class="ap-select select-sm">
               <option value="INR">INR (₹)</option>
               <option value="USD">USD ($)</option>
@@ -61,7 +61,7 @@
           <div class="grid-2" style="margin-top:10px;">
             <div>
               <label class="field-lbl" for="quick-amount">Charge Amount</label>
-              <input id="quick-amount" class="ap-input" type="number" min="1" value="2499" />
+              <input id="quick-amount" class="ap-input" type="number" min="0.01" step="0.01" placeholder="0.00" />
             </div>
             <div>
               <label class="field-lbl" for="quick-client">Client Name / Phone</label>
@@ -71,47 +71,48 @@
 
           <div style="margin-top:8px;">
             <label class="field-lbl" for="quick-note">Service / Product Note</label>
-            <input id="quick-note" class="ap-input" type="text" value="Consulting &amp; Digital Setup" />
+            <input id="quick-note" class="ap-input" type="text" placeholder="Consulting or services" />
           </div>
 
           <div class="pos-qr-stage">
             <div id="quick-qr-box" class="qr-white-pad"></div>
             <div class="pos-qr-meta">
-              <div class="ap-badge ap-badge-gold" id="quick-vpa-pill">UPI: fourseasonsateliers@okaxis</div>
-              <div class="pos-amt-big" id="quick-display-amt">₹2,499</div>
-              <div class="hint-text" style="margin-top:2px;">Camera-scannable ISO-18004 QR &bull; GPay / PhonePe / Paytm</div>
+              <div class="ap-badge ap-badge-gold" id="quick-vpa-pill">Set up your receiving account</div>
+              <div class="pos-amt-big" id="quick-display-amt">₹0</div>
+              <div class="hint-text" id="quick-hint" style="margin-top:2px;"></div>
             </div>
           </div>
 
+          <button type="button" class="ap-btn ap-btn-primary" id="setup-merchant">Set up receiving account</button>
           <div class="pos-actions">
-            <a id="quick-upi-launch" href="#" class="ap-btn ap-btn-primary" style="text-decoration:none;">📲 Open GPay / UPI</a>
-            <button type="button" id="quick-wa-pay" class="ap-btn btn-whatsapp">💬 WhatsApp Pay Link</button>
+            <a id="quick-upi-launch" href="#" class="ap-btn ap-btn-primary" style="text-decoration:none;">Open UPI</a>
+            <button type="button" id="quick-wa-pay" class="ap-btn btn-whatsapp">WhatsApp draft</button>
           </div>
 
           <div class="utr-record-row">
-            <input id="quick-utr-input" class="ap-input" type="text" placeholder="Optional 12-digit UTR / Ref #" />
-            <button type="button" id="record-cash-btn" class="ap-btn ap-btn-gold">✅ Record Cash</button>
+            <input id="quick-utr-input" class="ap-input" type="text" placeholder="Payment reference" />
+            <button type="button" id="record-cash-btn" class="ap-btn ap-btn-gold">Record cash</button>
           </div>
         </div>
 
-        <div id="revenue-pulse-slot"></div>
-        <div id="partner-offer-slot"></div>
+        <p class="hint-text">This ledger records entries you add manually. Confirm settlement with your bank before marking an invoice paid.</p>
+
       </section>
 
       <!-- TAB 2: VOICE GST / USD INVOICE BUILDER (STRICT 1 PREVIEW -> PAID PASS) -->
-      <section id="tab-builder" class="ap-panel">
+      <section id="tab-builder" class="ap-panel active">
         <div class="ap-card">
           <div class="ap-card-head">
-            <h3 class="ap-card-title">1. Speak or Type Invoice Details</h3>
+            <h3 class="ap-card-title">New quote</h3>
             <span id="quota-pill" class="ap-badge ap-badge-gold">1 Preview</span>
           </div>
 
           <textarea id="voice-input" class="ap-textarea" rows="3" placeholder="Speak or type: AC repair and gas refill for Priya Sen 9830011223, 3200 rupees plus 18% GST, follow up Thursday"></textarea>
           <div class="voice-controls">
-            <button type="button" id="mic-btn" class="ap-btn">🎤 Tap to Speak</button>
-            <button type="button" id="parse-btn" class="ap-btn ap-btn-primary">⚡ Parse Quote</button>
+            <button type="button" id="mic-btn" class="ap-btn">Dictate</button>
+            <button type="button" id="parse-btn" class="ap-btn ap-btn-primary">Create draft</button>
           </div>
-          <div id="mic-status" class="hint-text">First quote preview included; Pro Pass unlocks unlimited commercial invoices.</div>
+          <div id="mic-status" class="hint-text">Use one total amount. Check the draft before saving or sharing.</div>
 
           <div class="demo-chips">
             <button type="button" class="ap-chip" data-sample="AC repair and gas refill for Priya Sen 9830011223, 3200 rupees plus 18% GST, follow up Thursday">AC Service (INR + GST)</button>
@@ -122,11 +123,11 @@
 
         <div class="ap-card">
           <div class="ap-card-head">
-            <h3 class="ap-card-title">2. Client &amp; Tax Breakdown</h3>
+            <h3 class="ap-card-title">Quote details</h3>
             <select id="currency-select" class="ap-select select-sm">
               <option value="₹">INR (₹)</option>
               <option value="$">USD ($)</option>
-              <option value="€">EUR (€)</option>
+              <option value="€">EUR (€) · quote only</option>
             </select>
           </div>
 
@@ -150,7 +151,7 @@
           <div class="grid-3" style="margin-top:10px;">
             <div>
               <label class="field-lbl" for="tax-rate">GST / Tax %</label>
-              <input id="tax-rate" class="ap-input" type="number" min="0" max="50" value="18" />
+              <input id="tax-rate" class="ap-input" type="number" min="0" max="100" step="0.01" value="0" />
             </div>
             <div>
               <label class="field-lbl" for="discount-amt">Discount</label>
@@ -170,19 +171,20 @@
             <div>
               <label class="field-lbl" for="quote-type">Document Type</label>
               <select id="quote-type" class="ap-select">
-                <option value="TAX INVOICE">TAX INVOICE</option>
                 <option value="ESTIMATE">ESTIMATE / QUOTE</option>
+                <option value="INVOICE">INVOICE</option>
               </select>
             </div>
           </div>
         </div>
 
+        <p role="alert" id="quote-error"></p>
         <div class="ap-card invoice-card" id="invoice-preview-card">
           <div class="inv-top">
             <div>
               <div class="inv-badge" id="prev-doc-type">TAX INVOICE</div>
               <div class="inv-biz" id="prev-biz-name">Pure Sun Studio</div>
-              <div class="inv-sub" id="prev-biz-meta">GSTIN: Unregistered &bull; Verified Merchant</div>
+              <div class="inv-sub" id="prev-biz-meta">GSTIN: N/A</div>
             </div>
             <div class="inv-right">
               <div class="inv-num" id="prev-quote-id">#SQ-1001</div>
@@ -215,44 +217,45 @@
             <div id="qr-container" class="qr-box"></div>
             <div class="pay-info">
               <div class="pay-title">Scan QR or Tap to Pay</div>
-              <div class="pay-sub" id="prev-upi-text">UPI ID: fourseasonsateliers@okaxis</div>
+              <div class="pay-sub" id="prev-upi-text">Payment details</div>
               <a id="pay-now-link" class="pay-link" href="#" target="_blank" rel="noopener">Pay Balance Now &rarr;</a>
             </div>
           </div>
 
           <div id="invoice-watermark" class="watermark">
-            SnapQuote Pro Preview &bull; <button type="button" id="remove-wm-btn" class="link-btn">Activate Pro Pass to Remove</button>
+            SnapQuote Pro Preview &bull; <button type="button" id="remove-wm-btn" class="link-btn">Access options</button>
           </div>
         </div>
 
         <div class="action-bar">
-          <button type="button" id="save-quote-btn" class="ap-btn ap-btn-primary">💾 Save CRM</button>
-          <button type="button" id="wa-send-btn" class="ap-btn btn-whatsapp">💬 WhatsApp</button>
-          <button type="button" id="print-pdf-btn" class="ap-btn">🖨️ Print PDF</button>
+          <button type="button" id="save-quote-btn" class="ap-btn ap-btn-primary">Save draft</button>
+          <button type="button" id="wa-send-btn" class="ap-btn btn-whatsapp">WhatsApp</button>
+          <button type="button" id="print-pdf-btn" class="ap-btn">Print / PDF</button>
         </div>
 
-        <div id="native-ad-slot"></div>
+
       </section>
 
       <!-- TAB 3: REVENUE VAULT & PAYOUT LEDGER -->
       <section id="tab-pipeline" class="ap-panel">
         <div class="ap-kpi-grid">
-          <div class="ap-kpi"><span class="ap-kpi-lbl">Cash Collected</span><strong id="kpi-paid">₹0</strong></div>
-          <div class="ap-kpi"><span class="ap-kpi-lbl">USD + Ad Yield</span><strong id="kpi-usd" style="color:#fbbf24;">$0.00</strong></div>
-          <div class="ap-kpi"><span class="ap-kpi-lbl">Pending Due</span><strong id="kpi-pipeline" style="color:#60a5fa;">₹0</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">INR recorded</span><strong id="kpi-paid">₹0</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">USD recorded</span><strong id="kpi-usd" style="color:#fbbf24;">$0.00</strong></div>
+          <div class="ap-kpi"><span class="ap-kpi-lbl">Outstanding</span><strong id="kpi-pipeline" style="color:#60a5fa;">₹0</strong></div>
         </div>
 
         <div class="ap-card">
           <div class="ap-card-head">
-            <h3 class="ap-card-title">Collected Cash &amp; App Pass Ledger</h3>
+            <h3 class="ap-card-title">Recent merchant payments</h3>
             <button type="button" id="export-ledger-btn" class="ap-btn ap-btn-mini ap-btn-gold">Export Ledger CSV</button>
           </div>
+          <p class="hint-text">Totals cover your recent manual entries in the device ledger. Check your bank for settlement.</p>
           <div id="ledger-list" class="pipeline-list"></div>
         </div>
 
         <div class="ap-card">
           <div class="ap-card-head">
-            <h3 class="ap-card-title">Invoice Follow-Up Pipeline</h3>
+            <h3 class="ap-card-title">Saved quotes and invoices</h3>
             <button type="button" id="export-csv-btn" class="ap-btn ap-btn-mini ap-btn-primary">Export Tax CSV</button>
           </div>
           <div id="pipeline-list" class="pipeline-list"></div>
@@ -263,9 +266,11 @@
       <section id="tab-settings" class="ap-panel">
         <div class="ap-card">
           <div class="ap-card-head">
-            <h3 class="ap-card-title">Merchant Identity &amp; Receiving Accounts</h3>
+            <h3 class="ap-card-title">Your business &amp; receiving accounts</h3>
             <span class="ap-badge" id="merchant-pro-status">Preview Mode</span>
           </div>
+          <p class="hint-text">Enter your own receiving accounts. Leave either field blank to omit that payment link. Check your USD checkout page matches the quote amount.</p>
+          <div id="native-os-switch" style="margin:14px 0"></div>
           <div class="settings-grid">
             <div>
               <label class="field-lbl" for="biz-name">Business / Studio Name</label>
@@ -277,14 +282,14 @@
             </div>
             <div>
               <label class="field-lbl" for="biz-upi">Receiving UPI VPA (Direct Cash Settlement)</label>
-              <input id="biz-upi" class="ap-input" type="text" placeholder="fourseasonsateliers@okaxis" />
+              <input id="biz-upi" class="ap-input" type="text" placeholder="yourname@bank" />
             </div>
             <div>
               <label class="field-lbl" for="biz-stripe">USD Card / Stripe Checkout URL</label>
-              <input id="biz-stripe" class="ap-input" type="url" placeholder="https://vikas95210kindle-blip.github.io/puresun-global-live/studio/" />
+              <input id="biz-stripe" class="ap-input" type="url" placeholder="https://…" />
             </div>
-            <button type="button" id="save-settings-btn" class="ap-btn ap-btn-primary">Save Merchant Rails</button>
-            <button type="button" id="open-pro-checkout-btn" class="ap-btn ap-btn-gold">👑 Open Pro Revenue Checkout</button>
+            <button type="button" id="save-settings-btn" class="ap-btn ap-btn-primary">Save payment details</button>
+            <button type="button" id="open-pro-checkout-btn" class="ap-btn ap-btn-gold">Access options</button>
             <button type="button" id="restore-purchases-btn" class="ap-btn">♻️ Restore Store Purchases</button>
           </div>
           <div class="ap-legal-footer">
@@ -297,8 +302,8 @@
     </main>
 
     <nav class="ap-bottom-dock" role="tablist">
-      <button type="button" class="ap-dock-btn active" data-tab="collect"><span class="ap-dock-ico">⚡</span><span>Collect</span></button>
-      <button type="button" class="ap-dock-btn" data-tab="builder"><span class="ap-dock-ico">🎙️</span><span>Invoice</span></button>
+      <button type="button" class="ap-dock-btn" data-tab="collect"><span class="ap-dock-ico">⚡</span><span>Collect</span></button>
+      <button type="button" class="ap-dock-btn active" data-tab="builder"><span class="ap-dock-ico">🎙️</span><span>Quote</span></button>
       <button type="button" class="ap-dock-btn" data-tab="pipeline"><span class="ap-dock-ico">💰</span><span>Vault (<span id="pipeline-count">0</span>)</span></button>
       <button type="button" class="ap-dock-btn" data-tab="settings"><span class="ap-dock-ico">⚙️</span><span>Merchant</span></button>
     </nav>

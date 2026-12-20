@@ -1,11 +1,10 @@
-.output-box {
-  background: var(--ap-surface-2);
-  border: 1px solid var(--ap-border);
-  border-radius: var(--ap-radius-ctrl);
-  padding: 12px;
-  font-size: 13px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  min-height: 88px;
+:root {
+  --paper:#f4f6f2; --ink:#172e26; --primary:#105646; --muted:#51655f;
+  --tint:#e3f1eb; --line:#dce4dc; --edge:#bdcbc3;
 }
-:root { --ap-accent: #10b981; }
+.top { position:relative; isolation:isolate; }
+.top svg { width:130px; position:absolute; right:12px; bottom:0; opacity:.17; z-index:-1; }
+#description { font-size:18px; font-weight:600; margin-bottom:10px; }
+#period { color:#d7f5d6; }
+#hint { margin-top:12px; }
+@media print { #period { color:inherit; } .top svg { display:none; } }

@@ -1,106 +1,74 @@
-<!DOCTYPE html>
-<html lang="en" data-os="pixel" data-theme="dark">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <title>Freelancer Gst Tds Tax AI — High-gloss Freelancer Gst Tds Tax AI mobile utility with offline vault &amp; Account</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#342f65">
+  <title>TaxPilot — Invoice calculator</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css">
+  <link rel="stylesheet" href="../../shared/desk.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="ap-shell">
-    <header class="ap-header">
-      <div class="ap-brand">
-        <div id="brand-icon-host" class="ap-brand-icon"></div>
-        <div style="min-width:0;">
-          <h1 class="ap-brand-title">Freelancer Gst Tds Tax AI</h1>
-          <p class="ap-brand-sub">High-gloss Freelancer Gst Tds Tax AI mobile utility with offline vault &amp; Account</p>
-        </div>
-      </div>
-      <div class="ap-header-right">
-        <div id="native-os-switch"></div>
-        <button type="button" id="pro-pill" class="ap-pro-btn">GO PRO</button>
-      </div>
-    </header>
-
-    <main>
-      <section id="tab-workspace" class="ap-panel active">
-        <div class="ap-hero ap-gloss-sheen">
-          <div>
-            <div class="ap-hero-eyebrow">💎 High-Gloss Commercial Suite</div>
-            <h2 class="ap-hero-title">Freelancer Gst Tds Tax AI</h2>
-            <p class="ap-hero-desc">1 live preview included. Unlock unlimited runs via UPI, Play Billing, or USD Checkout.</p>
-          </div>
-          <div id="hero-gauge"></div>
-        </div>
-
-        <div class="ap-card ap-gloss-sheen">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Workspace Input for Freelancer Gst Tds Tax AI</h3>
-            <span id="quota-badge" class="ap-badge ap-badge-gold">1 Preview</span>
-          </div>
-          <div id="sample-row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
-          <textarea id="raw-input" class="ap-textarea" rows="5" placeholder="Paste text, notes, items, or alerts for Freelancer Gst Tds Tax AI to structure and export free..."></textarea>
-          <div id="action-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"></div>
-        </div>
-
-        <div class="ap-card">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Structured Result</h3>
-            <div style="display:flex;gap:6px;">
-              <button type="button" id="copy-output-btn" class="ap-btn ap-btn-mini">Copy</button>
-              <button type="button" id="wa-share-btn" class="ap-btn ap-btn-mini">WhatsApp</button>
-              <button type="button" id="save-vault-btn" class="ap-btn ap-btn-mini ap-btn-primary">Save</button>
+  <header>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8m-8 5h1m6 0h1m-8 5h1m6 0h1"/></svg>
+    <strong>TaxPilot</strong>
+    <button id="records" aria-controls="library" aria-pressed="false">Records</button>
+  </header>
+  <main>
+    <section id="editor">
+      <div class="intro"><h1>Invoice calculator</h1><p class="lead">Estimate your client’s payment after GST and TDS.</p></div>
+      <div class="layout">
+        <form id="entry" autocomplete="off">
+          <label class="full">Amount (₹)<input name="amount" required inputmode="decimal" maxlength="13" placeholder="50000"></label>
+          <fieldset>
+            <legend>How is the amount quoted?</legend>
+            <div class="choice">
+              <label><input type="radio" name="mode" value="extra" checked><span>Before GST</span></label>
+              <label><input type="radio" name="mode" value="inclusive"><span>Includes GST</span></label>
             </div>
+          </fieldset>
+          <label>GST rate (%)<input name="gst" inputmode="decimal" required placeholder="Enter rate" maxlength="6"></label>
+          <label>TDS rate (%)<input name="tds" inputmode="decimal" required placeholder="Enter rate" maxlength="6"></label>
+          <label class="full">GST breakdown<select name="supply"><option value="intra">Within state · CGST + SGST</option><option value="inter">Interstate · IGST</option></select></label>
+          <label class="full">Calculate TDS on<select name="base"><option value="fee">Service fee before GST</option><option value="gross">Total including GST</option></select></label>
+          <label class="full">Project or client <small>(optional)</small><input name="label" maxlength="80" placeholder="Design project"></label>
+          <div class="actions">
+            <button class="primary">Save estimate</button>
+            <button type="button" id="sample">Example</button>
+            <button type="button" id="clear">Clear</button>
           </div>
-          <div id="output-box" class="output-box">Run any transform above to process data cleanly on-device.</div>
-        </div>
-
-        <div id="partner-offer-slot"></div>
-      </section>
-
-      <section id="tab-vault" class="ap-panel">
-        <div class="ap-card">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Saved Offline Vault</h3>
-            <button type="button" id="export-csv-btn" class="ap-btn ap-btn-mini ap-btn-primary">Export CSV</button>
+        </form>
+        <article class="sheet" id="preview" tabindex="-1" aria-label="Preview">
+          <div class="top">
+            <div class="eyebrow">Expected payment</div>
+            <strong class="amount" id="net" aria-live="polite">—</strong>
+            <p id="project">Invoice total less TDS</p>
+            <div class="track" aria-hidden="true"><div id="received"></div></div>
           </div>
-          <div id="history-list" class="ap-stack"></div>
-        </div>
-      </section>
-
-      <section id="tab-edge" class="ap-panel">
-        <div id="free-arbitrage-slot"></div>
-        <div class="ap-card">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Commercial Pro &amp; Credits</h3>
-            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +1 Credit Ad</button>
+          <div class="detail">
+            <h2>Invoice breakdown</h2>
+            <p class="note" id="hint">Enter your amount and rates. Use zero for any tax that does not apply.</p>
+            <dl id="details"></dl>
+            <div class="actions" id="sharing" hidden>
+              <button class="primary" id="copy">Copy summary</button>
+              <button id="print">Print / PDF</button>
+            </div>
+            <p class="note rule">For estimates only. Confirm the applicable rates, place of supply and TDS base before invoicing. This tool doesn’t determine eligibility or file returns.</p>
           </div>
-          <p style="font-size:12px;color:var(--ap-muted);margin:0 0 10px;">
-            1 live preview action included. Activate Commercial Pro Pass for unlimited on-device runs, CSV exports &amp; zero ads.
-          </p>
-          <button type="button" id="restore-purchases-btn" class="ap-btn" style="width:100%;">♻️ Restore Store Purchases</button>
-          <div class="ap-legal-footer">
-            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/taxpilot-calc/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/taxpilot-calc/terms.html" target="_blank" rel="noopener">Terms</a>
-            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/support.html" target="_blank" rel="noopener">Support</a>
-          </div>
-        </div>
-        <div id="native-ad-slot"></div>
-      </section>
-    </main>
-
-    <nav class="ap-bottom-dock" role="tablist">
-      <button type="button" class="ap-dock-btn active" data-tab="workspace"><span class="ap-dock-ico">⚡</span><span>Studio</span></button>
-      <button type="button" class="ap-dock-btn" data-tab="vault"><span class="ap-dock-ico">🗂️</span><span>Vault</span></button>
-      <button type="button" class="ap-dock-btn" data-tab="edge"><span class="ap-dock-ico">💎</span><span>Pro Vault</span></button>
-    </nav>
-  </div>
+        </article>
+      </div>
+      <textarea id="copy-fallback" aria-label="Copy this text" readonly hidden></textarea>
+    </section>
+    <section id="library" hidden>
+      <div class="row"><h2>Saved estimates</h2><button id="back">Back</button></div>
+      <div id="list"></div>
+    </section>
+  </main>
+  <footer><span>Saved records stay on this device.</span><a href="./store-listing/privacy-policy.html">Privacy policy</a><a href="./store-listing/terms.html">Terms</a></footer>
+  <div role="status" id="notice" hidden></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rev-app-rentslip-crm-v4';
+const CACHE_NAME = 'rev-app-rentslip-crm-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -8,20 +8,24 @@ const ASSETS = [
   './icons/icon-192.png',
   '../../shared/apple-pixel-ui.css',
   '../../shared/apple-pixel-ui.js',
-  '../../shared/monetization-sdk.js',
-  '../../shared/qr-encoder.js'
+  './record.js',
+  '../../shared/desk.js',
+  '../../shared/desk.css',
+  '../../shared/money.js',
+  './store-listing/privacy-policy.html',
+  './store-listing/terms.html'
 ];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('rev-app-rentslip-crm-v') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

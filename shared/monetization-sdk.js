@@ -1,22 +1,9 @@
 /**
- * Universal Store-Compliant Commercial Revenue SDK v4
- *
- * Dual-Channel Compliance Architecture:
- * 1. Google Play / Apple App Store Native Builds (Play Billing & StoreKit via RevenueCat):
- *    - Strictly compliant with Google Play Payments Policy & Apple Guideline 3.1.1
- *    - Zero forbidden external UPI/Web app-unlock links inside store-reviewed builds
- *    - Mandatory Restore Purchases, subscription auto-renewal disclosure & live legal links
- *    - Never unlocks Pro if native billing is cancelled or fails!
- * 2. Web / PWA / Direct Sideloaded APK Builds:
- *    - Live 1-tap UPI Intent (fourseasonsateliers@okaxis) + camera-scannable ISO-18004 QR
- *    - 12-digit UTR deduplicated verification + optional webhook check + WhatsApp receipt proof
- *    - Direct USD Web Checkout (Stripe / Global Studio)
- * 3. Honest Revenue Accounting:
- *    - Separates verified Collected Cash (INR/USD) from Estimated Ad/Partner Yield
- *    - Capped opt-in Rewarded Ads (max 2/day, +1 credit) + AdMob Capacitor initialization
+ * Native Pro access requires an active store entitlement. The direct web/APK
+ * channel offers preview credits only until payment verification is connected.
+ * Device ledgers contain manual records and separate yield estimates.
  */
 
-import { renderScannableQrSvg } from './qr-encoder.js';
 
 const DEFAULT_UPI_VPA = 'fourseasonsateliers@okaxis';
 const DEFAULT_MERCHANT = 'Pure Sun Studio';
@@ -273,7 +260,6 @@ export function createMonetizationEngine(config = {}) {
   const isStoreManagedBilling = distributionMode === 'play_store' || distributionMode === 'app_store';
   const privacyPolicyUrl = config.privacyPolicyUrl || `${DEFAULT_STOREFRONT_BASE}/legal/${appId}/privacy-policy.html`;
   const termsUrl = config.termsUrl || `${DEFAULT_STOREFRONT_BASE}/legal/${appId}/terms.html`;
-  const merchantWhatsApp = config.merchantWhatsApp || runtimeCfg.merchantWhatsApp || '';
   const storageKey = `rev_monetization_${appId}`;
   const storage = resolveStorage();
 
@@ -490,7 +476,7 @@ export function createMonetizationEngine(config = {}) {
       reason ||
         (isStoreManagedBilling
           ? `Preview limit (${freeLimit}) reached. Activate ${appName} Pro via official store billing to continue.`
-          : `Preview limit (${freeLimit}) reached. Activate a Pro Pass via UPI, Store Billing, or USD Checkout to continue.`)
+          : `Preview limit (${freeLimit}) reached. Use a preview credit to continue.`)
     );
     return { allowed: false, source: 'paywall_triggered' };
   }
@@ -516,10 +502,13 @@ export function createMonetizationEngine(config = {}) {
       }
     }
     if (state.isPro) return { ok: true, message: 'Pro Pass is already active on this device.' };
-    return { ok: false, message: 'No previous purchase found on this browser. Enter your receipt code or upgrade above.' };
+    return { ok: false, message: 'No previous purchase found on this device.' };
   }
 
   async function activatePro(planTier = 'annual', source = 'iap_store_billing') {
+    if (!isStoreManagedBilling || source !== 'iap_store_billing' || !['monthly', 'annual', 'lifetime'].includes(planTier)) {
+      return { ok: false, cancelled: false, message: 'Verified checkout is unavailable for this channel or plan.' };
+    }
     await initNativeBillingPlugins();
     const capPurchases = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.Purchases : null;
 
@@ -547,7 +536,7 @@ export function createMonetizationEngine(config = {}) {
           message: err?.userCancelled ? 'Store checkout cancelled.' : err?.message || 'Store purchase failed.'
         };
       }
-    } else if (isStoreManagedBilling && source === 'iap_store_billing' && !runtimeCfg.allowLocalDemoCheckout) {
+    } else {
       return {
         ok: false,
         cancelled: false,
@@ -560,53 +549,14 @@ export function createMonetizationEngine(config = {}) {
     state.proActivatedAt = new Date().toISOString();
     state.activationSource = source;
 
-    const curr = state.region === 'USD' ? 'USD' : 'INR';
-    const price = pricing[curr]?.[planTier] ?? pricing[curr]?.annual ?? 299;
-    logCollectedRevenue({
-      amount: price,
-      currency: curr,
-      channel: source,
-      kind: 'cash',
-      reference: `${planTier.toUpperCase()}-${Date.now().toString().slice(-4)}`,
-      note: `${appName} ${planTier} Pass`
-    });
+    // Entitlement grants access. Store settlement is reconciled separately.
+    saveState();
     return { ok: true, state: getState() };
   }
 
-  function redeemActivationCode(rawCode, planTier = 'annual') {
-    if (isStoreManagedBilling) {
-      return { ok: false, message: 'Please use official Google Play / App Store billing or tap Restore Purchases.' };
-    }
-    const code = String(rawCode || '').trim().toUpperCase();
-    const validPrefixes = ['PRO-', 'VIP-', 'FOUNDER-', 'UPI-', 'STRIPE-'];
-    const is12DigitUtr = /^\d{12}$/.test(code);
-    const isPrefixed = validPrefixes.some((p) => code.startsWith(p) && code.length >= p.length + 3);
-    if (!is12DigitUtr && !isPrefixed) {
-      return { ok: false, message: 'Enter your 12-digit UPI UTR reference (e.g. 412345678901) or merchant activation code.' };
-    }
-
-    const ledger = loadLedger();
-    if (is12DigitUtr && ledger.usedReferences.includes(code)) {
-      return { ok: false, message: `UTR ${code} was already redeemed. Contact Pure Sun Studio if you need help.` };
-    }
-
-    state.isPro = true;
-    state.planTier = is12DigitUtr ? planTier : 'lifetime';
-    state.proActivatedAt = new Date().toISOString();
-    state.activationSource = is12DigitUtr ? `upi_utr:${code}` : `merchant_code:${code}`;
-
-    const curr = state.region === 'USD' && code.startsWith('STRIPE-') ? 'USD' : 'INR';
-    const price = pricing[curr]?.[state.planTier] ?? pricing[curr]?.annual ?? 1499;
-    logCollectedRevenue({
-      amount: price,
-      currency: curr,
-      channel: is12DigitUtr ? 'upi_utr_verified' : 'merchant_activation',
-      kind: 'cash',
-      reference: code,
-      note: `${appName} Unlocked`
-    });
-
-    return { ok: true, message: `Verified (${code})! ${appName} Pro Pass activated & logged to Revenue Vault.` };
+  function redeemActivationCode() {
+    // Local format checks cannot establish that a payment was received.
+    return { ok: false, message: 'A reference alone cannot verify payment. No upgrade was applied.' };
   }
 
   async function watchRewardedAd(credits = rewardPerAd, onRewarded) {
@@ -752,52 +702,27 @@ export function createMonetizationEngine(config = {}) {
     const renderModal = () => {
       const p = pricing[state.region] || pricing.INR;
       const tierPrice = p[selectedTier] ?? p.annual;
-      const upiAmt = pricing.INR[selectedTier] || pricing.INR.annual || 1499;
-      const upiUrl = buildUpiUri(upiAmt, `${appName} ${selectedTier}`);
-      const qrSvg = !isStoreManagedBilling ? renderScannableQrSvg(upiUrl, { sizePx: 92, label: `UPI QR ₹${upiAmt}` }) : '';
-
-      const directUpiBlock = isStoreManagedBilling
-        ? ''
-        : `
-          <div class="rev-sdk-upi-box">
-            <div class="rev-sdk-qr-pad">${qrSvg}</div>
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:12px;font-weight:800;color:#fbbf24;">Scan or Tap to Pay Direct UPI</div>
-              <div style="font-size:11px;color:#cbd5e1;word-break:break-all;margin:2px 0 6px;">${esc(upiVpa)} &bull; ₹${upiAmt}</div>
-              <a href="${esc(upiUrl)}" class="rev-sdk-btn-sec" style="display:inline-block;text-decoration:none;background:rgba(16,185,129,0.2);border-color:#10b981;color:#34d399;">📲 Open GPay / PhonePe</a>
+      if (!isStoreManagedBilling) {
+        const remaining = Math.max(0, maxDailyAdUnlocks - state.rewardedAdsToday);
+        overlay.innerHTML = `
+          <div class="rev-sdk-sheet" role="dialog" aria-modal="true" aria-label="Preview access">
+            <div class="rev-sdk-head">
+              <strong>${esc(appName)} · Preview</strong>
+              <button class="rev-sdk-close" type="button" aria-label="Close">&times;</button>
             </div>
+            <p>Paid upgrades are unavailable in this version. No payment is required.</p>
+            <button type="button" class="rev-sdk-cta" id="rev-sdk-watch-ad" ${remaining ? '' : 'disabled'}>
+              ${remaining ? 'Watch a clip for ' + rewardPerAd + ' credit' : 'Daily clip limit reached'}
+            </button>
           </div>`;
-
-      const altButtons = isStoreManagedBilling
-        ? `
-          <div class="rev-sdk-alt-row">
-            <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-watch-ad">▶ Watch Ad (+${rewardPerAd} Credit, ${Math.max(0, maxDailyAdUnlocks - state.rewardedAdsToday)} left)</button>
-            <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-restore">♻️ Restore Purchases</button>
-          </div>`
-        : `
-          <div class="rev-sdk-alt-row">
-            <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-watch-ad">▶ Watch Ad (+${rewardPerAd} Credit, ${Math.max(0, maxDailyAdUnlocks - state.rewardedAdsToday)} left)</button>
-            <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-web-checkout">🌐 USD Web Checkout</button>
-          </div>`;
-
-      const bypassBlock = isStoreManagedBilling
-        ? `<div id="rev-sdk-msg" style="font-size:11.5px;margin-top:6px;text-align:center;color:#34d399;"></div>`
-        : `
-          <div class="rev-sdk-bypass">
-            <div style="font-size:11px;color:#9ca3af;">Paid via UPI or Card? Enter your 12-Digit UPI UTR Reference or Merchant Code:</div>
-            <div class="rev-sdk-bypass-row">
-              <input type="text" class="rev-sdk-input" id="rev-sdk-code-input" placeholder="12-digit UTR (e.g. 412345678901)" />
-              <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-redeem">Verify &amp; Unlock</button>
-            </div>
-            ${merchantWhatsApp ? `<button type="button" class="rev-sdk-btn-sec" id="rev-sdk-wa-proof" style="width:100%;margin-top:6px;">💬 Send UPI Screenshot on WhatsApp for Key</button>` : ''}
-            <div id="rev-sdk-msg" style="font-size:11px;margin-top:5px;color:#34d399;"></div>
-          </div>`;
-
-      const primaryCtaText = isStoreManagedBilling
-        ? `Continue with ${distributionMode === 'app_store' ? 'App Store' : 'Google Play'} (${p.symbol}${tierPrice})`
-        : state.region === 'INR'
-          ? `Activate ${p.symbol}${tierPrice} Pro Pass`
-          : `Activate ${p.symbol}${tierPrice} Pro Pass`;
+        overlay.querySelector('.rev-sdk-close').onclick = closeOverlay;
+        overlay.querySelector('#rev-sdk-watch-ad').onclick = async () => {
+          closeOverlay();
+          await watchRewardedAd(rewardPerAd);
+        };
+        return;
+      }
+      const primaryCtaText = `Continue with ${distributionMode === 'app_store' ? 'App Store' : 'Google Play'} (${p.symbol}${tierPrice})`;
 
       overlay.innerHTML = `
         <div class="rev-sdk-sheet" role="dialog" aria-modal="true" aria-label="${esc(appName)} Pro Checkout">
@@ -807,18 +732,6 @@ export function createMonetizationEngine(config = {}) {
           </div>
           <div class="rev-sdk-title">Activate ${esc(appName)} Pro</div>
           <p class="rev-sdk-reason">${esc(reason)}</p>
-
-          ${
-            isStoreManagedBilling
-              ? ''
-              : `<div class="rev-sdk-ppp-row">
-                  <span>Checkout Currency</span>
-                  <div class="rev-sdk-ppp-toggle">
-                    <button type="button" class="rev-sdk-ppp-btn ${state.region === 'INR' ? 'active' : ''}" data-region="INR">UPI / INR (₹)</button>
-                    <button type="button" class="rev-sdk-ppp-btn ${state.region === 'USD' ? 'active' : ''}" data-region="USD">USD ($)</button>
-                  </div>
-                </div>`
-          }
 
           <div class="rev-sdk-plans">
             <button type="button" class="rev-sdk-plan ${selectedTier === 'annual' ? 'selected' : ''}" data-tier="annual">
@@ -837,17 +750,6 @@ export function createMonetizationEngine(config = {}) {
               <div class="rev-sdk-plan-price">${esc(p.symbol)}${p.monthly}/mo</div>
             </button>
 
-            ${
-              !isStoreManagedBilling
-                ? `<button type="button" class="rev-sdk-plan ${selectedTier === 'dayPass' ? 'selected' : ''}" data-tier="dayPass">
-                    <div>
-                      <div class="rev-sdk-plan-name">24-Hour Instant Pass</div>
-                      <div class="rev-sdk-plan-sub">Fast impulse unlock for today’s jobs</div>
-                    </div>
-                    <div class="rev-sdk-plan-price">${esc(p.symbol)}${p.dayPass ?? 99}</div>
-                  </button>`
-                : ''
-            }
 
             <button type="button" class="rev-sdk-plan ${selectedTier === 'lifetime' ? 'selected' : ''}" data-tier="lifetime">
               <div>
@@ -858,12 +760,14 @@ export function createMonetizationEngine(config = {}) {
             </button>
           </div>
 
-          ${directUpiBlock}
 
           <button type="button" class="rev-sdk-cta" id="rev-sdk-start-pro">${esc(primaryCtaText)}</button>
 
-          ${altButtons}
-          ${bypassBlock}
+          <div class="rev-sdk-alt-row">
+            <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-watch-ad">Watch ad (+${rewardPerAd} credit)</button>
+            <button type="button" class="rev-sdk-btn-sec" id="rev-sdk-restore">Restore purchases</button>
+          </div>
+          <div id="rev-sdk-msg" role="status"></div>
 
           <div class="rev-sdk-legal">
             ${isStoreManagedBilling ? 'Subscriptions auto-renew unless cancelled at least 24h before renewal in Store settings. ' : ''}
@@ -874,12 +778,6 @@ export function createMonetizationEngine(config = {}) {
       `;
 
       overlay.querySelector('.rev-sdk-close').addEventListener('click', closeOverlay);
-      overlay.querySelectorAll('[data-region]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setRegion(btn.getAttribute('data-region'));
-          renderModal();
-        });
-      });
       overlay.querySelectorAll('[data-tier]').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectedTier = btn.getAttribute('data-tier');
@@ -887,7 +785,7 @@ export function createMonetizationEngine(config = {}) {
         });
       });
       overlay.querySelector('#rev-sdk-start-pro').addEventListener('click', async () => {
-        const res = await activatePro(selectedTier, isStoreManagedBilling ? 'iap_store_billing' : 'web_pass_checkout');
+        const res = await activatePro(selectedTier, 'iap_store_billing');
         const msgEl = overlay.querySelector('#rev-sdk-msg');
         if (res?.ok) {
           closeOverlay();
@@ -914,34 +812,6 @@ export function createMonetizationEngine(config = {}) {
         });
       }
 
-      const webBtn = overlay.querySelector('#rev-sdk-web-checkout');
-      if (webBtn) {
-        webBtn.addEventListener('click', () => {
-          window.open(pricing.USD.checkoutUrl || DEFAULT_USD_URL, '_blank', 'noopener');
-          const msgEl = overlay.querySelector('#rev-sdk-msg');
-          if (msgEl) msgEl.textContent = 'Web Checkout opened! Enter your receipt code above to activate.';
-        });
-      }
-
-      const waProofBtn = overlay.querySelector('#rev-sdk-wa-proof');
-      if (waProofBtn && merchantWhatsApp) {
-        waProofBtn.addEventListener('click', () => {
-          const msg = `Hi Pure Sun Studio, I paid ₹${upiAmt} via UPI (${upiVpa}) for ${appName} (${selectedTier}). Attaching screenshot for Pro activation.`;
-          window.open(`https://wa.me/${encodeURIComponent(merchantWhatsApp)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-        });
-      }
-
-      const redeemBtn = overlay.querySelector('#rev-sdk-redeem');
-      if (redeemBtn) {
-        redeemBtn.addEventListener('click', () => {
-          const val = overlay.querySelector('#rev-sdk-code-input').value;
-          const res = redeemActivationCode(val, selectedTier);
-          const msgEl = overlay.querySelector('#rev-sdk-msg');
-          msgEl.style.color = res.ok ? '#34d399' : '#f87171';
-          msgEl.textContent = res.message;
-          if (res.ok) setTimeout(closeOverlay, 650);
-        });
-      }
     };
 
     renderModal();
@@ -951,7 +821,7 @@ export function createMonetizationEngine(config = {}) {
   function renderRevenuePulseStrip(containerEl) {
     if (!containerEl || typeof document === 'undefined') return;
     const ledger = loadLedger();
-    const channelBadge = isStoreManagedBilling ? 'Store Billing Verified' : `UPI: ${upiVpa}`;
+    const channelBadge = isStoreManagedBilling ? 'Store billing' : 'Local records';
     containerEl.innerHTML = `
       <div class="ap-revenue-strip">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">

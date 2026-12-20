@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.rentslipcrm",
-  "appName": "Tenant Rent Receipt AI",
+  "appName": "RentSlip",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

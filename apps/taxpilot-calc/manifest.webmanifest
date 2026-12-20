@@ -1,11 +1,11 @@
 {
-  "name": "Freelancer Gst Tds Tax AI",
-  "short_name": "Freelancer Gst",
-  "description": "High-gloss Freelancer Gst Tds Tax AI mobile utility with offline vault & Account",
+  "name": "TaxPilot",
+  "short_name": "TaxPilot",
+  "description": "Estimate GST, TDS and client payments using your own rates and invoice amounts.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#ffffff",
+  "theme_color": "#342f65",
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -19,14 +19,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "share_target": {
-    "action": "./index.html",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  }
+  ]
 }

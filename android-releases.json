@@ -1,0 +1,17 @@
+{
+  "slot": "2026-12-20",
+  "featured": "rentslip-crm",
+  "apps": {
+    "cashpulse-voice": {},
+    "rentslip-crm": {
+      "slug": "rentslip-crm",
+      "appId": "com.revenueapps.rentslipcrm",
+      "versionCode": 127,
+      "sha256": "c80326cb69d97e967d69a407fb05f4e307a0490fa3ae0f1e9566accef6ebde44",
+      "certificateSha256": "d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea",
+      "slot": "2026-12-20"
+    },
+    "snapquote-voice-crm": {},
+    "vaultscan-warranty": {}
+  }
+}

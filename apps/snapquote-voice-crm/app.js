@@ -1,6 +1,8 @@
 import { createMonetizationEngine } from '../../shared/monetization-sdk.js';
 import { renderScannableQrSvg } from '../../shared/qr-encoder.js';
-import { initNativeShell, showNativeToast, animateMetric, renderBrandIconSvg, renderHeroGaugeSvg, escapeHtml } from '../../shared/apple-pixel-ui.js';
+import { initNativeShell, showNativeToast, renderBrandIconSvg, escapeHtml } from '../../shared/apple-pixel-ui.js';
+
+import { totals, paymentLink, parseQuote, outstanding, recentPayments } from './quote.js';
 
 const STORAGE_KEY = 'rev_snapquote_crm_v1';
 const DEFAULT_UPI = 'fourseasonsateliers@okaxis';
@@ -36,10 +38,7 @@ const DEFAULT_STATE = {
   quotesCreated: 0,
   nextSeq: 1001,
   business: {
-    name: 'Pure Sun Studio',
-    gstin: 'Unregistered',
-    upiId: DEFAULT_UPI,
-    stripeUrl: DEFAULT_USD_URL
+    name: '', gstin: '', upiId: '', stripeUrl: ''
   },
   quotes: []
 };
@@ -48,6 +47,12 @@ function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (!raw) return structuredClone(DEFAULT_STATE);
+    // Old builds prefilled app publisher accounts for merchant collections.
+    if (raw.business && !raw.business.savedByMerchant) {
+      if (raw.business.upiId === DEFAULT_UPI) raw.business.upiId = '';
+      if (raw.business.stripeUrl === DEFAULT_USD_URL) raw.business.stripeUrl = '';
+      if (raw.business.name === 'Pure Sun Studio') raw.business.name = '';
+    }
     return {
       ...DEFAULT_STATE,
       ...raw,
@@ -60,10 +65,14 @@ function loadState() {
 }
 
 let state = loadState();
-let lineItems = [{ desc: 'AC Service & Gas Refill', amount: 3200 }];
+let lineItems = [{ desc: '', amount: '' }];
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function localDay(date) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 }
 
 function nextWeekdayIso(dayName) {
@@ -72,19 +81,15 @@ function nextWeekdayIso(dayName) {
   const d = new Date();
   if (target === -1) {
     d.setDate(d.getDate() + 2);
-    return d.toISOString().slice(0, 10);
+    return localDay(d);
   }
   const diff = (target - d.getDay() + 7) % 7 || 7;
   d.setDate(d.getDate() + diff);
-  return d.toISOString().slice(0, 10);
+  return localDay(d);
 }
 
-function buildPayUri(currencyCode, amount, note) {
-  const upiId = state.business.upiId || DEFAULT_UPI;
-  if (currencyCode === 'INR' || currencyCode === '₹') {
-    return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(state.business.name)}&am=${Number(amount || 0).toFixed(2)}&cu=INR&tn=${encodeURIComponent(note || 'Payment')}`;
-  }
-  return state.business.stripeUrl || DEFAULT_USD_URL;
+function buildPayUri(currency, amount, note) {
+  return paymentLink(state.business, currency, amount, note);
 }
 
 function updateQuickPosQr() {
@@ -94,7 +99,22 @@ function updateQuickPosQr() {
   const symbol = curr === 'USD' ? '$' : '₹';
 
   const payUri = buildPayUri(curr, amt, note);
+  const configured = Boolean(buildPayUri(curr, 1, note));
+  document.getElementById('setup-merchant').hidden = configured;
   document.getElementById('quick-display-amt').textContent = `${symbol}${amt.toLocaleString('en-IN')}`;
+  const launch = document.getElementById('quick-upi-launch');
+  launch.hidden = !payUri;
+  document.getElementById('quick-wa-pay').disabled = !payUri;
+  document.getElementById('quick-qr-box').replaceChildren();
+  document.getElementById('quick-qr-box').hidden = !payUri;
+  document.getElementById('quick-hint').textContent = !payUri
+    ? (configured ? 'Enter a positive charge with up to two decimal places.' : 'Add your receiving account to enable payment links.')
+    : curr === 'INR' ? 'Check the receiving account before collecting.' : 'Check the amount on your USD checkout page.';
+  if (!payUri) {
+    launch.removeAttribute('href');
+    document.getElementById('quick-vpa-pill').textContent = 'Collection link unavailable';
+    return;
+  }
   document.getElementById('quick-vpa-pill').textContent = curr === 'INR' ? `UPI: ${state.business.upiId}` : 'USD Card Checkout';
   document.getElementById('quick-upi-launch').href = payUri;
   document.getElementById('quick-upi-launch').textContent = curr === 'INR' ? '📲 Open GPay / UPI' : '🌐 Open USD Checkout';
@@ -105,60 +125,31 @@ function updateQuickPosQr() {
       label: `Pay ${symbol}${amt}`
     });
   } catch {
-    document.getElementById('quick-qr-box').textContent = 'QR Ready';
+    document.getElementById('quick-qr-box').textContent = 'QR unavailable';
   }
 }
 
 function parseNaturalQuote(text) {
-  const input = String(text || '').trim();
-  if (!input) return;
-
-  let currency = '₹';
-  if (input.includes('$') || /\busd\b/i.test(input)) currency = '$';
-  else if (input.includes('€') || /\beur\b/i.test(input)) currency = '€';
-  document.getElementById('currency-select').value = currency;
-
-  const clientMatch = input.match(/\bfor\s+([A-Z][a-zA-Z.]*(?:\s+[A-Z][a-zA-Z.]*)?)/i);
-  if (clientMatch) document.getElementById('client-name').value = clientMatch[1].trim();
-
-  const phoneMatch = input.match(/(?:\+?\d[\d\s-]{8,14}\d)/);
-  if (phoneMatch) {
-    const cleanPhone = phoneMatch[0].replace(/[^\d]/g, '');
-    document.getElementById('client-phone').value = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+  let q;
+  try {
+    q = parseQuote(text);
+  } catch (error) {
+    document.getElementById('mic-status').textContent = error.message;
+    showNativeToast(error.message, 'warn');
+    return;
   }
-
-  const taxMatch = input.match(/(\d+(?:\.\d+)?)\s*%\s*(?:gst|tax|vat)?/i);
-  if (taxMatch) document.getElementById('tax-rate').value = Number(taxMatch[1]);
-  else if (/\bgst\b/i.test(input)) document.getElementById('tax-rate').value = 18;
-
-  const advMatch = input.match(/(?:[$₹€]?\s*(\d[\d,]*)\s*advance|advance\s*(?:of\s*)?[$₹€]?\s*(\d[\d,]*))/i);
-  document.getElementById('advance-amt').value = advMatch ? Number((advMatch[1] || advMatch[2]).replace(/,/g, '')) : 0;
-
-  const dayMatch = input.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i);
-  document.getElementById('followup-date').value = nextWeekdayIso(dayMatch ? dayMatch[1] : '');
-
-  const descPart = input.split(/\bfor\b/i)[0].trim() || 'Service / Project Delivery';
-  const cleanedForPrice = input
-    .replace(/(?:\+?\d[\d\s-]{8,14}\d)/g, ' ')
-    .replace(/\d+(?:\.\d+)?\s*%/g, ' ')
-    .replace(/(?:[$₹€]?\s*\d[\d,]*\s*advance|advance\s*(?:of\s*)?[$₹€]?\s*\d[\d,]*)/gi, ' ');
-  const priceMatch = cleanedForPrice.match(/(?:[$₹€]\s*(\d[\d,]*)|(\d[\d,]*)\s*(?:rupees|rs|inr|usd|dollars)?)/i);
-  const parsedAmount = priceMatch ? Number((priceMatch[1] || priceMatch[2]).replace(/,/g, '')) : 2500;
-
-  const subItems = descPart.split(/\s+(?:and|\+)\s+|,\s*/i).filter(Boolean);
-  if (subItems.length > 1) {
-    const share = Math.round(parsedAmount / subItems.length);
-    lineItems = subItems.map((label, idx) => ({
-      desc: label.charAt(0).toUpperCase() + label.slice(1),
-      amount: idx === subItems.length - 1 ? parsedAmount - share * (subItems.length - 1) : share
-    }));
-  } else {
-    lineItems = [{ desc: descPart.charAt(0).toUpperCase() + descPart.slice(1), amount: parsedAmount }];
-  }
-
+  document.getElementById('currency-select').value = q.currency;
+  document.getElementById('client-name').value = q.client;
+  document.getElementById('client-phone').value = q.phone;
+  document.getElementById('tax-rate').value = q.taxRate;
+  document.getElementById('advance-amt').value = q.advance;
+  document.getElementById('discount-amt').value = 0;
+  document.getElementById('followup-date').value = nextWeekdayIso(q.day);
+  document.getElementById('mic-status').textContent = 'Review the amount, client and tax rate. Unspecified tax is set to 0%.';
+  lineItems = q.items;
   renderLineItems();
   updateInvoicePreview();
-  showNativeToast('Parsed quote & generated scannable UPI QR');
+  showNativeToast('Review your draft quote.');
 }
 
 function renderLineItems() {
@@ -168,8 +159,8 @@ function renderLineItems() {
     const row = document.createElement('div');
     row.className = 'line-item-row';
     row.innerHTML = `
-      <input class="ap-input" type="text" value="${item.desc.replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="desc" placeholder="Service description" />
-      <input class="ap-input" type="number" value="${item.amount}" data-idx="${idx}" data-field="amount" min="0" />
+      <input class="ap-input" type="text" value="${escapeHtml(item.desc)}" data-idx="${idx}" data-field="desc" placeholder="Service description" />
+      <input class="ap-input" type="number" value="${item.amount}" data-idx="${idx}" data-field="amount" min="0.01" step="0.01" aria-label="Item price" />
       <button type="button" class="btn-del" data-del="${idx}" title="Remove">&times;</button>
     `;
     container.appendChild(row);
@@ -195,17 +186,12 @@ function renderLineItems() {
 }
 
 function computeTotals() {
-  const currency = document.getElementById('currency-select').value;
-  const taxRate = Number(document.getElementById('tax-rate').value || 0);
-  const discount = Number(document.getElementById('discount-amt').value || 0);
-  const advance = Number(document.getElementById('advance-amt').value || 0);
-
-  const subtotal = lineItems.reduce((sum, x) => sum + Number(x.amount || 0), 0);
-  const taxable = Math.max(0, subtotal - discount);
-  const taxAmt = Number(((taxable * taxRate) / 100).toFixed(2));
-  const total = Number((taxable + taxAmt).toFixed(2));
-  const balance = Math.max(0, Number((total - advance).toFixed(2)));
-  return { currency, taxRate, discount, advance, subtotal, taxAmt, total, balance };
+  return totals(lineItems, {
+    currency: document.getElementById('currency-select').value,
+    taxRate: document.getElementById('tax-rate').value,
+    discount: document.getElementById('discount-amt').value,
+    advance: document.getElementById('advance-amt').value
+  });
 }
 
 function fmtMoney(currency, val) {
@@ -213,14 +199,28 @@ function fmtMoney(currency, val) {
 }
 
 function updateInvoicePreview() {
-  const t = computeTotals();
+  let t;
+  try {
+    t = computeTotals();
+    document.getElementById('quote-error').textContent = '';
+  } catch (error) {
+    document.getElementById('quote-error').textContent = error.message;
+  }
+  if (lineItems.length === 1 && !lineItems[0].desc && !lineItems[0].amount) {
+    document.getElementById('quote-error').textContent = '';
+  }
+  document.getElementById('invoice-preview-card').hidden = !t;
+  for (const id of ['save-quote-btn', 'wa-send-btn', 'print-pdf-btn']) {
+    document.getElementById(id).disabled = !t;
+  }
+  if (!t) return;
   const clientName = document.getElementById('client-name').value.trim() || 'Walk-in Client';
   const clientPhone = document.getElementById('client-phone').value.trim();
   const docType = document.getElementById('quote-type').value;
 
   document.getElementById('prev-doc-type').textContent = docType;
-  document.getElementById('prev-biz-name').textContent = state.business.name;
-  document.getElementById('prev-biz-meta').textContent = `GSTIN: ${state.business.gstin || 'N/A'} • Verified Merchant`;
+  document.getElementById('prev-biz-name').textContent = state.business.name || 'Your business';
+  document.getElementById('prev-biz-meta').textContent = `GSTIN: ${state.business.gstin || 'N/A'}`;
   document.getElementById('prev-quote-id').textContent = `#SQ-${state.nextSeq}`;
   document.getElementById('prev-date').textContent = new Date().toLocaleDateString();
   document.getElementById('prev-client').textContent = clientName;
@@ -241,24 +241,30 @@ function updateInvoicePreview() {
   document.getElementById('prev-balance').textContent = fmtMoney(t.currency, t.balance);
 
   const payUrl = buildPayUri(t.currency, t.balance, `Invoice SQ-${state.nextSeq}`);
+  document.querySelector('.inv-paybox').hidden = !payUrl;
+  document.getElementById('qr-container').replaceChildren();
   document.getElementById('prev-upi-text').textContent = t.currency === '₹' ? `UPI: ${state.business.upiId}` : 'USD Card Checkout Ready';
-  document.getElementById('pay-now-link').href = payUrl;
-  try {
-    document.getElementById('qr-container').innerHTML = renderScannableQrSvg(payUrl, { sizePx: 78, label: `Pay ${fmtMoney(t.currency, t.balance)}` });
-  } catch {}
+  const payLink = document.getElementById('pay-now-link');
+  if (payUrl) payLink.href = payUrl;
+  else payLink.removeAttribute('href');
+  if (payUrl) {
+    try {
+      document.getElementById('qr-container').innerHTML = renderScannableQrSvg(payUrl, { sizePx: 78, label: `Pay ${fmtMoney(t.currency, t.balance)}` });
+    } catch { document.getElementById('qr-container').textContent = 'Use link'; }
+  }
   document.getElementById('invoice-watermark').style.display = monetization.isPro() ? 'none' : 'block';
 }
 
 function commitQuote(status) {
+  const t = computeTotals();
   const gate = monetization.consumeActionOrPrompt(
     state.quotesCreated,
     1,
-    'Preview quote used! Activate SnapQuote Pro Pass (₹99 Day Pass or ₹1,499/yr) via UPI / Card to generate unlimited commercial invoices.'
+    'Your free quote has been used. Choose a credit or an available store plan to continue.'
   );
   if (!gate.allowed) return null;
   if (gate.source === 'free_quota') state.quotesCreated += 1;
 
-  const t = computeTotals();
   const quote = {
     id: `SQ-${state.nextSeq}`,
     docType: document.getElementById('quote-type').value,
@@ -274,7 +280,7 @@ function commitQuote(status) {
     total: t.total,
     advance: t.advance,
     balance: t.balance,
-    status,
+    status: t.balance === 0 ? 'Paid' : status,
     createdAt: new Date().toISOString()
   };
   state.nextSeq += 1;
@@ -289,29 +295,30 @@ function commitQuote(status) {
 
 function buildWhatsAppText(q) {
   const itemLines = q.items.map((x) => `• ${x.desc}: ${fmtMoney(q.currency, x.amount)}`).join('\n');
+  const url = buildPayUri(q.currency, q.balance, q.id);
   return [
-    `*${q.docType} #${q.id}* from *${state.business.name}*`,
+    `*${q.docType} #${q.id}*` + (state.business.name ? ' from ' + state.business.name : ''),
     `Hi ${q.clientName}, here are your invoice details:`,
     itemLines,
+    q.discount > 0 && 'Discount ' + fmtMoney(q.currency, q.discount),
+    q.advance > 0 && 'Advance paid ' + fmtMoney(q.currency, q.advance),
     `Tax (${q.taxRate}%): ${fmtMoney(q.currency, q.taxAmt)}`,
     `*Total: ${fmtMoney(q.currency, q.total)}* | *Balance Due: ${fmtMoney(q.currency, q.balance)}*`,
-    q.currency === '₹'
-      ? `Pay instantly via UPI: ${buildPayUri('INR', q.balance, `Invoice ${q.id}`)}`
-      : `Pay online: ${state.business.stripeUrl || DEFAULT_USD_URL}`,
-    `Thank you!`
-  ].join('\n');
+    url && 'Payment link ' + url,
+    'Thank you!'
+  ].filter(Boolean).join('\n');
 }
 
 function renderMonetizationUi() {
   const st = monetization.getState();
-  const ledger = monetization.getRevenueLedger();
+  const ledger = recentPayments(monetization.getRevenueLedger().transactions);
   const proBtn = document.getElementById('pro-badge-btn');
   const quotaPill = document.getElementById('quota-pill');
   const merchantBadge = document.getElementById('merchant-pro-status');
 
-  proBtn.textContent = st.isPro ? 'PRO VIP' : 'UNLOCK PRO';
+  proBtn.textContent = st.isPro ? 'Pro' : monetization.isStoreManagedBilling ? 'Get Pro' : 'Credits';
   proBtn.classList.toggle('is-pro', st.isPro);
-  merchantBadge.textContent = st.isPro ? 'PRO VIP Active' : 'Preview Mode (1 Free Quote)';
+  merchantBadge.textContent = st.isPro ? 'Pro' : 'Preview';
 
   const previewsLeft = Math.max(0, 1 - state.quotesCreated);
   quotaPill.textContent = st.isPro ? 'Unlimited Commercial Pro' : `${previewsLeft} preview left • Credits: ${st.bonusCredits}`;
@@ -319,31 +326,22 @@ function renderMonetizationUi() {
   const totalCollectedInr = ledger.totalInr;
   document.getElementById('hero-collected-title').textContent = `₹${totalCollectedInr.toLocaleString('en-IN')} Collected`;
 
-  document.getElementById('hero-gauge').innerHTML = renderHeroGaugeSvg({
-    percent: st.isPro ? 100 : Math.min(100, Math.max(15, totalCollectedInr > 0 ? 85 : 35)),
-    label: st.isPro ? 'PRO' : 'POS',
-    accentColor: '#fbbf24'
-  });
-
   document.getElementById('invoice-watermark').style.display = st.isPro ? 'none' : 'block';
-  monetization.renderRevenuePulseStrip(document.getElementById('revenue-pulse-slot'));
-  monetization.renderPartnerOfferCard(document.getElementById('partner-offer-slot'));
-  monetization.renderNativeAdBanner(document.getElementById('native-ad-slot'));
+  document.getElementById('restore-purchases-btn').hidden = !monetization.isStoreManagedBilling;
   renderPipeline();
 }
 
 function renderPipeline() {
-  const ledger = monetization.getRevenueLedger();
+  const ledger = recentPayments(monetization.getRevenueLedger().transactions);
   document.getElementById('pipeline-count').textContent = String(state.quotes.length + ledger.transactions.length);
 
   // Single source of truth: ledger.totalInr avoids double-counting paid invoices
   const totalInr = ledger.totalInr;
-  const totalUsdCombined = Number((ledger.totalUsd + (ledger.estimatedYieldUsd || 0)).toFixed(2));
-  const pipelineVal = state.quotes.filter((q) => q.status !== 'Paid').reduce((s, q) => s + q.balance, 0);
+  const totalUsd = ledger.totalUsd;
 
-  animateMetric(document.getElementById('kpi-paid'), totalInr, '₹');
-  document.getElementById('kpi-usd').textContent = `$${totalUsdCombined.toFixed(2)}`;
-  animateMetric(document.getElementById('kpi-pipeline'), pipelineVal, '₹');
+  document.getElementById('kpi-paid').textContent = fmtMoney('₹', totalInr);
+  document.getElementById('kpi-usd').textContent = `$${totalUsd.toFixed(2)}`;
+  document.getElementById('kpi-pipeline').textContent = outstanding(state.quotes);
 
   const ledgerList = document.getElementById('ledger-list');
   if (!ledger.transactions.length) {
@@ -379,8 +377,8 @@ function renderPipeline() {
         Status: <strong>${escapeHtml(q.status)}</strong> &bull; Follow-up: ${escapeHtml(q.followUpDate)} &bull; Balance: ${escapeHtml(fmtMoney(q.currency, q.balance))}
       </div>
       <div class="pipe-actions">
-        <button type="button" class="ap-btn ap-btn-mini ap-btn-primary" data-mark-paid="${i}">${q.status === 'Paid' ? '✅ Paid' : '💰 Mark Paid'}</button>
-        <button type="button" class="ap-btn ap-btn-mini" data-remind="${i}">💬 Remind</button>
+        <button type="button" class="ap-btn ap-btn-mini ap-btn-primary" data-mark-paid="${i}">${q.status === 'Paid' ? 'Paid' : 'Mark paid'}</button>
+        <button type="button" class="ap-btn ap-btn-mini" data-remind="${i}" ${q.status === 'Paid' ? 'disabled' : ''}>💬 Remind</button>
       </div>
     </div>`
     )
@@ -391,24 +389,31 @@ function renderPipeline() {
       const idx = Number(btn.dataset.markPaid);
       const q = state.quotes[idx];
       if (q.status === 'Paid') return;
+      if (q.currency === '€') return showNativeToast('The ledger supports INR and USD only.', 'warn');
+      if (!confirm('Record receipt of the remaining ' + fmtMoney(q.currency, q.balance) + '?')) return;
+      const amount = q.balance;
+      if (!(amount > 0)) return;
+      q.balance = 0;
       q.status = 'Paid';
       saveState();
       monetization.logCollectedRevenue({
-        amount: q.total,
+        amount,
         currency: q.currency === '$' ? 'USD' : 'INR',
         channel: 'invoice_paid',
         reference: q.id,
         note: `${q.clientName} (#${q.id})`
       });
-      showNativeToast(`Collected ${fmtMoney(q.currency, q.total)} from ${q.clientName}!`);
+      showNativeToast(`Recorded ${fmtMoney(q.currency, amount)} from ${q.clientName}!`);
     });
   });
 
   list.querySelectorAll('[data-remind]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const q = state.quotes[Number(btn.dataset.remind)];
-      const msg = `Hi ${q.clientName}, reminder for ${q.docType} #${q.id} (Balance: ${fmtMoney(q.currency, q.balance)}). Pay via UPI: ${buildPayUri('INR', q.balance, `Invoice ${q.id}`)}`;
-      window.open(`https://wa.me/${q.clientPhone || ''}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      if (q.status === 'Paid' || !q.balance) return;
+      const url = buildPayUri(q.currency, q.balance, q.id);
+      const msg = `Hi ${q.clientName}, reminder for ${q.docType} #${q.id} (balance ${fmtMoney(q.currency, q.balance)}).` + (url ? ' ' + url : '');
+      window.open(`https://wa.me/${(q.clientPhone || '').replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
   });
 }
@@ -429,7 +434,8 @@ function setupVoiceDictation() {
   micBtn.addEventListener('click', () => {
     micBtn.classList.add('listening');
     micBtn.textContent = '🔴 Listening...';
-    recognition.start();
+    try { recognition.start(); }
+    catch { recognition.onend(); showNativeToast('Dictation unavailable. Please type your quote.', 'warn'); }
   });
   recognition.onresult = (event) => {
     const transcript = event.results[0][0].transcript;
@@ -439,20 +445,29 @@ function setupVoiceDictation() {
   recognition.onerror = () => showNativeToast('Mic permission needed; type or use samples', 'warn');
   recognition.onend = () => {
     micBtn.classList.remove('listening');
-    micBtn.textContent = '🎤 Tap to Speak';
+    micBtn.textContent = 'Dictate';
   };
 }
 
+function csvRows(rows) {
+  return rows.map(row => row.map(cell => {
+    const text = String(cell ?? '');
+    const safe = /^[\s]*[=+@-]/.test(text) ? "'" + text : text;
+    return '"' + safe.replace(/"/g, '""') + '"';
+  }).join(',')).join('\n');
+}
+
 function init() {
-  initNativeShell({ appId: 'snapquote-voice-crm', accentColor: '#10b981' });
+  initNativeShell({ appId: 'snapquote-voice-crm', accentColor: '#10b981', onTabChange: () => window.scrollTo(0, 0) });
   document.getElementById('brand-icon-host').innerHTML = renderBrandIconSvg('voice', '#10b981');
 
   document.getElementById('biz-name').value = state.business.name;
   document.getElementById('biz-gstin').value = state.business.gstin;
-  document.getElementById('biz-upi').value = state.business.upiId || DEFAULT_UPI;
-  document.getElementById('biz-stripe').value = state.business.stripeUrl || DEFAULT_USD_URL;
+  document.getElementById('biz-upi').value = state.business.upiId;
+  document.getElementById('biz-stripe').value = state.business.stripeUrl;
   document.getElementById('followup-date').value = nextWeekdayIso('thursday');
 
+  document.getElementById('setup-merchant').onclick = () => document.querySelector('[data-tab="settings"]').click();
   // Quick Collect POS events
   document.querySelectorAll('[data-qamt]').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -471,6 +486,7 @@ function init() {
     const client = document.getElementById('quick-client').value.trim() || 'there';
     const note = document.getElementById('quick-note').value.trim() || 'Payment';
     const payUrl = buildPayUri(curr, amt, note);
+    if (!payUrl) return;
     const msg = `Hi ${client}, please complete payment of ${curr === 'USD' ? '$' : '₹'}${amt} for *${note}* via ${curr === 'INR' ? `UPI (${state.business.upiId}): ` : ''}${payUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
@@ -478,10 +494,12 @@ function init() {
   document.getElementById('record-cash-btn').addEventListener('click', () => {
     const curr = document.getElementById('quick-currency').value;
     const amt = Number(document.getElementById('quick-amount').value || 0);
-    if (!amt || amt <= 0) return showNativeToast('Enter a valid amount', 'warn');
+    if (amt <= 0 || !Number.isFinite(amt) || Number(amt.toFixed(2)) !== amt) return showNativeToast('Enter a positive amount with at most two decimal places.', 'warn');
     const client = document.getElementById('quick-client').value.trim() || 'Client';
     const note = document.getElementById('quick-note').value.trim() || 'Direct Sale';
-    const utr = document.getElementById('quick-utr-input').value.trim() || `UPI-${Date.now().toString().slice(-6)}`;
+    const utr = document.getElementById('quick-utr-input').value.trim() || `MANUAL-${Date.now()}`;
+    if (monetization.getRevenueLedger().usedReferences.includes(utr)) return showNativeToast('That reference has already been recorded.', 'warn');
+    if (!confirm('Record ' + fmtMoney(curr === 'INR' ? '₹' : '$', amt) + ' received from ' + client + '?')) return;
     monetization.logCollectedRevenue({
       amount: amt,
       currency: curr,
@@ -503,7 +521,7 @@ function init() {
   });
   document.getElementById('parse-btn').addEventListener('click', () => parseNaturalQuote(document.getElementById('voice-input').value));
   document.getElementById('add-item-btn').addEventListener('click', () => {
-    lineItems.push({ desc: 'Additional Service', amount: 500 });
+    lineItems.push({ desc: '', amount: '' });
     renderLineItems();
     updateInvoicePreview();
   });
@@ -513,9 +531,9 @@ function init() {
 
   document.getElementById('save-quote-btn').addEventListener('click', () => commitQuote('Draft'));
   document.getElementById('wa-send-btn').addEventListener('click', () => {
-    const quote = commitQuote('Sent');
+    const quote = commitQuote('Draft');
     if (!quote) return;
-    window.open(`https://wa.me/${quote.clientPhone || ''}?text=${encodeURIComponent(buildWhatsAppText(quote))}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${(quote.clientPhone || '').replace(/\D/g, '')}?text=${encodeURIComponent(buildWhatsAppText(quote))}`, '_blank', 'noopener');
   });
   document.getElementById('print-pdf-btn').addEventListener('click', () => {
     const gate = monetization.consumeActionOrPrompt(state.quotesCreated, 1, 'Activate Pro Pass to print unwatermarked commercial PDFs.');
@@ -524,22 +542,29 @@ function init() {
   });
 
   document.getElementById('save-settings-btn').addEventListener('click', () => {
-    state.business.name = document.getElementById('biz-name').value.trim() || 'Pure Sun Studio';
-    state.business.gstin = document.getElementById('biz-gstin').value.trim() || 'Unregistered';
-    state.business.upiId = document.getElementById('biz-upi').value.trim() || DEFAULT_UPI;
-    state.business.stripeUrl = document.getElementById('biz-stripe').value.trim() || DEFAULT_USD_URL;
+    const business = {
+      name: document.getElementById('biz-name').value.trim(),
+      gstin: document.getElementById('biz-gstin').value.trim(),
+      upiId: document.getElementById('biz-upi').value.trim(),
+      stripeUrl: document.getElementById('biz-stripe').value.trim(),
+      savedByMerchant: true
+    };
+    if (!business.name) return showNativeToast('Enter your business name.', 'warn');
+    if (business.upiId && !paymentLink(business, 'INR', 1, '')) return showNativeToast('Check the receiving UPI ID.', 'warn');
+    if (business.stripeUrl && !paymentLink(business, 'USD', 1, '')) return showNativeToast('Enter an HTTPS checkout address.', 'warn');
+    state.business = business;
     saveState();
     updateQuickPosQr();
     updateInvoicePreview();
-    showNativeToast('Merchant payment rails saved');
+    showNativeToast('Payment details saved.', 'success');
   });
 
   document.getElementById('export-ledger-btn').addEventListener('click', () => {
-    const ledger = monetization.getRevenueLedger();
+    const ledger = recentPayments(monetization.getRevenueLedger().transactions);
     const rows = [['TxID', 'Date', 'App', 'Channel', 'Currency', 'Amount', 'Reference', 'Note']].concat(
       ledger.transactions.map((tx) => [tx.id, tx.timestamp, tx.appName, tx.channel, tx.currency, tx.amount, tx.reference, tx.note])
     );
-    const csv = rows.map((r) => r.map((c) => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = csvRows(rows);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     a.download = 'snapquote-revenue-ledger.csv';
@@ -551,7 +576,7 @@ function init() {
     const rows = [['QuoteID', 'Date', 'Type', 'Client', 'Phone', 'Currency', 'Subtotal', 'Tax', 'Total', 'Balance', 'Status']].concat(
       state.quotes.map((q) => [q.id, q.createdAt.slice(0, 10), q.docType, q.clientName, q.clientPhone, q.currency, q.subtotal, q.taxAmt, q.total, q.balance, q.status])
     );
-    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = csvRows(rows);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     a.download = 'snapquote-tax-ledger.csv';
@@ -574,7 +599,7 @@ function init() {
   updateInvoicePreview();
   renderMonetizationUi();
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if (location.protocol !== 'file:' && 'serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()) navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 init();

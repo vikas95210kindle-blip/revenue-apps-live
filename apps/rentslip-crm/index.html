@@ -1,106 +1,77 @@
-<!DOCTYPE html>
-<html lang="en" data-os="pixel" data-theme="dark">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <title>Tenant Rent Receipt AI — Zero-bloat WhatsApp lead pipeline, voice follow-ups &amp; free reply templates.</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#105646">
+  <title>RentSlip — Monthly rent</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="../../shared/apple-pixel-ui.css">
+  <link rel="stylesheet" href="../../shared/desk.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="ap-shell">
-    <header class="ap-header">
-      <div class="ap-brand">
-        <div id="brand-icon-host" class="ap-brand-icon"></div>
-        <div style="min-width:0;">
-          <h1 class="ap-brand-title">Tenant Rent Receipt AI</h1>
-          <p class="ap-brand-sub">Zero-bloat WhatsApp lead pipeline, voice follow-ups &amp; free reply templates.</p>
-        </div>
-      </div>
-      <div class="ap-header-right">
-        <div id="native-os-switch"></div>
-        <button type="button" id="pro-pill" class="ap-pro-btn">GO PRO</button>
-      </div>
-    </header>
-
-    <main>
-      <section id="tab-workspace" class="ap-panel active">
-        <div class="ap-hero ap-gloss-sheen">
-          <div>
-            <div class="ap-hero-eyebrow">💎 High-Gloss Commercial Suite</div>
-            <h2 class="ap-hero-title">Tenant Rent Receipt AI</h2>
-            <p class="ap-hero-desc">1 live preview included. Unlock unlimited runs via UPI, Play Billing, or USD Checkout.</p>
+  <header>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h14V10M9 13h6m-6 4h4"/></svg>
+    <strong>RentSlip</strong>
+    <button id="records" aria-controls="library" aria-pressed="false">Records</button>
+  </header>
+  <main>
+    <section id="editor">
+      <div class="intro"><h1>Monthly rent</h1><p class="lead">Prepare a reminder or issue a receipt for a payment you’ve received.</p></div>
+      <div class="layout">
+        <form id="entry" autocomplete="off">
+          <fieldset>
+            <legend>Payment status</legend>
+            <div class="choice">
+              <label><input type="radio" name="status" value="due" checked><span>Rent due</span></label>
+              <label><input type="radio" name="status" value="paid"><span>Paid</span></label>
+            </div>
+          </fieldset>
+          <label>Rent (₹)<input required name="amount" inputmode="decimal" placeholder="15000" maxlength="13"></label>
+          <label>Rent month<input required name="period" type="month" placeholder="YYYY-MM"></label>
+          <label class="full">Tenant<input name="tenant" required maxlength="80" placeholder="Tenant’s full name"></label>
+          <label class="full">Rental address<input name="property" required maxlength="200" placeholder="Flat, building and city"></label>
+          <label class="full">Landlord<input name="owner" required maxlength="80" placeholder="Name on the receipt"></label>
+          <label class="wide-mobile"><span id="date-label">Due date</span><input name="date" required type="date"></label>
+          <label class="wide-mobile">WhatsApp <small>(optional)</small><input name="phone" type="tel" maxlength="23" placeholder="+91 …"></label>
+          <div id="payment" class="fields full" hidden>
+            <label>Payment method<select name="method"><option>UPI</option><option>Bank transfer</option><option>Cash</option><option>Cheque</option><option>Other</option></select></label>
+            <label>Reference <small>(optional)</small><input name="reference" maxlength="50"></label>
           </div>
-          <div id="hero-gauge"></div>
-        </div>
-
-        <div class="ap-card ap-gloss-sheen">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Workspace Input for Tenant Rent Receipt AI</h3>
-            <span id="quota-badge" class="ap-badge ap-badge-gold">1 Preview</span>
+          <div class="actions">
+            <button class="primary" id="save">Save reminder</button>
+            <button type="button" id="new">Clear</button>
           </div>
-          <div id="sample-row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
-          <textarea id="raw-input" class="ap-textarea" rows="5" placeholder="Paste text, notes, items, or alerts for Tenant Rent Receipt AI to structure and export free..."></textarea>
-          <div id="action-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"></div>
-        </div>
-
-        <div class="ap-card">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Structured Result</h3>
-            <div style="display:flex;gap:6px;">
-              <button type="button" id="copy-output-btn" class="ap-btn ap-btn-mini">Copy</button>
-              <button type="button" id="wa-share-btn" class="ap-btn ap-btn-mini">WhatsApp</button>
-              <button type="button" id="save-vault-btn" class="ap-btn ap-btn-mini ap-btn-primary">Save</button>
+        </form>
+        <article class="sheet" id="preview" tabindex="-1" aria-label="Preview">
+          <div class="top">
+            <div class="eyebrow" id="kind">Rent reminder</div>
+            <strong class="amount" id="total">₹0.00</strong>
+            <p id="period">Select a month</p>
+            <svg aria-hidden="true" viewBox="0 0 130 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 98h130M13 98V48L47 16l35 32v50M4 55l43-40 43 40M29 98V65h21v33m14-42v17m-8-9h16M84 98V27h35v71M94 38h5m9 0h4m-18 12h5m9 0h4m-18 12h5m9 0h4M97 98V79h11v19"/></svg>
+          </div>
+          <div class="detail">
+            <p id="description">Fill in the rent details to preview your reminder.</p>
+            <dl id="details"></dl>
+            <p class="note rule" id="hint">Opening a draft shares the details with WhatsApp. Review before sending.</p>
+            <div class="actions" id="sharing" hidden>
+              <a id="whatsapp" class="button primary" target="_blank" rel="noopener noreferrer">WhatsApp draft</a>
+              <button id="copy">Copy</button><button id="print">Print / PDF</button>
             </div>
           </div>
-          <div id="output-box" class="output-box">Run any transform above to process data cleanly on-device.</div>
-        </div>
-
-        <div id="partner-offer-slot"></div>
-      </section>
-
-      <section id="tab-vault" class="ap-panel">
-        <div class="ap-card">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Saved Offline Vault</h3>
-            <button type="button" id="export-csv-btn" class="ap-btn ap-btn-mini ap-btn-primary">Export CSV</button>
-          </div>
-          <div id="history-list" class="ap-stack"></div>
-        </div>
-      </section>
-
-      <section id="tab-edge" class="ap-panel">
-        <div id="free-arbitrage-slot"></div>
-        <div class="ap-card">
-          <div class="ap-card-head">
-            <h3 class="ap-card-title">Commercial Pro &amp; Credits</h3>
-            <button type="button" id="boost-ad-btn" class="ap-btn ap-btn-mini">▶ +1 Credit Ad</button>
-          </div>
-          <p style="font-size:12px;color:var(--ap-muted);margin:0 0 10px;">
-            1 live preview action included. Activate Commercial Pro Pass for unlimited on-device runs, CSV exports &amp; zero ads.
-          </p>
-          <button type="button" id="restore-purchases-btn" class="ap-btn" style="width:100%;">♻️ Restore Store Purchases</button>
-          <div class="ap-legal-footer">
-            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/rentslip-crm/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/legal/rentslip-crm/terms.html" target="_blank" rel="noopener">Terms</a>
-            <a href="https://vikas95210kindle-blip.github.io/revenue-apps-live/support.html" target="_blank" rel="noopener">Support</a>
-          </div>
-        </div>
-        <div id="native-ad-slot"></div>
-      </section>
-    </main>
-
-    <nav class="ap-bottom-dock" role="tablist">
-      <button type="button" class="ap-dock-btn active" data-tab="workspace"><span class="ap-dock-ico">⚡</span><span>Studio</span></button>
-      <button type="button" class="ap-dock-btn" data-tab="vault"><span class="ap-dock-ico">🗂️</span><span>Vault</span></button>
-      <button type="button" class="ap-dock-btn" data-tab="edge"><span class="ap-dock-ico">💎</span><span>Pro Vault</span></button>
-    </nav>
-  </div>
+        </article>
+      </div>
+      <textarea id="copy-fallback" aria-label="Copy this text" readonly hidden></textarea>
+    </section>
+    <section id="library" hidden>
+      <div class="row"><h2>Rent records</h2><button id="back">Back</button></div>
+      <div id="list"></div>
+    </section>
+  </main>
+  <footer><span>Saved records stay on this device.</span><a href="./store-listing/privacy-policy.html">Privacy policy</a><a href="./store-listing/terms.html">Terms</a></footer>
+  <div role="status" id="notice" hidden></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -93,6 +93,50 @@
 .pipe-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .settings-grid { display: grid; gap: 10px; }
 
+[hidden] { display:none !important; }
+button:disabled { opacity:.55; cursor:default; }
+#quote-error { color:#ed8664; font-size:14px; }
+#quote-error:empty { display:none; }
+.inv-table, .pipe-item, .ap-kpi, .pos-qr-meta { overflow-wrap:anywhere; min-width:0; }
+#kpi-pipeline { white-space:normal; }
+.line-item-row input, .grid-2 > *, .grid-3 > * { min-width:0; }
+.ap-card, .ap-hero { box-shadow:none; border-radius:18px; }
+.ap-card-title { font-size:16px; line-height:1.35; }
+.ap-card-head { flex-wrap:wrap; }
+.ap-header .ap-brand-title { font-size:19px; }
+.ap-brand-sub, .field-lbl, .hint-text { font-size:13px; }
+.ap-header .ap-brand-sub { font-size:12px; }
+.ap-input, .ap-textarea, .ap-select { min-width:0; font-size:16px; }
+.ap-select.select-sm { font-size:14px; }
+[data-theme="dark"] input, [data-theme="dark"] select { color-scheme:dark; }
+.ap-select {
+  appearance:none;
+  -webkit-appearance:none;
+  background-color:var(--ap-surface-solid);
+  background-image:linear-gradient(45deg, transparent 50%, currentColor 50%),linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-size:5px 5px,5px 5px;
+  background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;
+  background-repeat:no-repeat;
+  padding-right:30px;
+}
+#currency-select { max-width:156px; }
+.ap-btn { min-height:44px; font-size:14px; padding:10px 12px; }
+.action-bar .ap-btn { padding:8px 5px; font-size:13px; }
+.action-bar { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ap-chip { min-height:38px; }
+#setup-merchant { width:100%; }
+.pos-actions:has(#quick-upi-launch[hidden]) { display:none; }
+#quick-vpa-pill, .ap-badge { white-space:normal; }
+#quick-display-amt { font-variant-numeric:tabular-nums; }
+[data-theme="light"] .pos-qr-stage { background:#ecf7f0; }
+[data-theme="light"] .pos-amt-big { color:#066147; }
+@media(max-width:365px) {
+  .ap-header .ap-brand-sub { display:none; }
+  .ap-header .ap-brand-title { font-size:16px; }
+  .grid-3, .grid-2, .pos-actions { grid-template-columns:minmax(0,1fr); }
+  .action-bar, .utr-record-row { grid-template-columns:minmax(0,1fr); }
+  .pos-qr-stage { flex-wrap:wrap; }
+}
 @media print {
   body { background: #fff !important; }
   .ap-header, .ap-bottom-dock, #tab-builder > :not(.invoice-card) { display: none !important; }
