@@ -28,8 +28,11 @@ jobs:
           echo "$digest  delivery.apk" | sha256sum -c
           pin=d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          actual=$("$tools/apksigner" verify --print-certs delivery.apk | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}')
-          [[ "$actual" == "$pin" ]]
+          certs=$("$tools/apksigner" verify --print-certs-pem delivery.apk)
+          # New SDKs label signers by SDK range. Check the encoded certificate itself.
+          [[ $(grep -c -- '-----BEGIN CERTIFICATE-----' <<< "$certs") == 1 ]] || { echo 'Expected exactly one APK certificate' >&2; exit 1; }
+          actual=$(openssl x509 -outform der <<< "$certs" | sha256sum | cut -d' ' -f1)
+          [[ "$actual" == "$pin" && "$actual" =~ ^[a-f0-9]{64}$ ]] || { echo "Signing certificate mismatch: $actual" >&2; exit 1; }
           info=$("$tools/aapt" dump badging delivery.apk | sed -n '1p')
           [[ "$info" == "package: name='$app' versionCode='$version' "* ]]
           unzip -p delivery.apk assets/public/index.html | grep -F '"distributionChannel":"direct_apk"' >/dev/null
