@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.ironpulselog",
-  "appName": "Ironpulse Log",
+  "appName": "Gym Workout Rest Timer AI",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {
