@@ -1,7 +1,7 @@
 {
-  "name": "Freshguard Pantry",
-  "short_name": "Freshguard Pan",
-  "description": "High-gloss Freshguard Pantry mobile utility with offline vault & Accountant CSV.",
+  "name": "Grocery Pantry Expiry Alert AI",
+  "short_name": "Grocery Pantry",
+  "description": "High-gloss Grocery Pantry Expiry Alert AI mobile utility with offline vault & Ac",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

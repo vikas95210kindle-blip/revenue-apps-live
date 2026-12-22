@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.freshguardpantry",
-  "appName": "Freshguard Pantry",
+  "appName": "Grocery Pantry Expiry Alert AI",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

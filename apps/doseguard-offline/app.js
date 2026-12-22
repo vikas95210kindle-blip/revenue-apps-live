@@ -4,7 +4,7 @@ import { initNativeShell, showNativeToast, renderBrandIconSvg, renderHeroGaugeSv
 const APP_CONFIG = {
   "slug": "doseguard-offline",
   "appId": "com.revenueapps.doseguardoffline",
-  "appName": "Medication Pill Reminder AI",
+  "appName": "Doseguard Offline",
   "accentColor": "#10b981",
   "iconVariant": "clipboard",
   "rewardCredits": 1,
@@ -15,29 +15,23 @@ const APP_CONFIG = {
   ],
   "pricing": {
     "USD": {
-      "monthly": 3.99,
-      "annual": 24.99,
-      "lifetime": 44.99
+      "dayPass": 2.99,
+      "monthly": 4.99,
+      "annual": 29.99,
+      "lifetime": 49.99
     },
     "INR": {
-      "monthly": 99,
-      "annual": 599,
-      "lifetime": 1499
+      "dayPass": 99,
+      "monthly": 149,
+      "annual": 999,
+      "lifetime": 1799
     }
   },
   "freeCoreArbitrage": {
-    "competitorPriceRange": "$2.00 - $47.99 per item",
-    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($2.00 - $47.99 per item).",
-    "whatWeGiveFreeForever": [
-      "Unlimited core \"medication pill reminder offline caregiver\" on-device processing",
-      "100% offline local vault + instant WhatsApp & CSV export",
-      "Zero forced account login & zero intrusive popups"
-    ],
-    "alternateRevenueStreams": [
-      "1. Opt-In 5s Rewarded Sponsor Boosts (AdMob/MAX) for optional cloud AI & theme packs",
-      "2. Contextual Fintech / B2B Partner Bounties ($15–$80 CPA affiliate cards matched to niche)",
-      "3. B2B Team & White-Label Studio Tier (custom logos, multi-staff sync, zero sponsor cards)",
-      "4. Zero-Fee Founder Supporter Pass via direct UPI (upi://pay) & Stripe Web Checkout"
+    "competitorPriceLabel": "Commercial Revenue Pass • ₹99 Day / ₹999 yr",
+    "freeForeverFeatures": [
+      "1 preview included -> Paid Pass unlocks unlimited \"Doseguard Offline\" runs",
+      "Instant 1-Tap UPI QR & USD Web Checkout"
     ]
   },
   "sampleInputs": [
