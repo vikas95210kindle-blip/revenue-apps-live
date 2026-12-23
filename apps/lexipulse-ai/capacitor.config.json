@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.lexipulseai",
-  "appName": "Lexipulse Ai",
+  "appName": "Language Flashcard Spaced AI",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

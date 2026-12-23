@@ -1,7 +1,7 @@
 {
-  "name": "Lexipulse Ai",
-  "short_name": "Lexipulse Ai",
-  "description": "High-gloss Lexipulse Ai mobile utility with offline vault & Accountant CSV.",
+  "name": "Language Flashcard Spaced AI",
+  "short_name": "Language Flash",
+  "description": "Free offline-first language flashcard spaced repetition voice utility with Apple",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

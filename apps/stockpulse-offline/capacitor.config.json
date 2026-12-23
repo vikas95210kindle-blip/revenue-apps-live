@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.stockpulseoffline",
-  "appName": "Inventory Barcode Stock AI",
+  "appName": "Stockpulse Offline",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

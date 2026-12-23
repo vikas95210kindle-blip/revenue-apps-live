@@ -1,7 +1,7 @@
 {
-  "name": "Inventory Barcode Stock AI",
-  "short_name": "Inventory Barc",
-  "description": "High-gloss Inventory Barcode Stock AI mobile utility with offline vault & Accoun",
+  "name": "Stockpulse Offline",
+  "short_name": "Stockpulse Off",
+  "description": "High-gloss Stockpulse Offline mobile utility with offline vault & Accountant CSV",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

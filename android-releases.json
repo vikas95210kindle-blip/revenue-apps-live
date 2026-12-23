@@ -1,6 +1,6 @@
 {
-  "slot": "2026-12-22",
-  "featured": "stockpulse-offline",
+  "slot": "2026-12-23",
+  "featured": "taxpilot-calc",
   "apps": {
     "cashpulse-voice": {},
     "rentslip-crm": {
@@ -16,10 +16,10 @@
     "taxpilot-calc": {
       "slug": "taxpilot-calc",
       "appId": "com.revenueapps.taxpilotcalc",
-      "versionCode": 129,
-      "sha256": "2614b9163526e61d2a5c4d5517d2cce8c2c0cd996f27bb63a9fad56916e56f4e",
+      "versionCode": 133,
+      "sha256": "1a4bbbb043d1eaa3117fff19312b999c2d909ce8ee8e704ef606c3a8f6f72656",
       "certificateSha256": "d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea",
-      "slot": "2026-12-21"
+      "slot": "2026-12-23"
     },
     "stockpulse-offline": {
       "slug": "stockpulse-offline",
