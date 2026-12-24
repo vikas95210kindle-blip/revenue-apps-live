@@ -1,7 +1,7 @@
 {
-  "name": "Meeting Voice Action Items AI",
-  "short_name": "Meeting Voice ",
-  "description": "High-gloss Meeting Voice Action Items AI mobile utility with offline vault & Acc",
+  "name": "Briefnote Voice",
+  "short_name": "Briefnote Voic",
+  "description": "High-gloss Briefnote Voice mobile utility with offline vault & Accountant CSV.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

@@ -1,7 +1,7 @@
 {
-  "name": "Garagebook Offline",
-  "short_name": "Garagebook Off",
-  "description": "High-gloss Garagebook Offline mobile utility with offline vault & Accountant CSV",
+  "name": "Vehicle Service Maintenance AI",
+  "short_name": "Vehicle Servic",
+  "description": "Zero-bank-login subscription & bill radar with free cancel scripts.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

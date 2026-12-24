@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.garagebookoffline",
-  "appName": "Garagebook Offline",
+  "appName": "Vehicle Service Maintenance AI",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

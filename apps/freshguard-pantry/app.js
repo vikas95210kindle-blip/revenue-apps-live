@@ -26,8 +26,8 @@ const APP_CONFIG = {
     }
   },
   "freeCoreArbitrage": {
-    "competitorPriceRange": "$3.99 per item",
-    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($3.99 per item).",
+    "competitorPriceRange": "$6.99 - $59.99 per item",
+    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($6.99 - $59.99 per item).",
     "whatWeGiveFreeForever": [
       "Unlimited core \"grocery pantry expiry alert offline\" on-device processing",
       "100% offline local vault + instant WhatsApp & CSV export",

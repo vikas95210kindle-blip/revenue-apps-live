@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.briefnotevoice",
-  "appName": "Meeting Voice Action Items AI",
+  "appName": "Briefnote Voice",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {
