@@ -1,7 +1,7 @@
 {
-  "name": "Pdfpress Noads",
-  "short_name": "Pdfpress Noads",
-  "description": "High-gloss Pdfpress Noads mobile utility with offline vault & Accountant CSV.",
+  "name": "Pdf Merge Compress Offline AI",
+  "short_name": "Pdf Merge Comp",
+  "description": "High-gloss Pdf Merge Compress Offline AI mobile utility with offline vault & Acc",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

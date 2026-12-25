@@ -1,7 +1,7 @@
 {
-  "name": "Focus Pomodoro Distraction AI",
-  "short_name": "Focus Pomodoro",
-  "description": "Free offline-first focus pomodoro distraction blocker offline utility with Apple",
+  "name": "Deepflow Focus",
+  "short_name": "Deepflow Focus",
+  "description": "High-gloss Deepflow Focus mobile utility with offline vault & Accountant CSV.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

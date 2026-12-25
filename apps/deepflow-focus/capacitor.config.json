@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.deepflowfocus",
-  "appName": "Focus Pomodoro Distraction AI",
+  "appName": "Deepflow Focus",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {
