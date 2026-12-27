@@ -1,6 +1,6 @@
 {
-  "slot": "2026-12-26",
-  "featured": "garagebook-offline",
+  "slot": "2026-12-27",
+  "featured": "vaultscan-warranty",
   "apps": {
     "cashpulse-voice": {},
     "rentslip-crm": {
@@ -12,7 +12,14 @@
       "slot": "2026-12-20"
     },
     "snapquote-voice-crm": {},
-    "vaultscan-warranty": {},
+    "vaultscan-warranty": {
+      "slug": "vaultscan-warranty",
+      "appId": "com.revenueapps.vaultscan",
+      "versionCode": 140,
+      "sha256": "709079490a5c8b54819558974ff52f664ce43956829d3fd8361064bd2a7a15d2",
+      "certificateSha256": "d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea",
+      "slot": "2026-12-27"
+    },
     "taxpilot-calc": {
       "slug": "taxpilot-calc",
       "appId": "com.revenueapps.taxpilotcalc",
