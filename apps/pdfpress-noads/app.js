@@ -26,8 +26,8 @@ const APP_CONFIG = {
     }
   },
   "freeCoreArbitrage": {
-    "competitorPriceRange": "$4.99 - $27.99 per item",
-    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($4.99 - $27.99 per item).",
+    "competitorPriceRange": "$0.99 - $99.99 per item",
+    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($0.99 - $99.99 per item).",
     "whatWeGiveFreeForever": [
       "Unlimited core \"pdf merge compress offline no ads\" on-device processing",
       "100% offline local vault + instant WhatsApp & CSV export",
