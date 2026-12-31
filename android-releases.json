@@ -1,5 +1,5 @@
 {
-  "slot": "2026-12-30",
+  "slot": "2026-12-31",
   "featured": "vaultscan-warranty",
   "apps": {
     "cashpulse-voice": {},
@@ -15,10 +15,10 @@
     "vaultscan-warranty": {
       "slug": "vaultscan-warranty",
       "appId": "com.revenueapps.vaultscan",
-      "versionCode": 145,
-      "sha256": "de4c01ea2af5ed236aebf6976d5d5d6ba395084f3ef6cc6e5a195322446a4b5f",
+      "versionCode": 146,
+      "sha256": "04e68fbc45b236eae2cfb303f39e290711643540fa29919c2e0cd24881b7b463",
       "certificateSha256": "d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea",
-      "slot": "2026-12-30"
+      "slot": "2026-12-31"
     },
     "taxpilot-calc": {
       "slug": "taxpilot-calc",
