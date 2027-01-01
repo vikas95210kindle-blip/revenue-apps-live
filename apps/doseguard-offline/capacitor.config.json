@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.doseguardoffline",
-  "appName": "Doseguard Offline",
+  "appName": "Medication Pill Reminder AI",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

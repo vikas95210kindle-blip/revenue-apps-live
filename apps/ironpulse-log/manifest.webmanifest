@@ -1,7 +1,7 @@
 {
-  "name": "Ironpulse Log",
-  "short_name": "Ironpulse Log",
-  "description": "High-gloss Ironpulse Log mobile utility with offline vault & Accountant CSV.",
+  "name": "Gym Workout Rest Timer AI",
+  "short_name": "Gym Workout Re",
+  "description": "Free offline-first gym workout rest timer progressive log utility with Apple/Pix",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

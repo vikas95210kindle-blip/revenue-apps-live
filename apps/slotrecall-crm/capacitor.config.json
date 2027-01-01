@@ -1,6 +1,6 @@
 {
   "appId": "com.revenueapps.slotrecallcrm",
-  "appName": "Client Appointment Recall AI",
+  "appName": "Slotrecall Crm",
   "webDir": ".",
   "bundledWebRuntime": false,
   "plugins": {

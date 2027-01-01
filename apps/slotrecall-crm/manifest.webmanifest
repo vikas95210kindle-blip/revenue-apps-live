@@ -1,7 +1,7 @@
 {
-  "name": "Client Appointment Recall AI",
-  "short_name": "Client Appoint",
-  "description": "Zero-bloat WhatsApp lead pipeline, voice follow-ups & free reply templates.",
+  "name": "Slotrecall Crm",
+  "short_name": "Slotrecall Crm",
+  "description": "High-gloss Slotrecall Crm mobile utility with offline vault & Accountant CSV.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",

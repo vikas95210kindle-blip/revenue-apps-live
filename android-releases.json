@@ -1,6 +1,6 @@
 {
-  "slot": "2026-12-31",
-  "featured": "vaultscan-warranty",
+  "slot": "2027-01-01",
+  "featured": "taxpilot-calc",
   "apps": {
     "cashpulse-voice": {},
     "rentslip-crm": {
@@ -23,10 +23,10 @@
     "taxpilot-calc": {
       "slug": "taxpilot-calc",
       "appId": "com.revenueapps.taxpilotcalc",
-      "versionCode": 137,
-      "sha256": "f060fbb9682e0b77c74d055c4ab4b8e7e83db8f4ba70bebc8b440c996e248df5",
+      "versionCode": 148,
+      "sha256": "43f519aba0478a0c8bcd4b160acb33a64038722aa04103f6fc5d910a99b7e0a0",
       "certificateSha256": "d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea",
-      "slot": "2026-12-25"
+      "slot": "2027-01-01"
     },
     "stockpulse-offline": {
       "slug": "stockpulse-offline",
