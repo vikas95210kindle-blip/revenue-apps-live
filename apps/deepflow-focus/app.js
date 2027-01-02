@@ -26,8 +26,8 @@ const APP_CONFIG = {
     }
   },
   "freeCoreArbitrage": {
-    "competitorPriceRange": "$1.99 - $17.99 per item",
-    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($1.99 - $17.99 per item).",
+    "competitorPriceRange": "$0.99 - $59.99 per item",
+    "whatCompetitorsChargeFor": "Paywalling core daily offline actions and CSV exports ($0.99 - $59.99 per item).",
     "whatWeGiveFreeForever": [
       "Unlimited core \"focus pomodoro distraction blocker offline\" on-device processing",
       "100% offline local vault + instant WhatsApp & CSV export",

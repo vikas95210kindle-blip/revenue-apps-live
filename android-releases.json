@@ -1,5 +1,5 @@
 {
-  "slot": "2027-01-01",
+  "slot": "2027-01-02",
   "featured": "taxpilot-calc",
   "apps": {
     "cashpulse-voice": {},
@@ -23,10 +23,10 @@
     "taxpilot-calc": {
       "slug": "taxpilot-calc",
       "appId": "com.revenueapps.taxpilotcalc",
-      "versionCode": 148,
-      "sha256": "43f519aba0478a0c8bcd4b160acb33a64038722aa04103f6fc5d910a99b7e0a0",
+      "versionCode": 149,
+      "sha256": "f46219ff4d0b4eb328050ac8f8542a43ec1efe1ce23f21b55e2625379efa349e",
       "certificateSha256": "d3dd928d749b121e30d13d1cac223958fc2d31d8fb4b0547bccd7471e3e8bfea",
-      "slot": "2027-01-01"
+      "slot": "2027-01-02"
     },
     "stockpulse-offline": {
       "slug": "stockpulse-offline",

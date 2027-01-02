@@ -1,7 +1,7 @@
 {
-  "name": "Medication Pill Reminder AI",
-  "short_name": "Medication Pil",
-  "description": "Zero-bank-login subscription & bill radar with free cancel scripts.",
+  "name": "Doseguard Offline",
+  "short_name": "Doseguard Offl",
+  "description": "High-gloss Doseguard Offline mobile utility with offline vault & Accountant CSV.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
